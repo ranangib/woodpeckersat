@@ -1,0 +1,488 @@
+[
+  {
+    "id": "CS-208",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Medium",
+    "passage": "The chosen sense follows directly from how dispel is used in the observation. In this context, dispel carries the sense of remove. Create or preserve would describe a different situation, and neither accounts for the stated detail. The chosen sense follows directly from how dispel is used in the observation.",
+    "passageWordCount": 50,
+    "question": "As used in the passage, \"dispel\" most nearly means",
+    "options": [
+      "create",
+      "preserve",
+      "remove",
+      "exaggerate"
+    ],
+    "answerIndex": 2,
+    "explanationText": "The clueÃ¢â‚¬â€\"The chosen sense follows directly from how dispel is used in the observation.\"Ã¢â‚¬â€shows that dispel means remove in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-366",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Hard",
+    "passage": "Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The erudite curator identified a fragment's source within minutes. The specific consequences in this case require the sense showing deep learning. Although showing little interest and showing poor judgment could apply in a separate context, they do not fit the relationship established by the passage.",
+    "passageWordCount": 66,
+    "question": "As used in the passage, \"erudite\" most nearly means",
+    "options": [
+      "showing poor judgment",
+      "showing little interest",
+      "showing physical power",
+      "showing deep learning"
+    ],
+    "answerIndex": 3,
+    "explanationText": "The clueÃ¢â‚¬â€\"Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The erudite curator identified a fragment's source within minutes.\"Ã¢â‚¬â€shows that erudite means showing deep learning in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-386",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Hard",
+    "passage": "Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The artist described the proposal as inchoate, because the central image kept changing. The specific consequences in this case require the sense only partially formed. Although carefully concealed and universally accepted could apply in a separate context, they do not fit the relationship established by the passage.",
+    "passageWordCount": 68,
+    "question": "As used in the passage, \"inchoate\" most nearly means",
+    "options": [
+      "fully completed under a broader interpretation",
+      "universally accepted",
+      "carefully concealed",
+      "only partially formed"
+    ],
+    "answerIndex": 3,
+    "explanationText": "The clueÃ¢â‚¬â€\"Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The artist described the proposal as inchoate, because the central image kept changing.\"Ã¢â‚¬â€shows that inchoate means only partially formed in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-369",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Hard",
+    "passage": "Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The candidate avoided incendiary language while describing the disputed agreement. The specific consequences in this case require the sense likely to provoke conflict. Although likely to cause rain and likely to cool debate could apply in a separate context, they do not fit the relationship established by the passage.",
+    "passageWordCount": 70,
+    "question": "As used in the passage, \"incendiary\" most nearly means",
+    "options": [
+      "likely to provoke conflict",
+      "likely to cool debate",
+      "likely to preserve facts",
+      "likely to cause rain in a different context"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The clueÃ¢â‚¬â€\"Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The candidate avoided incendiary language while describing the disputed agreement.\"Ã¢â‚¬â€shows that incendiary means likely to provoke conflict in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-368",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Hard",
+    "passage": "Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The group remained implacable after several proposals addressed its concerns. The specific consequences in this case require the sense unable to be appeased. Although eager to compromise and temporarily absent could apply in a separate context, they do not fit the relationship established by the passage.",
+    "passageWordCount": 67,
+    "question": "As used in the passage, \"implacable\" most nearly means",
+    "options": [
+      "eager to compromise",
+      "easy to persuade under a broader interpretation",
+      "unable to be appeased",
+      "temporarily absent"
+    ],
+    "answerIndex": 2,
+    "explanationText": "The clueÃ¢â‚¬â€\"Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The group remained implacable after several proposals addressed its concerns.\"Ã¢â‚¬â€shows that implacable means unable to be appeased in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-255",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "Medium",
+    "passage": "At a cave survey, relying on measuring only the widest chamber had made routine decisions convenient, but it left an important local difference unclear. The team therefore began marking narrow passages on a second route rather than treating every case alike. This approach supplied a specific finding: the map included routes used by bats. That finding suggests that conservation planning improved, although limited to this setting. The method was thus useful where measuring only the widest chamber concealed variation and where a targeted response could record overlooked movement.",
+    "passageWordCount": 88,
+    "question": "Which choice best describes how the passage is organized?",
+    "options": [
+      "It argues against its own evidence and ends by reversing the projectÃ¢â‚¬â„¢s purpose. This description goes beyond the relationship established in the passage.",
+      "It presents a practical but incomplete approach, describes a targeted alternative, and qualifies the result.",
+      "It compares unrelated locations before offering a method for none of them",
+      "It gives the final result first and then supplies contradictory procedures"
+    ],
+    "answerIndex": 1,
+    "explanationText": "The passage begins with the convenience of measuring only the widest chamber, introduces marking narrow passages on a second route, and then qualifies the finding that the map included routes used by bats. It therefore favors a targeted approach to record overlooked movement where local variation matters.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-427",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "Hard",
+    "passage": "At a vintage camera club, advocates of cleaning lenses with dry cloths regarded a broad, uniform procedure as adequate because it was easier to repeat. That view did not account for a difference exposed by testing a dampened microfiber patch. The project found that dust lifted without loosening coatings; the safest cloth became standard. These observations support a limited conclusion rather than a universal rule: the project's setting was not evidence that every site must respond identically. Instead, the uniform procedure may remain useful for simple comparisons, while testing a dampened microfiber patch provides a more discriminating way to avoid damage to lens coatings.",
+    "passageWordCount": 104,
+    "question": "In the context of the passage, the finding that dust lifted without loosening coatings mainly serves to",
+    "options": [
+      "challenge the assumption underlying cleaning lenses with dry cloths by demonstrating a relevant local difference",
+      "prove that every use of cleaning lenses with dry cloths is necessarily useless. The passage gives no evidence for this broader interpretation.",
+      "show that a vintage camera club is representative of every setting",
+      "replace the projectÃ¢â‚¬â„¢s method with an unsupported prediction"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The uniform approach and testing a dampened microfiber patch are distinguished through the evidence that dust lifted without loosening coatings. Because the passage limits that evidence to the tested setting, the argument supports efforts to avoid damage to lens coatings in specific contexts rather than a universal rule.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-458",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "Hard",
+    "passage": "Text 1: A review of a reusable cafeteria-container trial argues that aggregate benefits outweigh the remaining costs because container returns show improvement. It supports this judgment with the organizers' preliminary review connects the change to the measured benefit. It also presents dishwashing capacity as evidence that the proposed change is practical.\n\nText 2: A separate commentator offers a qualified assessment: benefits and burdens should be compared separately across affected groups. The commentator cautions that the measure may capture activity without capturing the intended outcome and that single-use waste may differ from the result reported here. The comparison is suggestive where baselines match and inconclusive where they do not.",
+    "passageWordCount": 104,
+    "question": "What would the author of Text 2 say in response to Text 1's interpretation?",
+    "options": [
+      "The commentator would reject the result entirely and claim that a reusable cafeteria-container trial has produced no benefit.",
+      "The commentator would agree that aggregate benefits outweigh the remaining costs in every setting and for every group.",
+      "The commentator would treat the measure may capture activity without capturing the intended outcome as proof that the Text 1 approach is universally ineffective.",
+      "The commentator would accept the reported result only with a qualification: benefits and burdens should be compared separately across affected groups."
+    ],
+    "answerIndex": 3,
+    "explanationText": "Text 1 reports the organizers' preliminary review connects the change to the measured benefit and concludes that aggregate benefits outweigh the remaining costs. Text 2 adds a qualification: benefits and burdens should be compared separately across affected groups; its evidence is the measure may capture activity without capturing the intended outcome. The second view qualifies the aggregate conclusion by attending to distribution.",
+    "status": "approved"
+  },
+  {
+    "id": "II-321",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "Easy",
+    "passage": "At Oak Bend Storage, researchers studied humidity control in grain storage rooms. Rooms with automatic ventilation stayed above the target humidity for 10 hours, compared with 19 hours in manually checked rooms. The evidence suggests that humidity control can improve storage conditions without proving that mold was eliminated. However, grain moisture before storage varied, and inspections did not test every bag. These figures describe the sampled groups only. The report does not address unmeasured outcomes.",
+    "passageWordCount": 75,
+    "question": "Which choice best states the passage's central idea?",
+    "options": [
+      "The study proved that no mold could develop in rooms with automatic ventilation, even though it did not measure every relevant outcome.",
+      "The comparison found that automatic ventilation reduced time above the target humidity in these rooms.",
+      "The researchers measured hours above the target humidity, which by itself answers a different question.",
+      "The passage reports that the comparison produced no meaningful difference between the groups."
+    ],
+    "answerIndex": 1,
+    "explanationText": "The passage reports that automatic ventilation reduced time above the target humidity in these rooms. It also notes that grain moisture before storage varied, and inspections did not test every bag, so the broader claim in the distractors is not established.",
+    "status": "approved"
+  },
+  {
+    "id": "II-420",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "Easy",
+    "passage": "At South Ridge Health Desk, researchers closely studied regional forecasts of spring pollen peaks. Forecast dates fell within one day of the local peak at 5 of 8 stations. The evidence suggests that regional forecasts can provide a useful window without identifying the exact peak at every neighborhood. However, stations differed in nearby vegetation, and the analysis covered one spring. The comparison concerns this measure, not every outcome. No conclusion is offered about unobserved conditions.",
+    "passageWordCount": 75,
+    "question": "Which choice best states the passage's central idea?",
+    "options": [
+      "The comparison found that forecasts approximated local peaks at many stations but not all.",
+      "The study proved that the forecast identified the peak day precisely at every station, even though it did not measure every relevant outcome.",
+      "The researchers measured stations whose local peak was within one day of the forecast, which by itself answers a different question.",
+      "The passage reports that the comparison produced no meaningful difference between the groups."
+    ],
+    "answerIndex": 0,
+    "explanationText": "The passage reports that forecasts approximated local peaks at many stations but not all. It also notes that stations differed in nearby vegetation, and the analysis covered one spring, so the broader claim in the distractors is not established.",
+    "status": "approved"
+  },
+  {
+    "id": "II-387",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "Easy",
+    "passage": "At Pioneer Learning Hub, researchers studied line spacing in an electronic reading interface for this project. Readers using expanded spacing finished in 103 seconds on average, compared with 110 seconds using standard spacing. The evidence suggests that line spacing may affect reading time differently across groups and should not be judged by speed alone. However, participants could choose their preferred display during practice, and comprehension was measured separately. The report separates measurements from broader claims.",
+    "passageWordCount": 75,
+    "question": "Which choice best states the passage's central idea?",
+    "options": [
+      "The study proved that wider spacing made every participant both faster and more accurate, even though it did not measure every relevant outcome.",
+      "The researchers measured seconds to finish a passage, which by itself answers a different question.",
+      "The passage reports that the comparison produced no meaningful difference between the groups.",
+      "The comparison found that completion times differed by spacing condition, but the direction was not identical at every location."
+    ],
+    "answerIndex": 3,
+    "explanationText": "The passage reports that completion times differed by spacing condition, but the direction was not identical at every location. It also notes that participants could choose their preferred display during practice, and comprehension was measured separately, so the broader claim in the distractors is not established.",
+    "status": "approved"
+  },
+  {
+    "id": "II-367",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "Medium",
+    "passage": "At Silver Basin Field Station, researchers studied satellite estimates of seasonal snow-water content. Satellite estimates differed from snow-core measurements by 9 percent at high plots and 18 percent at low plots. The evidence suggests that satellite estimates may be more reliable at the sampled high plots, but performance varied with site conditions. However, plots were sampled on one date, and forest cover varied among locations. The team tested whether satellite readings can replace ground measurements at every elevation. Researchers compared satellite estimates with snow cores collected at high and low elevation plots. The team recalculated errors after excluding plots with dense tree cover. The analysis does not extend beyond the observed groups. The comparison concerns this measure, not every outcome. No causal link was established.",
+    "passageWordCount": 125,
+    "question": "Which finding most directly supports the researchers' conclusion?",
+    "options": [
+      "The researchers used researchers compared satellite estimates with snow cores collected at high and low elevation plots, a detail about procedure rather than the measured result.",
+      "The passage notes that plots were sampled on one date, and forest cover varied among locations, which restricts the conclusion but is not the supporting finding.",
+      "The study set out to examine whether satellite readings can replace ground measurements at every elevation, not whether its results applied universally.",
+      "The passage reports that satellite estimates differed from snow-core measurements by 9 percent at high plots and 18 percent at low plots."
+    ],
+    "answerIndex": 3,
+    "explanationText": "The passage reports that satellite estimates differed from snow-core measurements by 9 percent at high plots and 18 percent at low plots. This is the direct evidence for the stated comparison; plots were sampled on one date, and forest cover varied among locations limits how broadly it can be interpreted.",
+    "status": "approved"
+  },
+  {
+    "id": "II-400",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "Medium",
+    "passage": "At Westfield Grain House, researchers studied humidity control in grain storage rooms in depth. Rooms with automatic ventilation stayed above the target humidity for 7 hours, compared with 16 hours in manually checked rooms. The evidence suggests that humidity control can improve storage conditions without proving that mold was eliminated. However, grain moisture before storage varied, and inspections did not test every bag. The team tested whether a humidity monitor alone prevents mold in stored grain. Operators paired room humidity logs with periodic grain-quality inspections. Inspectors compared grain samples from the same storage depth. The report does not address unmeasured outcomes. The analysis does not extend beyond the observed groups. The comparison concerns this measure, not every outcome. No conclusion is offered about unobserved conditions.",
+    "passageWordCount": 125,
+    "question": "Which choice accurately describes the evidence reported in the passage?",
+    "options": [
+      "The data show that rooms with automatic ventilation stayed above the target humidity for 7 hours, compared with 16 hours in manually checked rooms.",
+      "The data prove that no mold could develop in rooms with automatic ventilation, beyond the locations and conditions actually measured.",
+      "The results show the opposite pattern, with the comparison group recording the more favorable outcome.",
+      "The team described operators paired room humidity logs with periodic grain-quality inspections, but the passage gives no measurements."
+    ],
+    "answerIndex": 0,
+    "explanationText": "The passage reports that rooms with automatic ventilation stayed above the target humidity for 7 hours, compared with 16 hours in manually checked rooms. This is the direct evidence for the stated comparison; grain moisture before storage varied, and inspections did not test every bag limits how broadly it can be interpreted.",
+    "status": "approved"
+  },
+  {
+    "id": "II-428",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "Hard",
+    "passage": "At Pine Hill College, researchers studied students' use of annotated bibliographies. Submitting students averaged 83 points on a source-evaluation task, while other students averaged 78 points. The evidence suggests that bibliography submission was associated with stronger scores in this sample, though it may not have caused them. However, students selected whether to submit the bibliographies, and their prior research experience was not recorded. The team tested whether students who submit annotated bibliographies identify stronger sources. Faculty compared source-evaluation scores from students who chose to submit annotated bibliographies and students who did not. Faculty repeated the scoring with a second evaluator who did not know which students had submitted. A quick reading might suggest that requiring bibliographies would raise every student's score by the observed difference. That reading is misleading: the measured outcome was points on a source-evaluation task, not the effect of a mandatory assignment. Scope is limited because students selected whether to submit the bibliographies, and their prior research experience was not recorded. No conclusion is offered about unobserved conditions. No cause was established.",
+    "passageWordCount": 175,
+    "question": "Which inference is best supported by the passage?",
+    "options": [
+      "The evidence suggests that bibliography submission was associated with stronger scores in this sample, though it may not have caused them.",
+      "The results establish that requiring bibliographies would raise every student's score by the observed difference, including in settings the researchers did not examine.",
+      "Because students selected whether to submit the bibliographies, and their prior research experience was not recorded, the measurements cannot support even a limited conclusion.",
+      "The comparison proves that the measured outcome caused every difference between the groups."
+    ],
+    "answerIndex": 0,
+    "explanationText": "The passage supports the limited inference that bibliography submission was associated with stronger scores in this sample, though it may not have caused them. It cautions that students selected whether to submit the bibliographies, and their prior research experience was not recorded, so the absolute or causal claims go beyond the evidence.",
+    "status": "approved"
+  },
+  {
+    "id": "II-488",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "Hard",
+    "passage": "At West Plateau Field Region, researchers studied geological boundary mapping from airborne magnetic surveys. Magnetic boundaries matched the sampled rock transition within 33 meters at 11 of the checked transects. The evidence suggests that magnetic patterns can guide sampling without establishing the location or size of an ore body. However, outcrops were sparse, and the survey measured magnetic response rather than ore concentration. The team tested whether a magnetic boundary on a survey map marks the exact edge of an ore deposit. Geologists compared airborne magnetic readings with later rock samples from accessible outcrops. The team compared adjacent transects where rock samples were available. A quick reading might suggest that the mapped boundary identified the exact limit of economically usable ore. That reading is misleading: the measured outcome was meters between the mapped boundary and sampled rock transition, not ore concentration or the deposit's exact economic boundary. Scope is limited because outcrops were sparse, and the survey measured magnetic response rather than ore concentration. The report does not address unmeasured outcomes. No cause was established.",
+    "passageWordCount": 175,
+    "question": "Which inference is best supported by the passage?",
+    "options": [
+      "The evidence suggests that magnetic patterns can guide sampling without establishing the location or size of an ore body.",
+      "The results establish that the mapped boundary identified the exact limit of economically usable ore, including in settings the researchers did not examine.",
+      "Because outcrops were sparse, and the survey measured magnetic response rather than ore concentration, the measurements cannot support even a limited conclusion.",
+      "The comparison proves that the measured outcome caused every difference between the groups."
+    ],
+    "answerIndex": 0,
+    "explanationText": "The passage supports the limited inference that magnetic patterns can guide sampling without establishing the location or size of an ore body. It cautions that outcrops were sparse, and the survey measured magnetic response rather than ore concentration, so the absolute or causal claims go beyond the evidence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-211",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Hard",
+    "passage": "The renovations ended _____ the museum reopened at noon.",
+    "passageWordCount": 9,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      " because",
+      ";",
+      ".",
+      ","
+    ],
+    "answerIndex": 2,
+    "explanationText": "A period separates the first complete sentence from the second complete sentence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-116",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Medium",
+    "passage": "The inspection revealed one problem _____ the west exit remained blocked.",
+    "passageWordCount": 11,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      ",",
+      ";",
+      "?",
+      ":"
+    ],
+    "answerIndex": 3,
+    "explanationText": "A colon introduces and frames the specific problem, change, principle, solution, or items that follow.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-201",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Hard",
+    "passage": "The renovations ended _____ the museum reopened at noon.",
+    "passageWordCount": 9,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      ",",
+      " because",
+      ";",
+      "."
+    ],
+    "answerIndex": 3,
+    "explanationText": "A period separates the first complete sentence from the second complete sentence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-221",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Hard",
+    "passage": "The renovations ended _____ the museum reopened at noon.",
+    "passageWordCount": 9,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      ".",
+      ",",
+      ";",
+      " because"
+    ],
+    "answerIndex": 0,
+    "explanationText": "A period separates the first complete sentence from the second complete sentence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-475",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "Hard",
+    "passage": "The workshop was designed to encourage careful listening, thoughtful discussion, and _____.",
+    "passageWordCount": 12,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "there should be clear responses",
+      "clear responses",
+      "to respond clearly",
+      "responding clearly"
+    ],
+    "answerIndex": 1,
+    "explanationText": "\"Clear responses\" is structurally parallel with \"careful listening\" and \"thoughtful discussion.\"",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-392",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "Medium",
+    "passage": "When the coordinators asked for feedback, the farm apprentices and the weekly yield presented _____ to the panel.",
+    "passageWordCount": 18,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "theirs",
+      "his or her",
+      "its",
+      "their"
+    ],
+    "answerIndex": 3,
+    "explanationText": "The possessive pronoun \"their\" matches the referenced participants and number.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-455",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "Hard",
+    "passage": "The workshop was designed to encourage careful listening, thoughtful discussion, and _____.",
+    "passageWordCount": 12,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "responding clearly",
+      "to respond clearly",
+      "clear responses",
+      "there should be clear responses"
+    ],
+    "answerIndex": 2,
+    "explanationText": "\"Clear responses\" is structurally parallel with \"careful listening\" and \"thoughtful discussion.\"",
+    "status": "approved"
+  },
+  {
+    "id": "EI-419",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "Hard",
+    "passage": "The class used a weekly chart to track recycling contamination. _____, students audited bins, next matched tags to buildings, and later posted reminders. The recorded result is specific to the conditions described. The team kept enough detail to distinguish this effect from a later change.",
+    "passageWordCount": 45,
+    "question": "Which choice most logically completes the text?",
+    "options": [
+      "Moreover",
+      "However",
+      "Afterward",
+      "Therefore"
+    ],
+    "answerIndex": 2,
+    "explanationText": "The passage moves from an initial action to a later step in a clear order.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-243",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "Medium",
+    "passage": "A textile conservator tested a vacuum method on a torn ceremonial cloth. _____, the method removed dust but could pull at the cloth's weakened fibers. Its practical value depends on interpreting the result within the stated scope.",
+    "passageWordCount": 37,
+    "question": "Which choice most logically completes the text?",
+    "options": [
+      "Moreover",
+      "Therefore",
+      "However",
+      "For example"
+    ],
+    "answerIndex": 2,
+    "explanationText": "The second idea presents a limitation or difference that conflicts with the initial observation.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-373",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "Hard",
+    "passage": "The school replaced printed worksheets with shared digital documents. _____, the school also kept paper copies for students who requested them. The result should be reviewed alongside earlier measurements rather than in isolation. A consistent record makes this particular change easier to verify. The recorded result is specific to the conditions described.",
+    "passageWordCount": 52,
+    "question": "Which transition best completes the text?",
+    "options": [
+      "Furthermore",
+      "However",
+      "Therefore",
+      "For example"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The following detail adds another feature or benefit to the point just made.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-486",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "Hard",
+    "passage": "Notes:\n- At Town Plaza, staff tested public piano placement to address few spontaneous performances in a civic plaza.\n- The measure for performances logged was 9 performances per week initially, 14 at midpoint, and 20 at trial's end.\n- For playing sessions at one piano in a covered plaza, volunteers counted distinct performances.\n- The records cover one plaza during the summer program; rainy days reduced access to the plaza.\n- The log did not record audience size. The observation period lasted seven weeks.",
+    "passageWordCount": 79,
+    "question": "Writing about public piano placement at Town Plaza, the student wants to compare the outcome at the start and end of the trial. Which choice best uses the notes?",
+    "options": [
+      "At Town Plaza, the final recorded measure for performances logged was 14 performances per week, the midpoint reading.",
+      "The notes describe playing sessions at one piano in a covered plaza, but this detail does not compare the start and end measurements.",
+      "The trial proves that public piano placement produced the same change, from 9 to 20 performances per week, at every site in the region.",
+      "At Town Plaza, the recorded measure for performances logged rose from 9 to 20 performances per week between the start and end of the trial."
+    ],
+    "answerIndex": 3,
+    "explanationText": "It compares the start and end readings at Town Plaza; the other choices substitute a midpoint, report method alone, or overgeneralize.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-493",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "Hard",
+    "passage": "Notes:\n- To address heat stress on young nursery corals, staff at East Frame piloted coral nursery shade screens.\n- Readings for coral-fragment survival rate were 72 percent initially, 80 midway, and 87 finally.\n- The team drew on fragments in six matched nursery frames; divers counted living fragments at each visit.\n- The measurements came from one shallow-water nursery site; the nursery had no unscreened frame at one depth.\n- Growth rate was measured separately from survival. The observation period lasted twelve weeks.",
+    "passageWordCount": 78,
+    "question": "To describe how the outcome changed across the three checkpoints in a report on coral nursery shade screens at East Frame, which choice best uses the notes?",
+    "options": [
+      "At East Frame, the recorded measure for coral-fragment survival rate increased at each checkpoint: it was 72, 80, and 87 percent at the three checkpoints.",
+      "At East Frame, the measure for coral-fragment survival rate moved from 72 to 87 percent, without describing the midpoint reading.",
+      "At East Frame, the recorded measure for coral-fragment survival rate decreased at each checkpoint, from 72 through 80 to 87 percent.",
+      "The results prove that coral nursery shade screens will produce the same patternâ€”72, 80, and 87 percentâ€”at every site."
+    ],
+    "answerIndex": 0,
+    "explanationText": "It uses all three readings to describe the trend; the alternatives omit a checkpoint, reverse the direction, or claim an unsupported universal pattern.",
+    "status": "approved"
+  }
+]

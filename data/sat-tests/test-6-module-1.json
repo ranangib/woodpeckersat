@@ -1,0 +1,488 @@
+[
+  {
+    "id": "CS-044",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Easy",
+    "passage": "The plain label made the contents clear without using any decorative art. This concrete detail shows that plain means simple and unadorned rather than a conflicting or unrelated sense. The chosen sense follows directly from how plain is used in the observation.",
+    "passageWordCount": 42,
+    "question": "As used in the passage, \"plain\" most nearly means",
+    "options": [
+      "exceptionally rare",
+      "deceptive",
+      "simple and unadorned",
+      "colorful when used more generally"
+    ],
+    "answerIndex": 2,
+    "explanationText": "The clueÃ¢â‚¬â€\"The plain label made the contents clear without using any decorative art.\"Ã¢â‚¬â€shows that plain means simple and unadorned in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-194",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Medium",
+    "passage": "The chosen sense follows directly from how induce is used in the observation. In this context, induce carries the sense of cause. Prevent or imitate would describe a different situation, and neither accounts for the stated detail. The chosen sense follows directly from how induce is used in the observation.",
+    "passageWordCount": 50,
+    "question": "As used in the passage, \"induce\" most nearly means",
+    "options": [
+      "prevent",
+      "describe",
+      "imitate",
+      "cause"
+    ],
+    "answerIndex": 3,
+    "explanationText": "The clueÃ¢â‚¬â€\"The chosen sense follows directly from how induce is used in the observation.\"Ã¢â‚¬â€shows that induce means cause in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-232",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Medium",
+    "passage": "In this context, ubiquitous carries the sense of present everywhere. In this context, ubiquitous carries the sense of present everywhere. Present in only one place or difficult to see would describe a different situation, and neither accounts for the stated detail. The chosen sense follows directly from how ubiquitous is used in the observation.",
+    "passageWordCount": 54,
+    "question": "As used in the passage, \"ubiquitous\" most nearly means",
+    "options": [
+      "present in only one place",
+      "recently invented",
+      "present everywhere",
+      "difficult to see"
+    ],
+    "answerIndex": 2,
+    "explanationText": "The clueÃ¢â‚¬â€\"In this context, ubiquitous carries the sense of present everywhere.\"Ã¢â‚¬â€shows that ubiquitous means present everywhere in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-214",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Medium",
+    "passage": "In this context, relegate carries the sense of assign to lower status. In this context, relegate carries the sense of assign to lower status. Remove without explanation or give primary status would describe a different situation, and neither accounts for the stated detail. The chosen sense follows directly from how relegate is used in the observation.",
+    "passageWordCount": 56,
+    "question": "As used in the passage, \"relegate\" most nearly means",
+    "options": [
+      "copy for every group",
+      "remove without explanation",
+      "give primary status",
+      "assign to lower status"
+    ],
+    "answerIndex": 3,
+    "explanationText": "The clueÃ¢â‚¬â€\"In this context, relegate carries the sense of assign to lower status.\"Ã¢â‚¬â€shows that relegate means assign to lower status in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-377",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Hard",
+    "passage": "Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The defense could adduce a signed invoice but not an eyewitness. The specific consequences in this case require the sense offer as evidence. Although remove as evidence and rewrite from memory could apply in a separate context, they do not fit the relationship established by the passage.",
+    "passageWordCount": 68,
+    "question": "As used in the passage, \"adduce\" most nearly means",
+    "options": [
+      "offer as evidence",
+      "remove as evidence",
+      "conceal from view",
+      "rewrite from memory"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The clueÃ¢â‚¬â€\"Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The defense could adduce a signed invoice but not an eyewitness.\"Ã¢â‚¬â€shows that adduce means offer as evidence in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-277",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "Medium",
+    "passage": "At a hiking council, relying on marking only the longest route had made routine decisions convenient, but it left an important local difference unclear. The team therefore began adding side trails for shorter walks rather than treating every case alike. This approach supplied a specific finding: families used the park without reaching a summit. That finding suggests that public access expanded, although limited to this setting. The method was thus useful where marking only the longest route concealed variation and where a targeted response could offer several levels of use.",
+    "passageWordCount": 90,
+    "question": "What is the primary function of the final sentence?",
+    "options": [
+      "It declares that marking only the longest route should never be used. The passage specifically excludes this conclusion.",
+      "It repeats the finding families used the park without reaching a summit without explaining its purpose",
+      "It extends the projectÃ¢â‚¬â„¢s evidence to every possible location",
+      "It identifies the context in which the new method can offer several levels of use despite the limits of the study."
+    ],
+    "answerIndex": 3,
+    "explanationText": "The passage begins with the convenience of marking only the longest route, introduces adding side trails for shorter walks, and then qualifies the finding that families used the park without reaching a summit. It therefore favors a targeted approach to offer several levels of use where local variation matters.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-433",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "Hard",
+    "passage": "At a rural clinic, advocates of asking patients to visit the headquarters regarded a broad, uniform procedure as adequate because it was easier to repeat. That view did not account for a difference exposed by holding monthly sessions in village halls. The project found that patients received nearby follow-up care; travel barriers declined. These observations support a limited conclusion rather than a universal rule: the project's setting was not evidence that every site must respond identically. Instead, the uniform procedure may remain useful for simple comparisons, while holding monthly sessions in village halls provides a more discriminating way to bring care closer to patients.",
+    "passageWordCount": 104,
+    "question": "In the context of the passage, the finding that patients received nearby follow-up care mainly serves to",
+    "options": [
+      "challenge the assumption underlying asking patients to visit the headquarters by demonstrating a relevant local difference",
+      "prove that every use of asking patients to visit the headquarters is necessarily useless. The passage gives no evidence for this broader interpretation.",
+      "show that a rural clinic is representative of every setting",
+      "replace the projectÃ¢â‚¬â„¢s method with an unsupported prediction"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The uniform approach and holding monthly sessions in village halls are distinguished through the evidence that patients received nearby follow-up care. Because the passage limits that evidence to the tested setting, the argument supports efforts to bring care closer to patients in specific contexts rather than a universal rule.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-160",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "Easy",
+    "passage": "Text 1: A review of a university early-course advising system says the policy should be adopted widely because semester grades show improvement. In particular, the program's initial report presents a strong increase in the leading measure.\n\nText 2: A separate commentator says implementation should begin in settings that first meet measured local conditions. The commentator points out that the report does not yet compare the same period in a control setting, so this evidence does not settle the broader question.",
+    "passageWordCount": 76,
+    "question": "Based on Text 2, how would the author most likely respond to the claim in Text 1?",
+    "options": [
+      "The commentator would reject the result entirely and claim that a university early-course advising system has produced no benefit.",
+      "The commentator would agree that the policy should be adopted widely in every setting and for every group.",
+      "The commentator would accept the reported result only with a qualification: implementation should begin in settings that first meet measured local conditions.",
+      "The commentator would treat the report does not yet compare the same period in a control setting as proof that the Text 1 approach is universally ineffective."
+    ],
+    "answerIndex": 2,
+    "explanationText": "Text 1 reports the program's initial report presents a strong increase in the leading measure and concludes that the policy should be adopted widely. Text 2 adds a qualification: implementation should begin in settings that first meet measured local conditions; its evidence is the report does not yet compare the same period in a control setting. The first text supports broad adoption, while the second limits that inference by emphasizing local conditions.",
+    "status": "approved"
+  },
+  {
+    "id": "II-429",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "Easy",
+    "passage": "At Linden Bay Wharf, researchers studied ferry transfer buffers during winter service. Buffered connections met the onward departure time in 89 percent of logged trips, compared with 76 percent without a buffer. The evidence suggests that a buffer may improve connection reliability under the recorded conditions without eliminating missed trips. However, weather-related cancellations were excluded, and the records covered only winter weekdays. The reported averages do not describe every individual. No causal link was established.",
+    "passageWordCount": 75,
+    "question": "Which choice best states the passage's central idea?",
+    "options": [
+      "The study proved that the buffer guaranteed that every passenger made every connection, even though it did not measure every relevant outcome.",
+      "The comparison found that buffered trips more often met the onward departure time, but some connections were still missed.",
+      "The researchers measured percent of trips meeting the onward departure time, which by itself answers a different question.",
+      "The passage reports that the comparison produced no meaningful difference between the groups."
+    ],
+    "answerIndex": 1,
+    "explanationText": "The passage reports that buffered trips more often met the onward departure time, but some connections were still missed. It also notes that weather-related cancellations were excluded, and the records covered only winter weekdays, so the broader claim in the distractors is not established.",
+    "status": "approved"
+  },
+  {
+    "id": "II-255",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "Easy",
+    "passage": "At East Gate Visitor Center, researchers studied translation quality in an automated public-information kiosk for this project. Automated versions preserved the main instruction in 39 of 48 reviewed notices. The evidence suggests that the system conveyed the main point in many notices without establishing equal clarity in every conversation. However, reviewers assessed written notices only, and the sample covered two languages. These figures describe the sampled groups only. The report does not address unmeasured outcomes.",
+    "passageWordCount": 75,
+    "question": "Which choice best states the passage's central idea?",
+    "options": [
+      "The study proved that the kiosk translated every public interaction perfectly, even though it did not measure every relevant outcome.",
+      "The researchers measured notices preserving the main instruction, which by itself answers a different question.",
+      "The passage reports that the comparison produced no meaningful difference between the groups.",
+      "The comparison found that most reviewed notices retained their main instruction, but some wording differed."
+    ],
+    "answerIndex": 3,
+    "explanationText": "The passage reports that most reviewed notices retained their main instruction, but some wording differed. It also notes that reviewers assessed written notices only, and the sample covered two languages, so the broader claim in the distractors is not established.",
+    "status": "approved"
+  },
+  {
+    "id": "II-381",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "Easy",
+    "passage": "At Pine Bluff Ruins, researchers studied clay-source identification in archaeological pottery. 20 of 29 fragments matched a local clay profile within the study threshold. The evidence suggests that a profile can support a possible source match without identifying how an artifact traveled. However, some source deposits were not sampled, and several regional clays had overlapping profiles. No conclusion is offered about unobserved conditions. These results apply to the observed period. No causal link was established.",
+    "passageWordCount": 75,
+    "question": "Which choice best states the passage's central idea?",
+    "options": [
+      "The study proved that every matching fragment was made at the excavation site, even though it did not measure every relevant outcome.",
+      "The comparison found that many fragments were compatible with local clay, but chemical similarity did not map a trade route.",
+      "The researchers measured fragments meeting the local-profile threshold, which by itself answers a different question.",
+      "The passage reports that the comparison produced no meaningful difference between the groups."
+    ],
+    "answerIndex": 1,
+    "explanationText": "The passage reports that many fragments were compatible with local clay, but chemical similarity did not map a trade route. It also notes that some source deposits were not sampled, and several regional clays had overlapping profiles, so the broader claim in the distractors is not established.",
+    "status": "approved"
+  },
+  {
+    "id": "II-223",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "Medium",
+    "passage": "At Dawn Ridge Station, researchers closely studied star visibility through observatory filters. The filter showed 4 more stars on hazy nights but 9 fewer on clear nights. The evidence suggests that a filter's usefulness depends on conditions rather than increasing visible stars in every setting. However, only two weather categories were sampled, and observers did not count the same number of nights in each. The team tested whether a light-pollution filter reveals more stars on every night. Observers counted stars in matched sky regions with and without a filter. A second observer counted the same marked regions without seeing the first observer's totals. The comparison concerns this measure, not every outcome. No conclusion is offered about unobserved conditions. These results apply to the observed period.",
+    "passageWordCount": 125,
+    "question": "Which finding most directly supports the researchers' conclusion?",
+    "options": [
+      "The researchers used observers counted stars in matched sky regions with and without a filter, a detail about procedure rather than the measured result.",
+      "The passage notes that only two weather categories were sampled, and observers did not count the same number of nights in each, which restricts the conclusion but is not the supporting finding.",
+      "The study set out to examine whether a light-pollution filter reveals more stars on every night, not whether its results applied universally.",
+      "The passage reports that the filter showed 4 more stars on hazy nights but 9 fewer on clear nights."
+    ],
+    "answerIndex": 3,
+    "explanationText": "The passage reports that the filter showed 4 more stars on hazy nights but 9 fewer on clear nights. This is the direct evidence for the stated comparison; only two weather categories were sampled, and observers did not count the same number of nights in each limits how broadly it can be interpreted.",
+    "status": "approved"
+  },
+  {
+    "id": "II-340",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "Medium",
+    "passage": "At Blue Peak Melt Site, researchers studied timing of glacier meltwater measurements. Midday flow readings were 35 liters per second, compared with 19 liters per second at dawn. The evidence suggests that a daily sample can miss within-day variation and should not automatically be treated as a daily total. However, measurements covered four clear-weather days, and no overnight samples were collected. The team tested whether a single daily water sample represents the glacier's full meltwater output. Field teams sampled the same channel at dawn, midday, and evening. Teams compared readings from the same channel cross-section. The report does not address unmeasured outcomes. The analysis does not extend beyond the observed groups. The comparison concerns this measure, not every outcome. No causal link was established here.",
+    "passageWordCount": 125,
+    "question": "Which choice accurately describes the evidence reported in the passage?",
+    "options": [
+      "The data show that midday flow readings were 35 liters per second, compared with 19 liters per second at dawn.",
+      "The data prove that the midday reading equaled the glacier's total water output for the entire day, beyond the locations and conditions actually measured.",
+      "The results show the opposite pattern, with the comparison group recording the more favorable outcome.",
+      "The team described field teams sampled the same channel at dawn, midday, and evening, but the passage gives no measurements."
+    ],
+    "answerIndex": 0,
+    "explanationText": "The passage reports that midday flow readings were 35 liters per second, compared with 19 liters per second at dawn. This is the direct evidence for the stated comparison; measurements covered four clear-weather days, and no overnight samples were collected limits how broadly it can be interpreted.",
+    "status": "approved"
+  },
+  {
+    "id": "II-272",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "Hard",
+    "passage": "At Bayshore Institute, researchers studied students' use of annotated bibliographies for this project. Submitting students averaged 85 points on a source-evaluation task, while other students averaged 80 points. The evidence suggests that bibliography submission was associated with stronger scores in this sample, though it may not have caused them. However, students selected whether to submit the bibliographies, and their prior research experience was not recorded. The team tested whether students who submit annotated bibliographies identify stronger sources. Faculty compared source-evaluation scores from students who chose to submit annotated bibliographies and students who did not. Faculty repeated the scoring with a second evaluator who did not know which students had submitted. A quick reading might suggest that requiring bibliographies would raise every student's score by the observed difference. That reading is misleading: the measured outcome was points on a source-evaluation task, not the effect of a mandatory assignment. Scope is limited because students selected whether to submit the bibliographies, and their prior research experience was not recorded. The analysis does not extend beyond the observed groups.",
+    "passageWordCount": 175,
+    "question": "Which inference is best supported by the passage?",
+    "options": [
+      "The evidence suggests that bibliography submission was associated with stronger scores in this sample, though it may not have caused them.",
+      "The results establish that requiring bibliographies would raise every student's score by the observed difference, including in settings the researchers did not examine.",
+      "Because students selected whether to submit the bibliographies, and their prior research experience was not recorded, the measurements cannot support even a limited conclusion.",
+      "The comparison proves that the measured outcome caused every difference between the groups."
+    ],
+    "answerIndex": 0,
+    "explanationText": "The passage supports the limited inference that bibliography submission was associated with stronger scores in this sample, though it may not have caused them. It cautions that students selected whether to submit the bibliographies, and their prior research experience was not recorded, so the absolute or causal claims go beyond the evidence.",
+    "status": "approved"
+  },
+  {
+    "id": "II-401",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "Hard",
+    "passage": "At Westfield Grain House, researchers closely studied humidity control in grain storage rooms. Rooms with automatic ventilation stayed above the target humidity for 7 hours, compared with 16 hours in manually checked rooms. The evidence suggests that humidity control can improve storage conditions without proving that mold was eliminated. However, grain moisture before storage varied, and inspections did not test every bag. The team tested whether a humidity monitor alone prevents mold in stored grain. Operators paired room humidity logs with periodic grain-quality inspections. Inspectors compared grain samples from the same storage depth. A quick reading might suggest that no mold could develop in rooms with automatic ventilation. That reading is misleading: the measured outcome was hours above the target humidity, not whether every grain sample remained mold-free. Scope is limited because grain moisture before storage varied, and inspections did not test every bag. The report does not address unmeasured outcomes. The analysis does not extend beyond the observed groups. The comparison concerns this measure, not every outcome. No conclusion is offered about unobserved conditions.",
+    "passageWordCount": 175,
+    "question": "Which inference is best supported by the passage?",
+    "options": [
+      "The results establish that no mold could develop in rooms with automatic ventilation, including in settings the researchers did not examine.",
+      "The evidence suggests that humidity control can improve storage conditions without proving that mold was eliminated.",
+      "Because grain moisture before storage varied, and inspections did not test every bag, the measurements cannot support even a limited conclusion.",
+      "The comparison proves that the measured outcome caused every difference between the groups."
+    ],
+    "answerIndex": 1,
+    "explanationText": "The passage supports the limited inference that humidity control can improve storage conditions without proving that mold was eliminated. It cautions that grain moisture before storage varied, and inspections did not test every bag, so the absolute or causal claims go beyond the evidence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-114",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Medium",
+    "passage": "The meeting schedule offered a solution _____ brief reviews replaced lengthy lectures.",
+    "passageWordCount": 12,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      ",",
+      ";",
+      "?",
+      ":"
+    ],
+    "answerIndex": 3,
+    "explanationText": "A colon introduces and frames the specific problem, change, principle, solution, or items that follow.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-236",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Hard",
+    "passage": "The renovations ended _____ the museum reopened at noon.",
+    "passageWordCount": 9,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      ";",
+      ".",
+      ",",
+      " because"
+    ],
+    "answerIndex": 1,
+    "explanationText": "A period separates the first complete sentence from the second complete sentence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-166",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Medium",
+    "passage": "After the instruments were calibrated _____ the technician began the trial.",
+    "passageWordCount": 11,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      ";",
+      ",",
+      " ",
+      "?"
+    ],
+    "answerIndex": 1,
+    "explanationText": "The introductory dependent clause is separated from the independent main clause with a comma.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-218",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Hard",
+    "passage": "A storm delayed the ferry _____ passengers remained sheltered at the terminal.",
+    "passageWordCount": 12,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      ";",
+      " because",
+      ".",
+      ","
+    ],
+    "answerIndex": 2,
+    "explanationText": "A period separates the first complete sentence from the second complete sentence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-367",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "Medium",
+    "passage": "When the coordinators asked for feedback, the youth orchestra and the selected pieces presented _____ to the panel.",
+    "passageWordCount": 18,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "his or her",
+      "theirs",
+      "its",
+      "their"
+    ],
+    "answerIndex": 2,
+    "explanationText": "The possessive pronoun \"its\" matches the referenced participants and number.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-445",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "Hard",
+    "passage": "Designed for frequent use, _____ made the writing tutors more resistant to damage.",
+    "passageWordCount": 13,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "its design was",
+      "a reinforced frame",
+      "the frame was",
+      "having reinforced"
+    ],
+    "answerIndex": 1,
+    "explanationText": "The opening modifier logically describes the reinforced frame that follows.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-466",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "Hard",
+    "passage": "The workshop was designed to encourage careful listening, thoughtful discussion, and _____.",
+    "passageWordCount": 12,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "responding clearly",
+      "to respond clearly",
+      "there should be clear responses",
+      "clear responses"
+    ],
+    "answerIndex": 3,
+    "explanationText": "\"Clear responses\" is structurally parallel with \"careful listening\" and \"thoughtful discussion.\"",
+    "status": "approved"
+  },
+  {
+    "id": "EI-250",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "Medium",
+    "passage": "The park planted flowering ground cover along a steep path. _____, the cover stabilizes the slope, though regular watering is necessary during establishment. The result should be reviewed alongside earlier measurements rather than in isolation.",
+    "passageWordCount": 35,
+    "question": "Which choice completes the text with the most logical transition?",
+    "options": [
+      "Moreover",
+      "Therefore",
+      "Even so",
+      "For example"
+    ],
+    "answerIndex": 2,
+    "explanationText": "The last clause limits or complicates the benefit or claim established before the blank.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-222",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "Medium",
+    "passage": "The city moved a street market to a nearby plaza. _____, the plaza offers more shade but has narrower pedestrian lanes. The recorded result is specific to the conditions described. The team kept enough detail to distinguish this effect from a later change.",
+    "passageWordCount": 43,
+    "question": "Which transition best completes the text?",
+    "options": [
+      "Therefore",
+      "However",
+      "Moreover",
+      "For example"
+    ],
+    "answerIndex": 1,
+    "explanationText": "The second idea presents a limitation or difference that conflicts with the initial observation.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-424",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "Hard",
+    "passage": "A public garden opened a new sensory bed. _____, the bed offers varied experiences, though some plants may not remain safe to touch. Later checks will need to use the same observation method. The finding offers a useful basis for a narrower, well-defined comparison. Its practical value depends on interpreting the result within the stated scope.",
+    "passageWordCount": 56,
+    "question": "Which choice completes the text with the most logical transition?",
+    "options": [
+      "Therefore",
+      "Even so",
+      "Moreover",
+      "For example"
+    ],
+    "answerIndex": 1,
+    "explanationText": "The last clause limits or complicates the benefit or claim established before the blank.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-287",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "Medium",
+    "passage": "Notes:\n- To address crowding near train doors, staff at Museum Platform piloted rail platform queue markings.\n- Readings for boarding time were 96 seconds per train initially, 85 midway, and 76 finally.\n- The team drew on weekday boarding at one central platform; observers timed arrivals from first door opening.\n- The measurements came from one platform on weekday mornings; train loads varied by time of day.\n- No passenger count was available for two trains. The observation period lasted three weeks.",
+    "passageWordCount": 77,
+    "question": "To describe how the outcome changed across the three checkpoints in a report on rail platform queue markings at Museum Platform, which choice best uses the notes?",
+    "options": [
+      "The results prove that rail platform queue markings will produce the same patternâ€”96, 85, and 76 seconds per trainâ€”at every site.",
+      "At Museum Platform, the recorded measure for boarding time increased at each checkpoint, from 96 through 85 to 76 seconds per train.",
+      "At Museum Platform, the measure for boarding time moved from 96 to 76 seconds per train, without describing the midpoint reading.",
+      "At Museum Platform, the recorded measure for boarding time declined at each checkpoint: it was 96, 85, and 76 seconds per train at the three checkpoints."
+    ],
+    "answerIndex": 3,
+    "explanationText": "It uses all three readings to describe the trend; the alternatives omit a checkpoint, reverse the direction, or claim an unsupported universal pattern.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-305",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "Medium",
+    "passage": "Notes:\n- Staff at North Team piloted structured warm-up routine in response to muscle complaints after track practice.\n- For reported muscle complaints, readings were 20 reports per month initially, 16 midway, and 12 finally.\n- The sample comprised incident forms from the junior track team; the coach reviewed forms after each practice.\n- The study was confined to one junior track team over one season, and athletes submitted their own incident reports.\n- Practice duration remained about 90 minutes. The observation period lasted four months.",
+    "passageWordCount": 80,
+    "question": "At North Team, the student studied structured warm-up routine and wants to emphasize a limitation on interpreting the measured result. Which choice most effectively meets that goal?",
+    "options": [
+      "The staff recorded reported muscle complaints at three checkpoints, but this summary leaves out the study's limitation.",
+      "Despite the listed procedure, no measurement of reported muscle complaints was collected at North Team or at any other point in the study.",
+      "At North Team, the recorded measure for reported muscle complaints changed from 20 to 12 reports per month, but athletes submitted their own incident reports.",
+      "At North Team, the recorded measure for reported muscle complaints changed from 20 to 12 reports per month, proving the intervention works in all settings."
+    ],
+    "answerIndex": 2,
+    "explanationText": "It reports the measured change and the stated limitation; the alternatives either erase the caveat, deny that data exist, or omit the limitation.",
+    "status": "approved"
+  }
+]

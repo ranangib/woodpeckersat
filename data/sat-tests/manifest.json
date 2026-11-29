@@ -2043,6 +2043,94 @@
           "id": "EI-444"
         }
       ]
+    },
+    {
+      "test": 6,
+      "module": 1,
+      "file": "data/sat-tests/test-6-module-1.json",
+      "questionCount": 27,
+      "difficulty": {
+        "Easy": 5,
+        "Medium": 13,
+        "Hard": 9
+      }
+    },
+    {
+      "test": 6,
+      "module": 2,
+      "file": "data/sat-tests/test-6-module-2.json",
+      "questionCount": 27,
+      "difficulty": {
+        "Medium": 7,
+        "Hard": 17,
+        "Easy": 3
+      }
+    },
+    {
+      "test": 7,
+      "module": 1,
+      "file": "data/sat-tests/test-7-module-1.json",
+      "questionCount": 27,
+      "difficulty": {
+        "Easy": 5,
+        "Medium": 13,
+        "Hard": 9
+      }
+    },
+    {
+      "test": 7,
+      "module": 2,
+      "file": "data/sat-tests/test-7-module-2.json",
+      "questionCount": 27,
+      "difficulty": {
+        "Medium": 7,
+        "Hard": 17,
+        "Easy": 3
+      }
+    },
+    {
+      "test": 8,
+      "module": 1,
+      "file": "data/sat-tests/test-8-module-1.json",
+      "questionCount": 27,
+      "difficulty": {
+        "Easy": 5,
+        "Medium": 13,
+        "Hard": 9
+      }
+    },
+    {
+      "test": 8,
+      "module": 2,
+      "file": "data/sat-tests/test-8-module-2.json",
+      "questionCount": 27,
+      "difficulty": {
+        "Medium": 7,
+        "Hard": 17,
+        "Easy": 3
+      }
+    },
+    {
+      "test": 9,
+      "module": 1,
+      "file": "data/sat-tests/test-9-module-1.json",
+      "questionCount": 27,
+      "difficulty": {
+        "Easy": 5,
+        "Medium": 13,
+        "Hard": 9
+      }
+    },
+    {
+      "test": 9,
+      "module": 2,
+      "file": "data/sat-tests/test-9-module-2.json",
+      "questionCount": 27,
+      "difficulty": {
+        "Medium": 7,
+        "Hard": 17,
+        "Easy": 3
+      }
     }
   ]
 }

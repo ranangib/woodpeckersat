@@ -1,0 +1,488 @@
+[
+  {
+    "id": "CS-058",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Easy",
+    "passage": "The chef detected a subtle flavor of rosemary that guests might have missed. This concrete detail shows that subtle means delicate and not obvious rather than a conflicting or unrelated sense. The chosen sense follows directly from how subtle is used in the observation.",
+    "passageWordCount": 44,
+    "question": "As used in the passage, \"subtle\" most nearly means",
+    "options": [
+      "legal and binding",
+      "crude and obvious",
+      "dangerous in a different context",
+      "delicate and not obvious"
+    ],
+    "answerIndex": 3,
+    "explanationText": "The clueÃ¢â‚¬â€\"The chef detected a subtle flavor of rosemary that guests might have missed.\"Ã¢â‚¬â€shows that subtle means delicate and not obvious in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-209",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Medium",
+    "passage": "The chosen sense follows directly from how exacerbate is used in the observation. In this context, exacerbate carries the sense of make worse. Make smaller or make harmless would describe a different situation, and neither accounts for the stated detail. The chosen sense follows directly from how exacerbate is used in the observation.",
+    "passageWordCount": 53,
+    "question": "As used in the passage, \"exacerbate\" most nearly means",
+    "options": [
+      "make worse",
+      "make predictable",
+      "make harmless",
+      "make smaller"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The clueÃ¢â‚¬â€\"The chosen sense follows directly from how exacerbate is used in the observation.\"Ã¢â‚¬â€shows that exacerbate means make worse in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-198",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Medium",
+    "passage": "The committee agreed to endorse the proposal after revisions removed the cost concern. In this context, endorse carries the sense of support publicly. Test privately or deny by force would describe a different situation, and neither accounts for the stated detail. The chosen sense follows directly from how endorse is used in the observation.",
+    "passageWordCount": 54,
+    "question": "As used in the passage, \"endorse\" most nearly means",
+    "options": [
+      "test privately",
+      "change fundamentally",
+      "deny by force",
+      "support publicly"
+    ],
+    "answerIndex": 3,
+    "explanationText": "The clueÃ¢â‚¬â€\"The committee agreed to endorse the proposal after revisions removed the cost concern.\"Ã¢â‚¬â€shows that endorse means support publicly in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-218",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Medium",
+    "passage": "The chosen sense follows directly from how proliferate is used in the observation. In this context, proliferate carries the sense of increase rapidly. Decrease steadily or remain secret would describe a different situation, and neither accounts for the stated detail. The chosen sense follows directly from how proliferate is used in the observation.",
+    "passageWordCount": 53,
+    "question": "As used in the passage, \"proliferate\" most nearly means",
+    "options": [
+      "remain secret",
+      "decrease steadily",
+      "move underground",
+      "increase rapidly"
+    ],
+    "answerIndex": 3,
+    "explanationText": "The clueÃ¢â‚¬â€\"The chosen sense follows directly from how proliferate is used in the observation.\"Ã¢â‚¬â€shows that proliferate means increase rapidly in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-391",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "Hard",
+    "passage": "Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The pellucid lake revealed every rock along the bottom. The specific consequences in this case require the sense clear and easy to perceive. Although decorative and rapidly changing could apply in a separate context, they do not fit the relationship established by the passage.",
+    "passageWordCount": 65,
+    "question": "As used in the passage, \"pellucid\" most nearly means",
+    "options": [
+      "decorative when used more generally",
+      "clear and easy to perceive",
+      "dense and unclear",
+      "rapidly changing"
+    ],
+    "answerIndex": 1,
+    "explanationText": "The clueÃ¢â‚¬â€\"Consider the specific case in this account: Consider the specific case in this account: Consider the specific case in this account: The pellucid lake revealed every rock along the bottom.\"Ã¢â‚¬â€shows that pellucid means clear and easy to perceive in this passage. That interpretation matches the concrete circumstance described.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-262",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "Medium",
+    "passage": "At a school cafeteria, relying on removing unpopular vegetables had made routine decisions convenient, but it left an important local difference unclear. The team therefore began offering small portions of several vegetables rather than treating every case alike. This approach supplied a specific finding: students chose favorites with less waste. That finding suggests that food waste fell while choice rose, although limited to this setting. The method was thus useful where removing unpopular vegetables concealed variation and where a targeted response could increase choice and reduce waste.",
+    "passageWordCount": 87,
+    "question": "What is the primary function of the final sentence?",
+    "options": [
+      "It declares that removing unpopular vegetables should never be used. The passage specifically excludes this conclusion.",
+      "It repeats the finding students chose favorites with less waste without explaining its purpose",
+      "It extends the projectÃ¢â‚¬â„¢s evidence to every possible location",
+      "It identifies the context in which the new method can increase choice and reduce waste despite the limits of the study."
+    ],
+    "answerIndex": 3,
+    "explanationText": "The passage begins with the convenience of removing unpopular vegetables, introduces offering small portions of several vegetables, and then qualifies the finding that students chose favorites with less waste. It therefore favors a targeted approach to increase choice and reduce waste where local variation matters.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-415",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "Hard",
+    "passage": "At a beach erosion agency, advocates of building one tall barrier regarded a broad, uniform procedure as adequate because it was easier to repeat. That view did not account for a difference exposed by placing shorter dunes at staggered points. The project found that waves crossed the dunes less often; the shoreline lost less sand. These observations support a limited conclusion rather than a universal rule: the project's setting was not evidence that every site must respond identically. Instead, the uniform procedure may remain useful for simple comparisons, while placing shorter dunes at staggered points provides a more discriminating way to distribute protection across the beach.",
+    "passageWordCount": 106,
+    "question": "In the context of the passage, the finding that waves crossed the dunes less often mainly serves to",
+    "options": [
+      "challenge the assumption underlying building one tall barrier by demonstrating a relevant local difference",
+      "prove that every use of building one tall barrier is necessarily useless. The passage gives no evidence for this broader interpretation.",
+      "show that a beach erosion agency is representative of every setting",
+      "replace the projectÃ¢â‚¬â„¢s method with an unsupported prediction"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The uniform approach and placing shorter dunes at staggered points are distinguished through the evidence that waves crossed the dunes less often. Because the passage limits that evidence to the tested setting, the argument supports efforts to distribute protection across the beach in specific contexts rather than a universal rule.",
+    "status": "approved"
+  },
+  {
+    "id": "CS-133",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "Easy",
+    "passage": "Text 1: A review of a coastal flood-warning system says aggregate benefits outweigh the remaining costs because evacuation simulations show improvement. In particular, the organizers' preliminary review connects the change to the measured benefit.\n\nText 2: A separate commentator says benefits and burdens should be compared separately across affected groups. The commentator points out that results were strongest for the first cohort and less clear afterward, so this evidence does not settle the broader question.",
+    "passageWordCount": 71,
+    "question": "What would the author of Text 2 say in response to Text 1's interpretation?",
+    "options": [
+      "The commentator would reject the result entirely and claim that a coastal flood-warning system has produced no benefit.",
+      "The commentator would agree that aggregate benefits outweigh the remaining costs in every setting and for every group.",
+      "The commentator would accept the reported result only with a qualification: benefits and burdens should be compared separately across affected groups.",
+      "The commentator would treat results were strongest for the first cohort and less clear afterward as proof that the Text 1 approach is universally ineffective."
+    ],
+    "answerIndex": 2,
+    "explanationText": "Text 1 reports the organizers' preliminary review connects the change to the measured benefit and concludes that aggregate benefits outweigh the remaining costs. Text 2 adds a qualification: benefits and burdens should be compared separately across affected groups; its evidence is results were strongest for the first cohort and less clear afterward. The second view qualifies the aggregate conclusion by attending to distribution.",
+    "status": "approved"
+  },
+  {
+    "id": "II-300",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "Easy",
+    "passage": "At Clear Lake Telescope Site, researchers studied star visibility through observatory filters. The filter showed 3 more stars on hazy nights but 6 fewer on clear nights. The evidence suggests that a filter's usefulness depends on conditions rather than increasing visible stars in every setting. However, only two weather categories were sampled, and observers did not count the same number of nights in each. No conclusion is offered about unobserved conditions. No cause was established.",
+    "passageWordCount": 75,
+    "question": "Which choice best states the passage's central idea?",
+    "options": [
+      "The comparison found that filter performance differed between the observed sky conditions.",
+      "The study proved that the filter increased visible stars on every night by a constant amount, even though it did not measure every relevant outcome.",
+      "The researchers measured stars counted in a marked sky region, which by itself answers a different question.",
+      "The passage reports that the comparison produced no meaningful difference between the groups."
+    ],
+    "answerIndex": 0,
+    "explanationText": "The passage reports that filter performance differed between the observed sky conditions. It also notes that only two weather categories were sampled, and observers did not count the same number of nights in each, so the broader claim in the distractors is not established.",
+    "status": "approved"
+  },
+  {
+    "id": "II-153",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "Easy",
+    "passage": "At Lakeview Adult Learning Center, researchers closely studied line spacing in an electronic reading interface. Readers using expanded spacing finished in 94 seconds on average, compared with 101 seconds using standard spacing. The evidence suggests that line spacing may affect reading time differently across groups and should not be judged by speed alone. However, participants could choose their preferred display during practice, and comprehension was measured separately. The authors distinguish association from a proven cause.",
+    "passageWordCount": 75,
+    "question": "Which choice best states the passage's central idea?",
+    "options": [
+      "The study proved that wider spacing made every participant both faster and more accurate, even though it did not measure every relevant outcome.",
+      "The comparison found that completion times differed by spacing condition, but the direction was not identical at every location.",
+      "The researchers measured seconds to finish a passage, which by itself answers a different question.",
+      "The passage reports that the comparison produced no meaningful difference between the groups."
+    ],
+    "answerIndex": 1,
+    "explanationText": "The passage reports that completion times differed by spacing condition, but the direction was not identical at every location. It also notes that participants could choose their preferred display during practice, and comprehension was measured separately, so the broader claim in the distractors is not established.",
+    "status": "approved"
+  },
+  {
+    "id": "II-120",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "Easy",
+    "passage": "At West Briar Civic Center, researchers studied battery storage at public buildings during peak demand. Battery-equipped buildings drew 42 kilowatt-hours from the grid during the peak window, versus 57 kilowatt-hours at comparison buildings. The evidence suggests that storage coincided with lower peak-period grid draw in the measured buildings, but the comparison does not isolate every cause. However, building occupancy and appliance use were not identical, and the analysis covered twelve weekdays. No cause was established.",
+    "passageWordCount": 75,
+    "question": "Which choice best states the passage's central idea?",
+    "options": [
+      "The comparison found that equipped buildings drew less grid electricity during the measured peak window.",
+      "The study proved that batteries reduced each building's total daily energy use by the same amount, even though it did not measure every relevant outcome.",
+      "The researchers measured kilowatt-hours drawn during the peak window, which by itself answers a different question.",
+      "The passage reports that the comparison produced no meaningful difference between the groups."
+    ],
+    "answerIndex": 0,
+    "explanationText": "The passage reports that equipped buildings drew less grid electricity during the measured peak window. It also notes that building occupancy and appliance use were not identical, and the analysis covered twelve weekdays, so the broader claim in the distractors is not established.",
+    "status": "approved"
+  },
+  {
+    "id": "II-499",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "Medium",
+    "passage": "At Cedar Valley Monitoring Room, researchers studied regional forecasts of spring pollen peaks. Forecast dates fell within one day of the local peak at 7 of 11 stations. The evidence suggests that regional forecasts can provide a useful window without identifying the exact peak at every neighborhood. However, stations differed in nearby vegetation, and the analysis covered one spring. The team tested whether a regional forecast predicts the peak pollen day for every neighborhood. Analysts compared forecast peak dates with daily trap counts at neighborhood stations. Analysts compared forecasts with both daily counts and weekly averages. No conclusion is offered about unobserved conditions. These results apply to the observed period. The authors distinguish association from a proven cause. The report separates measurements from broader claims.",
+    "passageWordCount": 125,
+    "question": "Which finding most directly supports the researchers' conclusion?",
+    "options": [
+      "The researchers used analysts compared forecast peak dates with daily trap counts at neighborhood stations, a detail about procedure rather than the measured result.",
+      "The passage notes that stations differed in nearby vegetation, and the analysis covered one spring, which restricts the conclusion but is not the supporting finding.",
+      "The study set out to examine whether a regional forecast predicts the peak pollen day for every neighborhood, not whether its results applied universally.",
+      "The passage reports that forecast dates fell within one day of the local peak at 7 of 11 stations."
+    ],
+    "answerIndex": 3,
+    "explanationText": "The passage reports that forecast dates fell within one day of the local peak at 7 of 11 stations. This is the direct evidence for the stated comparison; stations differed in nearby vegetation, and the analysis covered one spring limits how broadly it can be interpreted.",
+    "status": "approved"
+  },
+  {
+    "id": "II-466",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "Medium",
+    "passage": "At Cedar Grove Study Center, researchers studied line spacing in an electronic reading interface for this project. Readers using expanded spacing finished in 92 seconds on average, compared with 99 seconds using standard spacing. The evidence suggests that line spacing may affect reading time differently across groups and should not be judged by speed alone. However, participants could choose their preferred display during practice, and comprehension was measured separately. The team tested whether wider line spacing improves reading speed for all readers. Participants read matched passages displayed with standard or expanded line spacing. Staff compared comprehension scores as well as completion times. These figures describe the sampled groups only. The report does not address unmeasured outcomes. The analysis does not extend beyond the observed groups.",
+    "passageWordCount": 125,
+    "question": "Which choice accurately describes the evidence reported in the passage?",
+    "options": [
+      "The data prove that wider spacing made every participant both faster and more accurate, beyond the locations and conditions actually measured.",
+      "The results show the opposite pattern, with the comparison group recording the more favorable outcome.",
+      "The data show that readers using expanded spacing finished in 92 seconds on average, compared with 99 seconds using standard spacing.",
+      "The team described participants read matched passages displayed with standard or expanded line spacing, but the passage gives no measurements."
+    ],
+    "answerIndex": 2,
+    "explanationText": "The passage reports that readers using expanded spacing finished in 92 seconds on average, compared with 99 seconds using standard spacing. This is the direct evidence for the stated comparison; participants could choose their preferred display during practice, and comprehension was measured separately limits how broadly it can be interpreted.",
+    "status": "approved"
+  },
+  {
+    "id": "II-167",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "Hard",
+    "passage": "At Red Mill Grain Depot, researchers studied humidity control in grain storage rooms in depth. Rooms with automatic ventilation stayed above the target humidity for 8 hours, compared with 17 hours in manually checked rooms. The evidence suggests that humidity control can improve storage conditions without proving that mold was eliminated. However, grain moisture before storage varied, and inspections did not test every bag. The team tested whether a humidity monitor alone prevents mold in stored grain. Operators paired room humidity logs with periodic grain-quality inspections. Inspectors compared grain samples from the same storage depth. A quick reading might suggest that no mold could develop in rooms with automatic ventilation. That reading is misleading: the measured outcome was hours above the target humidity, not whether every grain sample remained mold-free. Scope is limited because grain moisture before storage varied, and inspections did not test every bag. The data do not establish what happened elsewhere. The report separates measurements from broader claims. These figures describe the sampled groups only. The report does not address unmeasured outcomes.",
+    "passageWordCount": 175,
+    "question": "Which inference is best supported by the passage?",
+    "options": [
+      "The results establish that no mold could develop in rooms with automatic ventilation, including in settings the researchers did not examine.",
+      "Because grain moisture before storage varied, and inspections did not test every bag, the measurements cannot support even a limited conclusion.",
+      "The comparison proves that the measured outcome caused every difference between the groups.",
+      "The evidence suggests that humidity control can improve storage conditions without proving that mold was eliminated."
+    ],
+    "answerIndex": 3,
+    "explanationText": "The passage supports the limited inference that humidity control can improve storage conditions without proving that mold was eliminated. It cautions that grain moisture before storage varied, and inspections did not test every bag, so the absolute or causal claims go beyond the evidence.",
+    "status": "approved"
+  },
+  {
+    "id": "II-131",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "Hard",
+    "passage": "At Ashford Playhouse, researchers studied speech clarity in a renovated theater. Front-seat listeners transcribed 94 percent of words correctly after the change, compared with 89 percent before it. The evidence suggests that the new arrangement may have benefited listeners near the front without demonstrating an auditorium-wide effect. However, only front-seat results were consistent, and the audience sample changed between sessions. The team tested whether a new speaker arrangement improves speech comprehension throughout an auditorium. Listeners transcribed the same recorded passage from front, center, and rear seats before and after the speaker change. Technicians also checked recorded speech levels at the center and rear rows. A quick reading might suggest that every audience member heard every line more clearly. That reading is misleading: the measured outcome was percent of passage words transcribed correctly, not comprehension at every seat. Scope is limited because only front-seat results were consistent, and the audience sample changed between sessions. The authors distinguish association from a proven cause. The reported averages do not describe every individual. No causal link was established here.",
+    "passageWordCount": 175,
+    "question": "Which inference is best supported by the passage?",
+    "options": [
+      "The results establish that every audience member heard every line more clearly, including in settings the researchers did not examine.",
+      "Because only front-seat results were consistent, and the audience sample changed between sessions, the measurements cannot support even a limited conclusion.",
+      "The comparison proves that the measured outcome caused every difference between the groups.",
+      "The evidence suggests that the new arrangement may have benefited listeners near the front without demonstrating an auditorium-wide effect."
+    ],
+    "answerIndex": 3,
+    "explanationText": "The passage supports the limited inference that the new arrangement may have benefited listeners near the front without demonstrating an auditorium-wide effect. It cautions that only front-seat results were consistent, and the audience sample changed between sessions, so the absolute or causal claims go beyond the evidence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-156",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Medium",
+    "passage": "After the instruments were calibrated _____ the technician began the trial.",
+    "passageWordCount": 11,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "?",
+      ",",
+      ";",
+      " "
+    ],
+    "answerIndex": 1,
+    "explanationText": "The introductory dependent clause is separated from the independent main clause with a comma.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-222",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Hard",
+    "passage": "The final figures were complete _____ the editor revised the chart.",
+    "passageWordCount": 11,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      ";",
+      " because",
+      ".",
+      ","
+    ],
+    "answerIndex": 2,
+    "explanationText": "A period separates the first complete sentence from the second complete sentence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-112",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Medium",
+    "passage": "The curator announced one change _____ the textiles would remain in storage.",
+    "passageWordCount": 12,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "?",
+      ";",
+      ",",
+      ":"
+    ],
+    "answerIndex": 3,
+    "explanationText": "A colon introduces and frames the specific problem, change, principle, solution, or items that follow.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-247",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "Hard",
+    "passage": "The final figures were complete _____ the editor revised the chart.",
+    "passageWordCount": 11,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      ";",
+      " because",
+      ".",
+      ","
+    ],
+    "answerIndex": 2,
+    "explanationText": "A period separates the first complete sentence from the second complete sentence.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-372",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "Medium",
+    "passage": "When the coordinators asked for feedback, the city engineers and the inspection records presented _____ to the panel.",
+    "passageWordCount": 18,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "their",
+      "theirs",
+      "its",
+      "his or her"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The possessive pronoun \"their\" matches the referenced participants and number.",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-493",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "Hard",
+    "passage": "The workshop was designed to encourage careful listening, thoughtful discussion, and _____.",
+    "passageWordCount": 12,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "there should be clear responses",
+      "to respond clearly",
+      "responding clearly",
+      "clear responses"
+    ],
+    "answerIndex": 3,
+    "explanationText": "\"Clear responses\" is structurally parallel with \"careful listening\" and \"thoughtful discussion.\"",
+    "status": "approved"
+  },
+  {
+    "id": "SEC-490",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "Hard",
+    "passage": "The workshop was designed to encourage careful listening, thoughtful discussion, and _____.",
+    "passageWordCount": 12,
+    "question": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "options": [
+      "responding clearly",
+      "clear responses",
+      "there should be clear responses",
+      "to respond clearly"
+    ],
+    "answerIndex": 1,
+    "explanationText": "\"Clear responses\" is structurally parallel with \"careful listening\" and \"thoughtful discussion.\"",
+    "status": "approved"
+  },
+  {
+    "id": "EI-228",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "Medium",
+    "passage": "The park planted flowering ground cover along a steep path. _____, the cover stabilizes the slope, though regular watering is necessary during establishment. Later checks will need to use the same observation method. The finding offers a useful basis for a narrower, well-defined comparison.",
+    "passageWordCount": 44,
+    "question": "Which choice most logically completes the text?",
+    "options": [
+      "Even so",
+      "Therefore",
+      "Moreover",
+      "For example"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The last clause limits or complicates the benefit or claim established before the blank.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-193",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "Medium",
+    "passage": "The science center replaced a static exhibit with one that lets visitors sort images. _____, the interactive exhibit requires instructions but gives visitors control over the comparison. The measure is useful because it captures a difference ordinary estimates could miss.",
+    "passageWordCount": 40,
+    "question": "Which choice most logically completes the text?",
+    "options": [
+      "Moreover",
+      "Therefore",
+      "However",
+      "For example"
+    ],
+    "answerIndex": 2,
+    "explanationText": "The second idea presents a limitation or difference that conflicts with the initial observation.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-364",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "Hard",
+    "passage": "The student council moved meeting agendas online. _____, the council should keep online records and a reliable offline distribution method. The result should be reviewed alongside earlier measurements rather than in isolation. A consistent record makes this particular change easier to verify. The recorded result is specific to the conditions described.",
+    "passageWordCount": 51,
+    "question": "Which choice most logically completes the text?",
+    "options": [
+      "Taken together",
+      "However",
+      "Moreover",
+      "For example"
+    ],
+    "answerIndex": 0,
+    "explanationText": "The final judgment is an inference drawn from the observations that come before it.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-296",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "Medium",
+    "passage": "Notes:\n- Staff at Marsh Trailhead piloted trailhead map kiosks in response to hikers missing a fork in a forest trail.\n- For hikers taking the correct fork, readings were 69 percent of observed groups initially, 78 midway, and 86 finally.\n- The sample comprised groups departing from one trailhead; volunteers noted the direction each group walked.\n- The study was confined to one forest trailhead on weekends, and groups were observed but not interviewed.\n- The team did not track whether groups later turned back. The observation period lasted eight weekends.",
+    "passageWordCount": 86,
+    "question": "At Marsh Trailhead, the student studied trailhead map kiosks and wants to emphasize a limitation on interpreting the measured result. Which choice most effectively meets that goal?",
+    "options": [
+      "At Marsh Trailhead, the recorded measure for hikers taking the correct fork changed from 69 to 86 percent of observed groups, proving the intervention works in all settings.",
+      "Despite the listed procedure, no measurement of hikers taking the correct fork was collected at Marsh Trailhead or at any other point in the study.",
+      "At Marsh Trailhead, the recorded measure for hikers taking the correct fork changed from 69 to 86 percent of observed groups, but groups were observed but not interviewed.",
+      "The staff recorded hikers taking the correct fork at three checkpoints, but this summary leaves out the study's limitation."
+    ],
+    "answerIndex": 2,
+    "explanationText": "It reports the measured change and the stated limitation; the alternatives either erase the caveat, deny that data exist, or omit the limitation.",
+    "status": "approved"
+  },
+  {
+    "id": "EI-297",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "Medium",
+    "passage": "Notes:\n- Staff at Valley News piloted archive page-feeding scanners in response to slow digitization of local newspapers.\n- For pages digitized, readings were 450 pages per hour initially, 540 midway, and 615 finally.\n- The sample comprised newspaper pages processed by two technicians; the archive logged completed, legible scans.\n- The study was confined to two technicians at the county archive, and the test used only one newspaper format.\n- Quality reviewers still checked each scanned page. The observation period lasted three weeks.",
+    "passageWordCount": 78,
+    "question": "At Valley News, the student studied archive page-feeding scanners and wants to emphasize a limitation on interpreting the measured result. Which choice most effectively meets that goal?",
+    "options": [
+      "Despite the listed procedure, no measurement of pages digitized was collected at Valley News or at any other point in the study.",
+      "At Valley News, the recorded measure for pages digitized changed from 450 to 615 pages per hour, proving the intervention works in all settings.",
+      "The staff recorded pages digitized at three checkpoints, but this summary leaves out the study's limitation.",
+      "At Valley News, the recorded measure for pages digitized changed from 450 to 615 pages per hour, but the test used only one newspaper format."
+    ],
+    "answerIndex": 3,
+    "explanationText": "It reports the measured change and the stated limitation; the alternatives either erase the caveat, deny that data exist, or omit the limitation.",
+    "status": "approved"
+  }
+]
