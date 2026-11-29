@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://woodpeckersat.online/</loc>
@@ -9,16 +9,16 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://woodpeckersat.online/free-mentorship.html</loc>
-    <lastmod>2026-11-25</lastmod>
-  </url>
-  <url>
     <loc>https://woodpeckersat.online/best-sat-resources.html</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://woodpeckersat.online/contact.html</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://woodpeckersat.online/free-mentorship.html</loc>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://woodpeckersat.online/grammar-plan.html</loc>
@@ -37,16 +37,12 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://woodpeckersat.online/sat-grammar-videos.html</loc>
+    <loc>https://woodpeckersat.online/reading-practice.html</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://woodpeckersat.online/upload.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://woodpeckersat.online/volunteer-hours.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <loc>https://woodpeckersat.online/rewards.html</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://woodpeckersat.online/sat-grammar-practice-test-1.html</loc>
@@ -61,24 +57,19 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://woodpeckersat.online/reading-practice.html</loc>
+    <loc>https://woodpeckersat.online/sat-grammar-videos.html</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://woodpeckersat.online/part1.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://woodpeckersat.online/upload.html</loc>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://woodpeckersat.online/part2.html</loc>
-    <lastmod>2026-11-25</lastmod>
-  </url>
-  <url>
-    <loc>https://woodpeckersat.online/part3.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://woodpeckersat.online/volunteer-hours.html</loc>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://woodpeckersat.online/practice-test.html</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
 </urlset>
-
