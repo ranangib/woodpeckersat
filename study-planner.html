@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en" class="page-study-planner">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17483e">
+    <meta name="description" content="Personalized SAT Reading & Writing Study Planner - generate weekly study plans, track progress, and improve your score. Free on WoodpeckerSAT.">
+    <link rel="canonical" href="https://woodpeckersat.online/study-planner.html">
+    <link rel="icon" type="image/png" href="/assets/favicon.png" sizes="96x96">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SAT Study Planner | Personalized Reading & Writing | WoodpeckerSAT</title>
+    <link rel="stylesheet" href="./ads.css?v=20261127-planner1">
+    <link rel="stylesheet" href="/styles.css?v=20261127-planner1">
+    <style>
+        html.page-study-planner {
+            --forest: #17483e;
+            --deep: #10352b;
+            --ink: #12182b;
+            --muted: #52645f;
+            --paper: #f4f7f2;
+            --coral: #e47755;
+            --line: #d8e1da;
+            --green: #17483e;
+            min-height: 100vh;
+            background: var(--paper);
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+        }
+        html.page-study-planner,
+        html.page-study-planner * {
+            box-sizing: border-box;
+        }
+        html.page-study-planner body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--ink);
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+        }
+        html.page-study-planner a {
+            color: var(--forest);
+            text-decoration: none;
+        }
+        html.page-study-planner .sp-shell {
+            width: min(100% - 36px, 1120px);
+            min-height: 100vh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        html.page-study-planner header.topbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 1px solid var(--line);
+            padding: 0 20px;
+            background: #fff;
+        }
+        html.page-study-planner .wordmark {
+            color: var(--forest);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        html.page-study-planner header nav {
+            gap: 8px;
+            display: flex;
+            align-items: center;
+        }
+        html.page-study-planner header nav a {
+            padding: 9px 12px;
+            border-radius: 6px;
+            color: #64746b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        html.page-study-planner header nav a:hover {
+            color: var(--forest);
+            background: #e7f0e9;
+        }
+        html.page-study-planner main.sp-main {
+            flex: 1;
+            padding: 32px 20px 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        html.page-study-planner footer {
+            border-top: 1px solid var(--line);
+            padding: 32px 20px;
+            background: #fff;
+        }
+        html.page-study-planner .footer-brand {
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--forest);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        html.page-study-planner .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        html.page-study-planner .footer-links a {
+            color: #64746b;
+            font-size: 13px;
+        }
+        html.page-study-planner .footer-links a:hover {
+            color: var(--forest);
+        }
+        /* Section visibility */
+        html.page-study-planner .sp-section {
+            display: none;
+            animation: spFadeIn 0.25s ease;
+        }
+        html.page-study-planner .sp-section.active {
+            display: block;
+        }
+        @keyframes spFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Page header */
+        html.page-study-planner .sp-page-header {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        html.page-study-planner .sp-eyebrow {
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #a44a31;
+            margin: 0;
+        }
+        html.page-study-planner .sp-page-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--forest);
+            margin: 4px 0 0;
+            line-height: 1.2;
+        }
+        html.page-study-planner .sp-page-subtitle {
+            font-size: 15px;
+            color: var(--muted);
+            margin: 6px 0 0;
+            line-height: 1.5;
+        }
+        /* Onboarding card */
+        html.page-study-planner .sp-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+        html.page-study-planner .sp-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--forest);
+            margin: 0 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        html.page-study-planner .sp-step-indicator {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        html.page-study-planner .sp-step {
+            flex: 1;
+            height: 8px;
+            background: var(--line);
+            border-radius: 4px;
+            position: relative;
+        }
+        html.page-study-planner .sp-step.active {
+            background: var(--forest);
+        }
+        html.page-study-planner .sp-step.completed {
+            background: #2e7d32;
+        }
+        html.page-study-planner .sp-form-group {
+            margin-bottom: 18px;
+        }
+        html.page-study-planner .sp-form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        html.page-study-planner .sp-form-group input[type="number"],
+        html.page-study-planner .sp-form-group input[type="text"],
+        html.page-study-planner .sp-form-group input[type="date"],
+        html.page-study-planner .sp-form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fff;
+        }
+        html.page-study-planner .sp-form-group input:focus,
+        html.page-study-planner .sp-form-group select:focus {
+            outline: none;
+            border-color: var(--forest);
+            ring: 2px solid rgba(23, 72, 62, 0.2);
+        }
+        html.page-study-planner .sp-checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+        }
+        html.page-study-planner .sp-checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        html.page-study-planner .sp-checkbox-item:hover {
+            border-color: var(--forest);
+            background: #f1f7f3;
+        }
+        html.page-study-planner .sp-checkbox-item.selected {
+            border-color: var(--forest);
+            background: #eef7f2;
+        }
+        html.page-study-planner .sp-checkbox-item input[type="checkbox"] {
+            margin-top: 2px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        html.page-study-planner .sp-checkbox-item label {
+            font-size: 14px;
+            color: var(--ink);
+            cursor: pointer;
+            margin: 0;
+            line-height: 1.4;
+        }
+        html.page-study-planner .sp-checkbox-item .sp-topic-domain {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        html.page-study-planner .sp-nav {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        html.page-study-planner .sp-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        html.page-study-planner .sp-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        html.page-study-planner .sp-btn-primary {
+            background: var(--forest);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(23, 72, 62, 0.25);
+        }
+        html.page-study-planner .sp-btn-primary:hover:not(:disabled) {
+            background: var(--deep);
+        }
+        html.page-study-planner .sp-btn-secondary {
+            background: #fff;
+            color: var(--forest);
+            border: 1px solid var(--forest);
+        }
+        html.page-study-planner .sp-btn-secondary:hover:not(:disabled) {
+            background: #eef7f2;
+        }
+        html.page-study-planner .sp-btn-outline {
+            background: #fff;
+            color: var(--muted);
+            border: 1px solid var(--line);
+        }
+        html.page-study-planner .sp-btn-outline:hover:not(:disabled) {
+            background: #f4f7f2;
+            border-color: var(--muted);
+        }
+        html.page-study-planner .sp-btn-danger {
+            background: #fff;
+            color: #c62828;
+            border: 1px solid #d8baba;
+        }
+        html.page-study-planner .sp-btn-danger:hover:not(:disabled) {
+            background: #fdeaea;
+        }
+        /* Diagnostic */
+        html.page-study-planner .sp-diagnostic-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 28px;
+        }
+        html.page-study-planner .sp-diagnostic-progress {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        html.page-study-planner .sp-diagnostic-question {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        html.page-study-planner .sp-diagnostic-passage {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 15px;
+            color: #2a3a33;
+            border: 1px solid #eef2f1;
+        }
+        html.page-study-planner .sp-diagnostic-question-text {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 18px;
+            line-height: 1.5;
+        }
+        html.page-study-planner .sp-diagnostic-options {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px;
+        }
+        html.page-study-planner .sp-diagnostic-options li {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        html.page-study-planner .sp-diagnostic-option-btn {
+            width: 100%;
+            padding: 14px 18px;
+            text-align: left;
+            background: #fff;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        html.page-study-planner .sp-diagnostic-option-btn:hover {
+            background: #f8fafb;
+            border-color: var(--forest);
+        }
+        html.page-study-planner .sp-diagnostic-option-btn.selected {
+            background: #eef7f2;
+            border-color: var(--forest);
+        }
+        html.page-study-planner .sp-diagnostic-option-letter {
+            font-weight: 800;
+            color: var(--forest);
+            min-width: 24px;
+        }
+        /* Calendar */
+        html.page-study-planner .sp-calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        html.page-study-planner .sp-week-nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        html.page-study-planner .sp-week-label {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--forest);
+        }
+        html.page-study-planner .sp-calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+        }
+        html.page-study-planner .sp-day-column {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+        html.page-study-planner .sp-day-header {
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eef2f1;
+            margin-bottom: 12px;
+        }
+        html.page-study-planner .sp-day-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--forest);
+        }
+        html.page-study-planner .sp-day-date {
+            font-size: 13px;
+            color: var(--muted);
+        }
+        html.page-study-planner .sp-day-today {
+            color: var(--coral);
+        }
+        html.page-study-planner .sp-day-total {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+        html.page-study-planner .sp-activity-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+        html.page-study-planner .sp-activity-card:hover {
+            border-color: var(--forest);
+            background: #f1f7f3;
+        }
+        html.page-study-planner .sp-activity-card.completed {
+            opacity: 0.7;
+            background: #eef7f2;
+            border-color: #2e7d32;
+        }
+        html.page-study-planner .sp-activity-checkbox {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            z-index: 2;
+        }
+        html.page-study-planner .sp-activity-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin: 0 0 4px;
+            display: block;
+        }
+        html.page-study-planner .sp-activity-desc {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 10px;
+            line-height: 1.4;
+        }
+        html.page-study-planner .sp-activity-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 10px;
+        }
+        html.page-study-planner .sp-activity-meta span {
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #eef7f2;
+        }
+        html.page-study-planner .sp-activity-meta .sp-type-timed-practice { background: #fff4e6; color: #b45309; }
+        html.page-study-planner .sp-activity-meta .sp-type-full-practice-test { background: #ede9fe; color: #6d28d9; }
+        html.page-study-planner .sp-activity-meta .sp-type-mistake-review { background: #fdeaea; color: #c62828; }
+        html.page-study-planner .sp-activity-meta .sp-type-targeted-practice { background: #eef7f2; color: var(--forest); }
+        html.page-study-planner .sp-activity-meta .sp-type-mixed-practice { background: #f0fdf4; color: #16a34a; }
+        html.page-study-planner .sp-activity-actions {
+            margin-top: 10px;
+        }
+        html.page-study-planner .sp-start-btn {
+            width: 100%;
+            padding: 8px 14px;
+            background: var(--forest);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        html.page-study-planner .sp-start-btn:hover {
+            background: var(--deep);
+        }
+        html.page-study-planner .sp-start-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        html.page-study-planner .sp-empty-day {
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center;
+            padding: 40px 0;
+        }
+        /* Progress dashboard */
+        html.page-study-planner .sp-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        html.page-study-planner .sp-stat-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+        html.page-study-planner .sp-stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--forest);
+            display: block;
+        }
+        html.page-study-planner .sp-stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            display: block;
+            margin-top: 4px;
+        }
+        html.page-study-planner .sp-progress-bar {
+            height: 10px;
+            background: #eef2f1;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        html.page-study-planner .sp-progress-fill {
+            height: 100%;
+            background: var(--forest);
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        html.page-study-planner .sp-topic-accuracy {
+            margin-top: 24px;
+        }
+        html.page-study-planner .sp-topic-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        html.page-study-planner .sp-topic-name {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        html.page-study-planner .sp-topic-bar {
+            flex: 2;
+            height: 8px;
+            background: #eef2f1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        html.page-study-planner .sp-topic-fill {
+            height: 100%;
+            background: var(--forest);
+            border-radius: 4px;
+            width: 0%;
+        }
+        html.page-study-planner .sp-topic-pct {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--forest);
+            min-width: 40px;
+            text-align: right;
+        }
+        /* Mistake review */
+        html.page-study-planner .sp-mistake-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+        }
+        html.page-study-planner .sp-mistake-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        html.page-study-planner .sp-mistake-item:last-child {
+            border-bottom: none;
+        }
+        html.page-study-planner .sp-mistake-info {
+            font-size: 14px;
+        }
+        html.page-study-planner .sp-mistake-id {
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        html.page-study-planner .sp-mistake-status {
+            font-size: 12px;
+            font-weight: 700;
+        }
+        html.page-study-planner .sp-mistake-status.wrong { color: #c62828; }
+        html.page-study-planner .sp-mistake-status.correct { color: #16a34a; }
+        /* Toast */
+        html.page-study-planner .sp-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--ink);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        html.page-study-planner .sp-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        /* Modal */
+        html.page-study-planner .sp-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(18, 24, 43, 0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        html.page-study-planner .sp-modal-overlay.open {
+            display: flex;
+        }
+        html.page-study-planner .sp-modal {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        html.page-study-planner .sp-modal h3 {
+            margin: 0 0 16px;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--forest);
+        }
+        html.page-study-planner .sp-modal p {
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        html.page-study-planner .sp-modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            html.page-study-planner .sp-calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 8px;
+            }
+            html.page-study-planner .sp-day-column {
+                padding: 8px;
+                min-height: 150px;
+            }
+            html.page-study-planner .sp-activity-card {
+                padding: 10px 12px;
+            }
+            html.page-study-planner .sp-nav {
+                flex-direction: column;
+            }
+            html.page-study-planner .sp-nav .sp-btn {
+                width: 100%;
+            }
+            html.page-study-planner .sp-checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            html.page-study-planner .sp-page-title {
+                font-size: 22px;
+            }
+        }
+        @media (max-width: 480px) {
+            html.page-study-planner .sp-calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+            }
+            html.page-study-planner .sp-day-name {
+                font-size: 11px;
+            }
+            html.page-study-planner .sp-day-date {
+                font-size: 10px;
+            }
+            html.page-study-planner .sp-activity-title {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ad-side-rail ad-side-rail-left" aria-hidden="true">
+        <div class="ad-side-rail-label">Advertisement</div>
+        <script>
+          atOptions = { 'key': 'f4573bad12d13966594f1b56e87741fa', 'format': 'iframe', 'height': 600, 'width': 160, 'params': {} };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/f4573bad12d13966594f1b56e87741fa"></script>
+    </div>
+    <div class="ad-side-rail ad-side-rail-right" aria-hidden="true">
+        <div class="ad-side-rail-label">Advertisement</div>
+        <script>
+          atOptions = { 'key': 'f4573bad12d13966594f1b56e87741fa', 'format': 'iframe', 'height': 600, 'width': 160, 'params': {} };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/f4573bad12d13968741fa"></script>
+    </div>
+    <div class="smartlink-side-rail smartlink-side-rail-left" aria-label="Sponsorship">
+        <p class="sponsorship-label">Sponsorship</p>
+        <a href="https://asiafilm.org/4/2f5b455507c8dbf19b0ea6c99383d91a" target="_blank" rel="noopener noreferrer" class="sponsorship-button">Sponsorship</a>
+    </div>
+    <div class="smartlink-side-rail smartlink-side-rail-right" aria-label="Sponsorship">
+        <p class="sponsorship-label">Sponsorship</p>
+        <a href="https://asiafilm.org/4/2f5b455507c8dbf19b0ea6c99383d91a" target="_blank" rel="noopener noreferrer" class="sponsorship-button">Sponsorship</a>
+    </div>
+    <div class="sp-shell">
+        <header class="topbar" aria-label="Site header">
+            <a class="wordmark" href="index.html" aria-label="WoodpeckerSAT home">Woodpecker<span style="color:var(--coral)">SAT</span></a>
+            <nav aria-label="Primary navigation">
+                <a href="reading-practice.html">Practice Questions</a>
+                <a href="practice-test.html">Practice Test</a>
+                <a href="study-planner.html" style="background:#eef7f2;color:var(--forest)">Study Planner</a>
+                <a href="free-mentorship.html">Free Mentorship</a>
+                <a href="best-sat-resources.html">Study Resources</a>
+                <a href="about.html">About</a>
+            </nav>
+        </header>
+        <main class="sp-main">
+            <!-- Page header -->
+            <div class="sp-page-header">
+                <p class="sp-eyebrow">Personalized SAT Study Planner</p>
+                <h1 class="sp-page-title" id="sp-page-title">Study Planner</h1>
+                <p class="sp-page-subtitle" id="sp-page-subtitle">Create a weekly study plan tailored to your SAT Reading & Writing goals.</p>
+            </div>
+
+            <!-- Onboarding view -->
+            <section class="sp-section" id="sp-view-onboarding">
+                <div class="sp-card">
+                    <div class="sp-step-indicator">
+                        <div class="sp-step active"></div>
+                        <div class="sp-step"></div>
+                        <div class="sp-step"></div>
+                    </div>
+                    <h3 id="sp-onboarding-step-title">Tell us about your study plan</h3>
+                    <form id="sp-onboarding-form">
+                        <div id="sp-onboarding-step-1">
+                            <div class="sp-form-group">
+                                <label>How many hours can you study per week?</label>
+                                <input type="number" id="sp-hours-per-week" min="1" max="40" value="5" required>
+                            </div>
+                            <div class="sp-form-group">
+                                <label>How long do you want to study each session?</label>
+                                <input type="number" id="sp-duration-per-day" min="15" max="180" value="45" required>
+                                <span style="font-size:12px;color:var(--muted)">Minutes per study session</span>
+                            </div>
+                            <div class="sp-form-group">
+                                <label>Which days can you study?</label>
+                                <div class="sp-checkbox-group" id="sp-study-days">
+                                    <label class="sp-checkbox-item">
+                                        <input type="checkbox" value="Monday"> Monday
+                                    </label>
+                                    <label class="sp-checkbox-item">
+                                        <input type="checkbox" value="Tuesday"> Tuesday
+                                    </label>
+                                    <label class="sp-checkbox-item">
+                                        <input type="checkbox" value="Wednesday"> Wednesday
+                                    </label>
+                                    <label class="sp-checkbox-item">
+                                        <input type="checkbox" value="Thursday"> Thursday
+                                    </label>
+                                    <label class="sp-checkbox-item">
+                                        <input type="checkbox" value="Friday"> Friday
+                                    </label>
+                                    <label class="sp-checkbox-item">
+                                        <input type="checkbox" value="Saturday"> Saturday
+                                    </label>
+                                    <label class="sp-checkbox-item">
+                                        <input type="checkbox" value="Sunday"> Sunday
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="sp-onboarding-step-2" style="display:none;">
+                            <div class="sp-form-group">
+                                <label>When is your SAT test date?</label>
+                                <input type="date" id="sp-test-date" required>
+                            </div>
+                            <div class="sp-form-group">
+                                <label>What is your current Reading & Writing score? (optional)</label>
+                                <input type="number" id="sp-current-score" min="200" max="800" step="10">
+                                <span style="font-size:12px;color:var(--muted)">Leave blank if you haven't taken a practice test yet.</span>
+                            </div>
+                            <div class="sp-form-group">
+                                <label>What is your target Reading & Writing score?</label>
+                                <input type="number" id="sp-target-score" min="200" max="800" step="10" value="650" required>
+                            </div>
+                        </div>
+                        <div id="sp-onboarding-step-3" style="display:none;">
+                            <p style="font-size:14px;color:var(--muted);margin-bottom:12px;">Select the SAT Reading & Writing topics you find most challenging:</p>
+                            <div class="sp-checkbox-group" id="sp-weak-topics">
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Words in Context"> Words in Context
+                                    <span class="sp-topic-domain">Craft and Structure</span>
+                                </label>
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Text Structure and Purpose"> Text Structure and Purpose
+                                    <span class="sp-topic-domain">Craft and Structure</span>
+                                </label>
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Cross-Text Connections"> Cross-Text Connections
+                                    <span class="sp-topic-domain">Craft and Structure</span>
+                                </label>
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Central Ideas and Details"> Central Ideas and Details
+                                    <span class="sp-topic-domain">Information and Ideas</span>
+                                </label>
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Command of Evidence (Textual)"> Command of Evidence
+                                    <span class="sp-topic-domain">Information and Ideas</span>
+                                </label>
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Inferences"> Inferences
+                                    <span class="sp-topic-domain">Information and Ideas</span>
+                                </label>
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Rhetorical Synthesis"> Rhetorical Synthesis
+                                    <span class="sp-topic-domain">Expression of Ideas</span>
+                                </label>
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Transitions"> Transitions
+                                    <span class="sp-topic-domain">Expression of Ideas</span>
+                                </label>
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Boundaries"> Boundaries
+                                    <span class="sp-topic-domain">Standard English Conventions</span>
+                                </label>
+                                <label class="sp-checkbox-item">
+                                    <input type="checkbox" value="Form, Structure, and Sense"> Form, Structure, and Sense
+                                    <span class="sp-topic-domain">Standard English Conventions</span>
+                                </label>
+                            </div>
+                            <div class="sp-form-group" style="margin-top:16px;">
+                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                    <input type="checkbox" id="sp-take-diagnostic"> Take a short diagnostic assessment to pinpoint weaknesses
+                                </label>
+                                <span style="font-size:12px;color:var(--muted);margin-left:8px">Recommended for a more accurate plan</span>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="sp-nav">
+                        <button class="sp-btn sp-btn-outline" id="sp-onboarding-prev" style="display:none;">Previous</button>
+                        <button class="sp-btn sp-btn-outline" id="sp-onboarding-cancel">Cancel</button>
+                        <button class="sp-btn sp-btn-primary" id="sp-onboarding-next">Next</button>
+                        <button class="sp-btn sp-btn-primary" id="sp-onboarding-finish" style="display:none;">Create My Plan</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diagnostic view -->
+            <section class="sp-section" id="sp-view-diagnostic">
+                <div class="sp-card sp-diagnostic-card">
+                    <h3>Diagnostic Assessment</h3>
+                    <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:16px;">Answer a few questions so we can identify your weakest topics. This takes about 5-10 minutes.</p>
+                    <div class="sp-diagnostic-progress" id="sp-diagnostic-progress">Question 1 of 12</div>
+                    <div id="sp-diagnostic-stage"></div>
+                    <div class="sp-nav" style="margin-top:0;">
+                        <button class="sp-btn sp-btn-outline" id="sp-diagnostic-skip">Skip Diagnostic</button>
+                        <button class="sp-btn sp-btn-primary" id="sp-diagnostic-next" style="display:none;">Next Question</button>
+                        <button class="sp-btn sp-btn-primary" id="sp-diagnostic-finish" style="display:none;">Finish Diagnostic</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weekly Calendar view -->
+            <section class="sp-section" id="sp-view-calendar">
+                <div class="sp-card">
+                    <div class="sp-calendar-header">
+                        <div class="sp-week-nav">
+                            <button class="sp-btn sp-btn-outline" id="sp-prev-week">← Previous Week</button>
+                            <span class="sp-week-label" id="sp-week-label">Week of Mon, Jan 1</span>
+                            <button class="sp-btn sp-btn-outline" id="sp-next-week">Next Week →</button>
+                        </div>
+                        <div>
+                            <button class="sp-btn sp-btn-primary" id="sp-regenerate-plan">Regenerate This Week</button>
+                        </div>
+                    </div>
+                    <div id="sp-calendar-stats" style="margin-bottom:16px;font-size:14px;color:var(--muted);"></div>
+                    <div class="sp-calendar-grid" id="sp-calendar-grid"></div>
+                </div>
+            </section>
+
+            <!-- Dashboard view -->
+            <section class="sp-section" id="sp-view-dashboard">
+                <div class="sp-stats-grid">
+                    <div class="sp-stat-card">
+                        <span class="sp-stat-value" id="sp-stat-total-completed">0</span>
+                        <span class="sp-stat-label">Activities Completed</span>
+                    </div>
+                    <div class="sp-stat-card">
+                        <span class="sp-stat-value" id="sp-stat-weekly-pct">0%</span>
+                        <span class="sp-stat-label">Weekly Completion</span>
+                    </div>
+                    <div class="sp-stat-card">
+                        <span class="sp-stat-value" id="sp-stat-questions-attempted">0</span>
+                        <span class="sp-stat-label">Questions Attempted</span>
+                    </div>
+                    <div class="sp-stat-card">
+                        <span class="sp-stat-value" id="sp-stat-overall-accuracy">0%</span>
+                        <span class="sp-stat-label">Overall Accuracy</span>
+                    </div>
+                    <div class="sp-stat-card">
+                        <span class="sp-stat-value" id="sp-stat-study-time">0h</span>
+                        <span class="sp-stat-label">Total Study Time</span>
+                    </div>
+                    <div class="sp-stat-card">
+                        <span class="sp-stat-value" id="sp-stat-streak">0</span>
+                        <span class="sp-stat-label">Day Streak</span>
+                    </div>
+                    <div class="sp-stat-card">
+                        <span class="sp-stat-value" id="sp-stat-incorrect-review">0</span>
+                        <span class="sp-stat-label">Incorrect Awaiting Review</span>
+                    </div>
+                </div>
+
+                <div class="sp-card sp-topic-accuracy">
+                    <h3>Accuracy by Topic</h3>
+                    <div id="sp-topic-accuracy-list">
+                        <!-- Topic rows injected here -->
+                    </div>
+                    <p id="sp-topic-accuracy-empty" style="color:var(--muted);font-size:14px;padding:20px;text-align:center;">No practice data yet. Complete some activities to see your accuracy by topic.</p>
+                </div>
+
+                <div class="sp-card">
+                    <h3>Incorrect Questions Awaiting Review</h3>
+                    <div id="sp-mistake-list" class="sp-mistake-list">
+                        <!-- Mistake items injected here -->
+                    </div>
+                    <p id="sp-mistake-empty" style="color:var(--muted);font-size:14px;padding:20px;text-align:center;">No incorrect questions to review yet.</p>
+                </div>
+            </section>
+
+            <!-- Settings view -->
+            <section class="sp-section" id="sp-view-settings">
+                <div class="sp-card">
+                    <h3>Settings & Data</h3>
+                    <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px;">Your study plan and progress are saved locally in this browser. They are not synced across devices.</p>
+                    <div class="sp-form-group">
+                        <label>Reset All Data</label>
+                        <span style="font-size:13px;color:var(--muted);display:block;margin-top:4px;">This will clear your plan, progress, and history. This cannot be undone.</span>
+                    </div>
+                    <div class="sp-nav" style="margin-top:8px;">
+                        <button class="sp-btn sp-btn-danger" id="sp-reset-data">Reset All Planner Data</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <span class="footer-brand">Woodpecker<span style="color:var(--coral)">SAT</span></span>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="reading-practice.html">Practice Questions</a>
+                <a href="practice-test.html">Practice Test</a>
+                <a href="free-mentorship.html">Free Mentorship</a>
+                <a href="best-sat-resources.html">Study Resources</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </nav>
+        </footer>
+    </div>
+
+    <div class="sp-toast" id="sp-toast"></div>
+
+    <div class="sp-modal-overlay" id="sp-modal-overlay">
+        <div class="sp-modal">
+            <h3 id="sp-modal-title">Confirm</h3>
+            <p id="sp-modal-message"></p>
+            <div class="sp-modal-actions">
+                <button class="sp-btn sp-btn-outline" id="sp-modal-cancel">Cancel</button>
+                <button class="sp-btn sp-btn-primary" id="sp-modal-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="study-planner.js?v=20261127-planner1" defer></script>
+    <script>
+        (function () {
+            var toggle = document.querySelector('.nav-toggle');
+            var nav = document.getElementById('primary-nav-list');
+            if (toggle && nav) {
+                toggle.addEventListener('click', function () {
+                    var open = toggle.getAttribute('aria-expanded') === 'true';
+                    toggle.setAttribute('aria-expanded', String(!open));
+                    nav.classList.toggle('open', !open);
+                });
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        toggle.setAttribute('aria-expanded', 'false');
+                        nav.classList.remove('open');
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
