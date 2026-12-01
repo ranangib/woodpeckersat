@@ -230,6 +230,7 @@
             background: #fff;
             cursor: pointer;
             transition: all 0.15s;
+            min-width: 0;
         }
         html.page-study-planner .sp-checkbox-item:hover {
             border-color: var(--forest);
@@ -244,13 +245,14 @@
             width: 18px;
             height: 18px;
             cursor: pointer;
+            flex-shrink: 0;
         }
-        html.page-study-planner .sp-checkbox-item label {
-            font-size: 14px;
-            color: var(--ink);
-            cursor: pointer;
-            margin: 0;
-            line-height: 1.4;
+        html.page-study-planner .sp-checkbox-item label,
+        html.page-study-planner .sp-checkbox-item > * {
+            min-width: 0;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            white-space: normal;
         }
         html.page-study-planner .sp-checkbox-item .sp-topic-domain {
             font-size: 11px;
@@ -259,6 +261,14 @@
             letter-spacing: 0.06em;
             color: var(--muted);
             margin-top: 2px;
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+        html.page-study-planner .sp-checkbox-item .sp-topic-text {
+            min-width: 0;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            white-space: normal;
         }
         html.page-study-planner .sp-nav {
             display: flex;
@@ -850,43 +860,53 @@
                             <p style="font-size:14px;color:var(--muted);margin-bottom:12px;">Select the SAT Reading & Writing topics you find most challenging:</p>
                             <div class="sp-checkbox-group" id="sp-weak-topics">
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Words in Context"> Words in Context
+                                    <input type="checkbox" value="Words in Context">
+                                    <span class="sp-topic-text">Words in Context</span>
                                     <span class="sp-topic-domain">Craft and Structure</span>
                                 </label>
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Text Structure and Purpose"> Text Structure and Purpose
+                                    <input type="checkbox" value="Text Structure and Purpose">
+                                    <span class="sp-topic-text">Text Structure and Purpose</span>
                                     <span class="sp-topic-domain">Craft and Structure</span>
                                 </label>
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Cross-Text Connections"> Cross-Text Connections
+                                    <input type="checkbox" value="Cross-Text Connections">
+                                    <span class="sp-topic-text">Cross-Text Connections</span>
                                     <span class="sp-topic-domain">Craft and Structure</span>
                                 </label>
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Central Ideas and Details"> Central Ideas and Details
+                                    <input type="checkbox" value="Central Ideas and Details">
+                                    <span class="sp-topic-text">Central Ideas and Details</span>
                                     <span class="sp-topic-domain">Information and Ideas</span>
                                 </label>
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Command of Evidence (Textual)"> Command of Evidence
+                                    <input type="checkbox" value="Command of Evidence (Textual)">
+                                    <span class="sp-topic-text">Command of Evidence</span>
                                     <span class="sp-topic-domain">Information and Ideas</span>
                                 </label>
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Inferences"> Inferences
+                                    <input type="checkbox" value="Inferences">
+                                    <span class="sp-topic-text">Inferences</span>
                                     <span class="sp-topic-domain">Information and Ideas</span>
                                 </label>
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Rhetorical Synthesis"> Rhetorical Synthesis
+                                    <input type="checkbox" value="Rhetorical Synthesis">
+                                    <span class="sp-topic-text">Rhetorical Synthesis</span>
                                     <span class="sp-topic-domain">Expression of Ideas</span>
                                 </label>
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Transitions"> Transitions
+                                    <input type="checkbox" value="Transitions">
+                                    <span class="sp-topic-text">Transitions</span>
                                     <span class="sp-topic-domain">Expression of Ideas</span>
                                 </label>
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Boundaries"> Boundaries
+                                    <input type="checkbox" value="Boundaries">
+                                    <span class="sp-topic-text">Boundaries</span>
                                     <span class="sp-topic-domain">Standard English Conventions</span>
                                 </label>
                                 <label class="sp-checkbox-item">
-                                    <input type="checkbox" value="Form, Structure, and Sense"> Form, Structure, and Sense
+                                    <input type="checkbox" value="Form, Structure, and Sense">
+                                    <span class="sp-topic-text">Form, Structure, and Sense</span>
                                     <span class="sp-topic-domain">Standard English Conventions</span>
                                 </label>
                             </div>
