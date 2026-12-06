@@ -2,6 +2,14 @@
 
 Audit date: 2026-11-19
 
+## Follow-up cleanup (2026-12-05)
+
+- Removed the nine legacy redirect-wrapper pages: `part1.html`, `part2.html`, `part3.html`, `/quiz1/`, `/quiz2/`, `/quiz3/`, and `/sat-grammar-practice-test-1/` through `/sat-grammar-practice-test-3/`.
+- The existing sitemap already lists one preferred URL for each public page; no duplicate sitemap entries were needed.
+- Internal home links now point to `/` instead of `/index.html`.
+- The old wrapper paths will return 404 after deployment. GitHub Pages cannot configure route-specific HTTP 301 redirects in this repository, so external links to those old paths will no longer forward to the `.html` practice pages.
+- Self-referencing canonical tags remain on the real pages to identify each page's single preferred URL.
+
 ## Scope completed
 
 Audited the repository HTML, CSS, JavaScript, JSON data, sitemap, robots.txt, CNAME, navigation, internal links, canonical tags, social metadata, structured data, redirects, and previously reported Search Console URLs.
