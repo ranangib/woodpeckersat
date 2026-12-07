@@ -2,6 +2,33 @@
 
 Audit date: 2026-11-19
 
+## Search Console export follow-up (2026-12-07)
+
+- Imported `Table.csv` from `woodpeckersat.online-Coverage-Validation-2026-12-05.zip`.
+- The export reports one validation issue: **Crawled – currently not indexed**, with `Status` pending for 10 URLs and `Sitemap` identified as **All submitted pages**.
+- Pending URL set: `/reading-practice.html`, `/grammar.html`, `/volunteer-hours.html`, `/privacy.html`, `/upload.html`, `/grammar-plan.html`, `/about.html`, `/contact.html`, `/best-sat-resources.html`, and `/learn-sat-regression.html`.
+- No technical crawl defects were found for these URLs: they have indexable HTTP responses, unique canonicals, viewport metadata, and existing navigation links.
+- The main-content review found that the strongest education pages already have substantial unique material. `/reading-practice.html` and `/grammar.html` remain indexable and are linked from multiple parts of the site.
+- `/grammar-plan.html` now has a proper `<main>` wrapper and a direct H1, and it is linked from the grammar, resources, and study-planner areas.
+- `/learn-sat-regression.html` was expanded with a repeatable solution method, residual and causation guidance, and an accessible LearningResource structured-data block.
+- Utility and transaction pages with no independent search purpose were changed to `noindex, follow`: `/privacy.html`, `/contact.html`, `/upload.html`, and `/volunteer-hours.html`. They remain usable and link to educational pages, but are no longer submitted in `sitemap.xml` or presented as organic landing pages.
+- `/about.html`, `/best-sat-resources.html`, and `/learn-sat-regression.html` remain indexable because they serve identifiable people-first purposes.
+- Search Console validation must still be rerun after deployment. Removing utility URLs from the sitemap will not remove them immediately, and it does not guarantee indexing of the education pages.
+
+## Current follow-up audit (2026-12-07)
+
+- Rechecked 27 HTML pages, internal links and assets, metadata, headings, sitemap URLs, robots directives, ads, and page scripts. The sitemap contains 26 canonical HTTPS URLs; Question Studio is marked `noindex` and intentionally excluded.
+- Corrected the homepage's practice-test count to nine and fixed the practice-test description to state 27 questions per module (54 per complete test).
+- Added a static H1 and a useful loading fallback to the JavaScript-driven practice-test page, and an H1 to the rewards page.
+- Removed the robots.txt block on `/question-studio/` so crawlers can read its existing `noindex, follow` directive. The page remains excluded from the sitemap.
+- Removed a duplicate Cloudflare Web Analytics beacon from `learn-sat-regression.html`.
+- Removed the homepage's timed referral modal and click interception. It blocked navigation and duplicated referral-form IDs; the regular referral program remains available on the homepage and rewards page.
+- Fixed mobile horizontal scrolling from the collapsed homepage-style navigation; the rewards page no longer scrolls sideways and its menu still opens and navigates.
+- Changed Speed Rush home links to the canonical `/` URL, updated `lastmod` dates for edited pages, and regenerated `all_urls.txt` from `sitemap.xml`.
+- No duplicate canonical URLs, broken local links/assets, missing alt attributes, or unsafe `_blank` links were found in the repository checks. All scanned public pages have unique titles, descriptions, and canonicals.
+- Live checks found the HTTP and `www` variants redirect directly to the HTTPS non-`www` canonical host. The previously removed legacy paths return 404 rather than redirecting.
+- Google Search Console access and coverage exports were not available, so individual “Crawled – currently not indexed,” “Discovered – currently not indexed,” and redirect-error reports could not be verified. Review those reports after deployment; the repository audit cannot determine Google's page-level indexing decisions.
+
 ## Follow-up cleanup (2026-12-05)
 
 - Removed the nine legacy redirect-wrapper pages: `part1.html`, `part2.html`, `part3.html`, `/quiz1/`, `/quiz2/`, `/quiz3/`, and `/sat-grammar-practice-test-1/` through `/sat-grammar-practice-test-3/`.

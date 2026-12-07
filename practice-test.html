@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Take a free full-length Digital SAT Reading &amp; Writing practice test with timer, instant scoring, and 200-800 scaled score estimate. 9 practice tests, 54 questions per module, built from a 2,000-question bank. No signup required.">
+    <meta name="description" content="Take nine free Digital SAT Reading &amp; Writing practice tests with timed 27-question modules, instant explanations, and estimated 200–800 scoring. No signup required.">
     <link rel="canonical" href="https://woodpeckersat.online/practice-test.html">
     <meta name="theme-color" content="#17483e">
     <meta property="og:type" content="website">
@@ -42,11 +42,27 @@
             border-radius: 24px;
         }
 
-        .pt-start h1 {
+        .pt-start h2 {
             font-size: 34px;
             color: #17483e;
             margin: 0 0 10px;
             font-weight: 800;
+        }
+
+        html.page-practice-test .pt-page-heading {
+            max-width: 900px;
+            margin: 24px auto 18px;
+            padding: 0 20px;
+            color: #17483e;
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 800;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        html.page-practice-test .pt-fallback {
+            color: #52645f;
+            text-align: center;
         }
 
         .pt-start p {
@@ -457,7 +473,7 @@
                 padding: 50px 16px 40px;
             }
 
-            .pt-start h1 {
+            .pt-start h2 {
                 font-size: 26px;
             }
 
@@ -725,7 +741,10 @@
                 <a class="nav-cta" href="reading-practice.html">Start Practicing →</a>
             </header>
             <main>
-                <div class="pt-page" id="pt-app"></div>
+                <h1 class="pt-page-heading">Free Digital SAT Reading &amp; Writing Practice Tests</h1>
+                <div class="pt-page" id="pt-app">
+                    <p class="pt-fallback">Loading practice tests. If they do not load, <a href="reading-practice.html">browse Reading &amp; Writing practice questions</a>.</p>
+                </div>
                 <section class="pt-seo" aria-label="SAT Practice Test information">
                     <h2>Free Digital SAT Reading &amp; Writing Practice Test</h2>
                     <p>Prepare for the SAT with WoodpeckerSAT&rsquo;s full-length Digital SAT Reading &amp; Writing practice tests. Our practice platform includes 9 complete practice tests, each built from a bank of 2,000+ approved SAT Reading &amp; Writing questions. Every test mirrors the real College Board Digital SAT format with two adaptive modules per test, a built-in timer, and instant scoring on the 200&ndash;800 scale.</p>
@@ -873,7 +892,7 @@
                     });
                     summary += '</ul></div>';
                 }
-                app.innerHTML = '<div class="pt-start"><h1>SAT Practice Test</h1><p>Select a test and module, then start. You must complete <strong>both Module 1 and Module 2</strong> of the same test to receive a 200\u2013800 score. Module 1: 32 min, Module 2: 35 min.</p>' + summary + '<select class="pt-select" id="pt-test-select">' + opts + '</select><br><br><button class="pt-btn pt-btn-primary" id="pt-start-btn">Start Test</button></div>';
+                app.innerHTML = '<div class="pt-start"><h2>SAT Practice Test</h2><p>Select a test and module, then start. You must complete <strong>both Module 1 and Module 2</strong> of the same test to receive a 200\u2013800 score. Module 1: 32 min, Module 2: 35 min.</p>' + summary + '<select class="pt-select" id="pt-test-select">' + opts + '</select><br><br><button class="pt-btn pt-btn-primary" id="pt-start-btn">Start Test</button></div>';
                 document.getElementById('pt-start-btn').addEventListener('click', startTest);
             }
 

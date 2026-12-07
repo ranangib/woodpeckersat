@@ -1329,7 +1329,7 @@ html.page-home .referral-heading .countdown-eyebrow {
     text-transform: uppercase;
 }
 
-html.page-home .referral-heading h2 {
+html.page-home .referral-heading h1 {
     margin: 0 0 10px;
     color: var(--forest);
     font-family: Georgia, "Times New Roman", serif;
@@ -4463,7 +4463,7 @@ html.page-home .sat-motivation {
 }
 
 html.page-home .sat-motivation h2,
-html.page-home .referral-heading h2 {
+html.page-home .referral-heading h1 {
     color: #202a43;
     font-family: Inter, "Segoe UI", Arial, sans-serif;
     font-weight: 740;
@@ -5491,7 +5491,7 @@ html.page-home .referral-heading {
     margin-bottom: 32px;
 }
 
-html.page-home .referral-heading h2 {
+html.page-home .referral-heading h1 {
     font-size: clamp(2rem, 4vw, 2.75rem);
     line-height: 1.2;
     margin: 0 0 10px;
@@ -6760,6 +6760,11 @@ html.page-question-studio .footer-links a:hover {
 
 /* Mobile navigation */
 @media (max-width: 640px) {
+    html.page-home,
+    html.page-home body {
+        overflow-x: clip;
+    }
+
     html.page-home .home-nav,
     html.page-about .home-nav,
     html.page-ask-scorer .home-nav,
