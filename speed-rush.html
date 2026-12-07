@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="page-speed-rush">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17483e">
+    <meta name="description" content="Race the clock with SAT Speed Rush. Choose your question count, Reading and Writing topic, difficulty, and pace, then sharpen your skills with real practice questions.">
+    <link rel="canonical" href="https://woodpeckersat.online/speed-rush.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WoodpeckerSAT">
+    <meta property="og:title" content="SAT Speed Rush | WoodpeckerSAT">
+    <meta property="og:description" content="A fast, customizable SAT Reading and Writing challenge using real WoodpeckerSAT practice questions.">
+    <meta property="og:url" content="https://woodpeckersat.online/speed-rush.html">
+    <meta property="og:image" content="https://woodpeckersat.online/assets/woodpecker-1500-instagram.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SAT Speed Rush | WoodpeckerSAT">
+    <meta name="twitter:description" content="Challenge yourself with real SAT Reading and Writing questions. Pick your topic, difficulty, and pace.">
+    <meta name="twitter:image" content="https://woodpeckersat.online/assets/woodpecker-1500-instagram.png">
+    <title>SAT Speed Rush | WoodpeckerSAT</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" sizes="96x96">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./ads.css?v=20261124-site-theme">
+    <link rel="stylesheet" href="./styles.css?v=20261124-site-theme">
+    <link rel="stylesheet" href="./speed-rush.css">
+    <script src="./speed-rush.js" defer></script>
+</head>
+
+<body>
+    <div class="rush-shell">
+        <header class="rush-header">
+            <a class="rush-brand" href="index.html" aria-label="WoodpeckerSAT home">Woodpecker<span>SAT</span></a>
+            <nav class="rush-nav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="reading-practice.html">Practice Questions</a>
+                <a href="practice-test.html">Practice Test</a>
+                <a href="speed-rush.html" aria-current="page">SAT Speed Rush</a>
+            </nav>
+        </header>
+
+        <main class="rush-main">
+            <section class="rush-hero" aria-labelledby="rush-title">
+                <p class="rush-eyebrow">WOODPECKERSAT · QUICK PRACTICE</p>
+                <h1 id="rush-title">SAT <span>Speed Rush</span></h1>
+                <p>Think clearly under pressure. Pick your challenge, answer one question at a time, and learn from every result.</p>
+            </section>
+
+            <p id="bank-status" class="rush-status" role="status" aria-live="polite">Loading the approved Reading and Writing question bank…</p>
+
+            <section id="setup-panel" class="rush-panel" aria-labelledby="setup-title">
+                <div class="rush-panel-heading">
+                    <p class="rush-eyebrow">MAKE IT YOURS</p>
+                    <h2 id="setup-title">Set up your rush</h2>
+                    <p>Every round uses questions from the existing WoodpeckerSAT practice library.</p>
+                </div>
+                <form id="setup-form" class="rush-settings">
+                    <label class="rush-field" for="question-count">
+                        <span>Number of questions</span>
+                        <select id="question-count" name="questionCount">
+                            <option value="5">5 questions</option>
+                            <option value="10" selected>10 questions</option>
+                            <option value="15">15 questions</option>
+                            <option value="20">20 questions</option>
+                        </select>
+                    </label>
+                    <label class="rush-field" for="topic-filter">
+                        <span>Topic</span>
+                        <select id="topic-filter" name="topic">
+                            <option value="">All topics</option>
+                            <option value="Information and Ideas">Information and Ideas</option>
+                            <option value="Craft and Structure">Craft and Structure</option>
+                            <option value="Expression of Ideas">Expression of Ideas</option>
+                            <option value="Standard English Conventions">Standard English Conventions</option>
+                        </select>
+                    </label>
+                    <label class="rush-field" for="difficulty-filter">
+                        <span>Difficulty</span>
+                        <select id="difficulty-filter" name="difficulty">
+                            <option value="Mixed" selected>Mixed</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </label>
+                    <label class="rush-field" for="pace-filter">
+                        <span>Pace</span>
+                        <select id="pace-filter" name="pace">
+                            <option value="relaxed">Relaxed · 60 sec per question</option>
+                            <option value="standard" selected>Standard · 45 sec per question</option>
+                            <option value="blitz">Blitz · 30 sec per question</option>
+                        </select>
+                    </label>
+                    <div class="rush-setup-footer">
+                        <p>Correct answers earn base points, a time bonus, and a streak bonus. There’s no penalty for a wrong answer or a skip.</p>
+                        <button id="start-button" class="rush-button rush-button-primary" type="submit" disabled>Loading questions…</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="game-panel" class="rush-panel rush-game" aria-labelledby="game-title" hidden>
+                <div class="rush-game-topline">
+                    <div>
+                        <p id="question-progress" class="rush-eyebrow">Question 1 of 10</p>
+                        <h2 id="game-title">Your next question</h2>
+                    </div>
+                    <div class="rush-live-stats" aria-label="Live score">
+                        <div><span>Score</span><strong id="live-score">0</strong></div>
+                        <div><span>Streak</span><strong id="live-streak">0</strong></div>
+                    </div>
+                </div>
+                <div class="rush-progress-track" role="progressbar" aria-label="Challenge progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                    <div id="challenge-progress"></div>
+                </div>
+                <div class="rush-timer-card">
+                    <div class="rush-timer-copy">
+                        <span>TIME LEFT</span>
+                        <strong id="timer-display" role="timer" aria-label="45 seconds remaining">00:45</strong>
+                    </div>
+                    <div class="rush-timer-track" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="45" aria-valuenow="45">
+                        <div id="timer-progress"></div>
+                    </div>
+                </div>
+                <div class="rush-question-tags">
+                    <span id="question-topic" class="rush-tag">Topic</span>
+                    <span id="question-skill" class="rush-tag rush-tag-muted">Skill</span>
+                    <span id="question-difficulty" class="rush-tag rush-tag-difficulty">Difficulty</span>
+                </div>
+                <article class="rush-question-card">
+                    <p id="question-passage" class="rush-passage"></p>
+                    <h3 id="question-prompt" class="rush-prompt"></h3>
+                    <form id="answer-form">
+                        <fieldset id="answer-choices" class="rush-choices">
+                            <legend class="rush-sr-only">Choose an answer</legend>
+                        </fieldset>
+                        <div class="rush-question-actions">
+                            <button id="skip-button" class="rush-button rush-button-quiet" type="button">Skip question</button>
+                            <button id="submit-button" class="rush-button rush-button-primary" type="submit" disabled>Submit answer</button>
+                        </div>
+                    </form>
+                </article>
+                <div id="answer-feedback" class="rush-feedback" role="status" aria-live="polite" hidden></div>
+                <div class="rush-next-row">
+                    <span id="points-detail" class="rush-points-detail"></span>
+                    <button id="next-button" class="rush-button rush-button-primary" type="button" hidden>Next question</button>
+                </div>
+            </section>
+
+            <section id="results-panel" class="rush-panel rush-results" aria-labelledby="results-title" hidden>
+                <p class="rush-eyebrow">RUSH COMPLETE</p>
+                <h2 id="results-title">Nice work. Here’s your result.</h2>
+                <p id="results-summary" class="rush-results-summary"></p>
+                <div class="rush-final-score">
+                    <span>Total score</span>
+                    <strong id="result-score">0</strong>
+                    <span>points</span>
+                </div>
+                <dl class="rush-result-grid">
+                    <div><dt>Correct</dt><dd id="result-correct">0</dd></div>
+                    <div><dt>Incorrect</dt><dd id="result-incorrect">0</dd></div>
+                    <div><dt>Skipped / timed out</dt><dd id="result-skipped">0</dd></div>
+                    <div><dt>Accuracy</dt><dd id="result-accuracy">0%</dd></div>
+                    <div><dt>Longest streak</dt><dd id="result-streak">0</dd></div>
+                    <div><dt>Average response time</dt><dd id="result-average">0 sec</dd></div>
+                    <div><dt>Total time spent</dt><dd id="result-total-time">0 sec</dd></div>
+                </dl>
+                <p class="rush-results-note">Accuracy is correct answers divided by attempted answers. Average response time includes every question, including skips and timeouts.</p>
+                <div class="rush-results-actions">
+                    <button id="restart-button" class="rush-button rush-button-primary" type="button">Restart this challenge</button>
+                    <button id="change-settings-button" class="rush-button rush-button-secondary" type="button">Change settings</button>
+                    <a class="rush-button rush-button-secondary" href="index.html">Return to practice menu</a>
+                </div>
+            </section>
+
+            <p id="rush-error" class="rush-error" role="alert" hidden></p>
+            <section class="rush-more-practice" aria-label="More SAT practice">
+                <p>Want to practice without a timer?</p>
+                <a href="reading-practice.html">Browse all Reading &amp; Writing questions <span aria-hidden="true">→</span></a>
+            </section>
+        </main>
+
+        <footer class="rush-footer">
+            <span>Woodpecker<span>SAT</span></span>
+            <a href="index.html">Back to WoodpeckerSAT <span aria-hidden="true">→</span></a>
+        </footer>
+    </div>
+</body>
+
+</html>
