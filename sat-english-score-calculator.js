@@ -117,55 +117,20 @@
     });
 
     var menuToggle = document.querySelector('.score-nav-toggle');
-    var sidebar = document.querySelector('.sidebar');
-    var sidebarBackdrop = document.querySelector('.sidebar-backdrop');
-    var sidebarLinks = sidebar.querySelectorAll('a');
-
-    function setSidebarOpen(open, returnFocus) {
-        var isMobile = window.matchMedia('(max-width: 900px)').matches;
-        var shouldOpen = isMobile && open;
-        sidebar.classList.toggle('open', shouldOpen);
-        sidebar.setAttribute('aria-hidden', String(isMobile && !shouldOpen));
-        sidebarBackdrop.hidden = !shouldOpen;
-        menuToggle.setAttribute('aria-expanded', String(shouldOpen));
-        menuToggle.setAttribute('aria-label', shouldOpen ? 'Close navigation' : 'Open navigation');
-        sidebarLinks.forEach(function (link) {
-            link.tabIndex = isMobile && !shouldOpen ? -1 : 0;
-        });
-
-        if (returnFocus && !shouldOpen) {
-            menuToggle.focus();
-        } else if (shouldOpen) {
-            sidebarLinks[0].focus();
-        }
-    }
-
-    setSidebarOpen(false, false);
-
+    var menu = document.getElementById('score-primary-nav');
     menuToggle.addEventListener('click', function () {
-        setSidebarOpen(menuToggle.getAttribute('aria-expanded') !== 'true', false);
+        var open = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!open));
+        menuToggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+        menu.classList.toggle('open', !open);
     });
 
-    sidebarBackdrop.addEventListener('click', function () {
-        setSidebarOpen(false, true);
-    });
-
-    sidebarLinks.forEach(function (link) {
+    menu.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () {
-            setSidebarOpen(false, false);
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Open menu');
+            menu.classList.remove('open');
         });
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-            setSidebarOpen(false, true);
-        }
-    });
-
-    window.addEventListener('resize', function () {
-        if (!window.matchMedia('(max-width: 900px)').matches) {
-            setSidebarOpen(false, false);
-        }
     });
 
     update('init', true);

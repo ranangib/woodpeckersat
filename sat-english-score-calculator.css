@@ -25,17 +25,15 @@ html.page-score-calculator body {
 }
 
 html.page-score-calculator .score-page {
-    width: min(100%, 1440px);
+    width: min(100% - 40px, 1120px);
     min-height: 100vh;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
+    display: flex;
+    flex-direction: column;
 }
 
 html.page-score-calculator .score-topbar,
 html.page-score-calculator .score-footer {
-    grid-column: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -44,52 +42,10 @@ html.page-score-calculator .score-footer {
 }
 
 html.page-score-calculator .score-topbar {
-    grid-row: 1;
     min-height: 78px;
-    padding: 14px clamp(20px, 4vw, 48px);
+    padding: 14px 0;
     border-bottom: 1px solid var(--score-line);
     position: relative;
-}
-
-html.page-score-calculator .sidebar {
-    grid-column: 1;
-    grid-row: 1 / 4;
-    position: sticky;
-    top: 0;
-    align-self: start;
-    width: 250px;
-    height: 100vh;
-    padding: 24px 16px;
-    overflow-y: auto;
-    border-right: 1px solid var(--score-line);
-    background: rgba(255, 255, 255, 0.94);
-}
-
-html.page-score-calculator .sidebar-nav {
-    display: grid;
-    gap: 5px;
-}
-
-html.page-score-calculator .sidebar-nav a {
-    padding: 12px 14px;
-    border-radius: 9px;
-    color: var(--score-forest);
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-html.page-score-calculator .sidebar-nav a:hover,
-html.page-score-calculator .sidebar-nav a[aria-current="page"] {
-    background: #e8f0ec;
-}
-
-html.page-score-calculator .sidebar-nav a[aria-current="page"] {
-    font-weight: 800;
-}
-
-html.page-score-calculator .sidebar-backdrop[hidden] {
-    display: none;
 }
 
 html.page-score-calculator .score-wordmark {
@@ -105,6 +61,14 @@ html.page-score-calculator .score-wordmark span {
     font-weight: 600;
 }
 
+html.page-score-calculator .score-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+}
+
+html.page-score-calculator .score-nav a,
 html.page-score-calculator .score-footer a {
     color: var(--score-forest);
     font-size: 0.9rem;
@@ -112,15 +76,32 @@ html.page-score-calculator .score-footer a {
     text-decoration: none;
 }
 
+html.page-score-calculator .score-nav a:hover,
 html.page-score-calculator .score-footer a:hover,
 html.page-score-calculator .score-explanation a:hover {
     color: var(--score-coral);
 }
 
+html.page-score-calculator .score-nav-cta {
+    padding: 10px 15px;
+    border: 1px solid var(--score-line);
+    border-radius: 9px;
+    color: var(--score-ink);
+    background: #fff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+html.page-score-calculator .score-nav-cta:hover {
+    color: #fff;
+    border-color: var(--score-forest);
+    background: var(--score-forest);
+}
+
 html.page-score-calculator .score-nav-toggle {
     display: none;
-    flex-direction: column;
-    justify-content: center;
     width: 42px;
     height: 42px;
     padding: 10px;
@@ -139,8 +120,6 @@ html.page-score-calculator .score-nav-toggle span {
 }
 
 html.page-score-calculator main {
-    grid-column: 2;
-    grid-row: 2;
     flex: 1;
     width: 100%;
     max-width: 880px;
@@ -396,9 +375,8 @@ html.page-score-calculator .score-explanation a {
 }
 
 html.page-score-calculator .score-footer {
-    grid-row: 3;
     min-height: 74px;
-    padding: 18px clamp(20px, 4vw, 48px);
+    padding: 18px 0;
     border-top: 1px solid var(--score-line);
 }
 
@@ -432,74 +410,47 @@ html.page-score-calculator select:focus-visible {
     outline-offset: 3px;
 }
 
-@media (max-width: 900px) {
-    html.page-score-calculator .score-page {
-        width: 100%;
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    html.page-score-calculator .sidebar {
-        position: fixed;
-        z-index: 30;
-        inset: 0 auto 0 0;
-        width: min(84vw, 300px);
-        height: 100vh;
-        height: 100dvh;
-        transform: translateX(-105%);
-        visibility: hidden;
-        transition: transform 180ms ease;
-        box-shadow: 12px 0 32px rgba(23, 72, 62, 0.16);
-    }
-
-    html.page-score-calculator .sidebar.open {
-        transform: translateX(0);
-        visibility: visible;
-    }
-
-    html.page-score-calculator .sidebar-backdrop {
-        position: fixed;
-        z-index: 25;
-        inset: 0;
-        border: 0;
-        background: rgba(17, 34, 30, 0.42);
-        cursor: pointer;
-    }
-
-    html.page-score-calculator .score-topbar,
-    html.page-score-calculator main,
-    html.page-score-calculator .score-footer {
-        grid-column: 1;
-    }
-
-    html.page-score-calculator .score-topbar {
-        position: sticky;
-        z-index: 15;
-        top: 0;
-        padding: 12px 20px;
-        background: rgba(244, 247, 242, 0.96);
-        backdrop-filter: blur(12px);
-    }
-
+@media (max-width: 1000px) {
     html.page-score-calculator .score-nav-toggle {
-        display: flex;
+        display: block;
         margin-left: auto;
     }
 
-    html.page-score-calculator main {
-        padding-right: 20px;
-        padding-left: 20px;
+    html.page-score-calculator .score-nav-cta {
+        display: none;
     }
 
-    html.page-score-calculator .score-footer {
-        padding-right: 20px;
-        padding-left: 20px;
+    html.page-score-calculator .score-nav {
+        display: none;
+        position: absolute;
+        z-index: 5;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        padding: 16px;
+        border: 1px solid var(--score-line);
+        border-radius: 0 0 12px 12px;
+        background: #fff;
+        box-shadow: 0 12px 24px rgba(23, 72, 62, 0.1);
+    }
+
+    html.page-score-calculator .score-nav.open {
+        display: grid;
+        gap: 4px;
+    }
+
+    html.page-score-calculator .score-nav a {
+        padding: 10px 4px;
     }
 }
 
 @media (max-width: 700px) {
+    html.page-score-calculator .score-page {
+        width: min(100% - 28px, 560px);
+    }
+
     html.page-score-calculator main {
-        padding-top: 38px;
-        padding-bottom: 46px;
+        padding: 38px 0 46px;
     }
 
     html.page-score-calculator .score-hero {
