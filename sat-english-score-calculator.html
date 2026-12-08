@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" class="page-score-calculator">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17483e">
+    <meta name="description"
+        content="Estimate your SAT Reading and Writing score from the number of questions you missed. Free, instant, and no signup required.">
+    <link rel="canonical" href="https://woodpeckersat.online/sat-english-score-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WoodpeckerSAT">
+    <meta property="og:title" content="SAT English Score Calculator | WoodpeckerSAT">
+    <meta property="og:description"
+        content="Estimate your SAT Reading and Writing score from the number of questions you missed.">
+    <meta property="og:url" content="https://woodpeckersat.online/sat-english-score-calculator.html">
+    <title>SAT English Score Calculator | WoodpeckerSAT</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" sizes="96x96">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./ads.css?v=20261124-site-theme">
+    <link rel="stylesheet" href="./styles.css?v=20261124-site-theme">
+    <link rel="stylesheet" href="./sat-english-score-calculator.css">
+</head>
+
+<body>
+    <div class="score-page">
+        <header class="score-topbar" aria-label="Site header">
+            <a class="score-wordmark" href="/" aria-label="WoodpeckerSAT home">Woodpecker<span>SAT</span></a>
+            <button class="score-nav-toggle" aria-expanded="false" aria-controls="score-primary-nav"
+                aria-label="Open menu" type="button">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="score-nav" id="score-primary-nav" aria-label="Primary navigation">
+                <a href="reading-practice.html">Practice Questions</a>
+                <a href="practice-test.html">Practice Test</a>
+                <a href="sat-english-score-calculator.html" aria-current="page">Score Calculator</a>
+                <a href="speed-rush.html">SAT Speed Rush</a>
+                <a href="study-planner.html">Study Planner</a>
+                <a href="grammar.html">Grammar Guide</a>
+            </nav>
+            <a class="score-nav-cta" href="reading-practice.html">Start Practicing <span aria-hidden="true">→</span></a>
+        </header>
+
+        <main>
+            <section class="score-hero" aria-labelledby="score-title">
+                <p class="score-eyebrow">FREE SAT SCORE TOOL</p>
+                <h1 id="score-title">SAT English Score Calculator</h1>
+                <p>See how your Reading and Writing accuracy could translate to an estimated SAT score.</p>
+            </section>
+
+            <section class="calculator-card" aria-label="SAT Reading and Writing score calculator">
+                <div class="calculator-controls">
+                    <label class="field-label" for="test-length">How many questions are in your test?</label>
+                    <select id="test-length" class="test-length">
+                        <option value="27">27 questions — one Digital SAT module</option>
+                        <option value="54" selected>54 questions — full Digital SAT section</option>
+                        <option value="98">98 questions — extended/custom test</option>
+                    </select>
+
+                    <div class="missed-heading">
+                        <label class="field-label" for="incorrect-range">Questions answered incorrectly</label>
+                        <label class="number-entry">
+                            <span class="visually-hidden">Number of incorrect answers</span>
+                            <input id="incorrect-count" type="number" min="0" max="54" step="1" value="0"
+                                inputmode="numeric" aria-describedby="input-help">
+                        </label>
+                    </div>
+                    <input id="incorrect-range" class="incorrect-range" type="range" min="0" max="54" value="0"
+                        aria-label="Questions answered incorrectly">
+                    <div class="range-ends" aria-hidden="true"><span>0 incorrect</span><span id="range-max">54</span></div>
+                    <p id="input-help" class="input-help">Adjust the slider or enter a number. The estimate updates as you go.</p>
+
+                    <button id="reset-calculator" class="reset-button" type="button">
+                        <span aria-hidden="true">↺</span> Reset calculator
+                    </button>
+                </div>
+
+                <div class="score-result" aria-live="polite">
+                    <p class="result-label">Estimated SAT Reading &amp; Writing score</p>
+                    <p class="score-number"><span id="estimated-score">800</span><span class="score-denominator">/ 800</span></p>
+                    <p id="estimate-context" class="estimate-context">Estimated from the full 54-question section.</p>
+                    <div class="accuracy-heading">
+                        <span>Answer accuracy</span>
+                        <strong id="accuracy-value">100%</strong>
+                    </div>
+                    <div id="accuracy-bar" class="accuracy-track" role="progressbar" aria-label="Answer accuracy"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                        <span id="accuracy-fill"></span>
+                    </div>
+                    <div class="result-stats">
+                        <div><strong id="correct-count">54</strong><span>Correct</span></div>
+                        <div><strong id="incorrect-result">0</strong><span>Incorrect</span></div>
+                        <div><strong id="accuracy-stat">100%</strong><span>Accuracy</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="score-explanation" aria-labelledby="how-estimated-title">
+                <h2 id="how-estimated-title">How this estimate works</h2>
+                <p id="scoring-note">Your correct-answer percentage is compared with WoodpeckerSAT&rsquo;s approximate
+                    54-question Reading and Writing score lookup. The result is a planning estimate, not an official
+                    score report.</p>
+                <p>The Digital SAT is adaptive: the difficulty of questions you receive, the path through the modules,
+                    and the specific test form all affect your scaled score. A question count alone cannot capture those
+                    factors. This calculator is not affiliated with or endorsed by the College Board.</p>
+                <p>For a more meaningful benchmark, try a <a href="practice-test.html">full SAT Reading and Writing
+                    practice test</a>, then use <a href="reading-practice.html">targeted practice questions</a> to review
+                    the skills you missed.</p>
+            </section>
+        </main>
+
+        <footer class="score-footer">
+            <span class="score-wordmark">Woodpecker<span>SAT</span></span>
+            <nav aria-label="Footer navigation">
+                <a href="reading-practice.html">Practice Questions</a>
+                <a href="practice-test.html">Practice Test</a>
+                <a href="sat-english-score-calculator.html" aria-current="page">Score Calculator</a>
+                <a href="study-planner.html">Study Planner</a>
+                <a href="about.html">About</a>
+            </nav>
+        </footer>
+    </div>
+    <script src="./sat-english-score-calculator.js" defer></script>
+</body>
+
+</html>
