@@ -306,6 +306,124 @@
                 padding: 24px 16px 48px;
             }
         }
+    
+        /* Sidebar Navigation */
+        html body {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 260px;
+            min-width: 260px;
+            background: #fff;
+            border-left: 1px solid var(--line);
+            padding: 24px 16px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .sidebar-nav a {
+            display: block;
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .sidebar-nav a:hover {
+            color: var(--forest);
+            background: #eef7f2;
+        }
+        .sidebar-nav a[aria-current="page"] {
+            color: var(--forest);
+            background: #eef7f2;
+            font-weight: 700;
+        }
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+        .page, .blog-page, .reading-shell, .dashboard-container {
+            display: flex;
+            flex: 1;
+        }
+        /* Hide mobile nav toggle since we have sidebar */
+        .nav-toggle { display: none !important; }
+        .home-nav { display: none !important; }
+        /* Header adjustments */
+        .topbar {
+            justify-content: flex-start !important;
+            padding-left: 24px !important;
+        }
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                position: fixed;
+                left: auto;
+                right: -280px;
+                top: 0;
+                bottom: 0;
+                width: 260px;
+                min-width: 260px;
+                height: 100vh;
+                border-left: none;
+                box-shadow: -8px 0 32px rgba(0,0,0,0.12);
+                transform: translateX(0);
+                transition: right 0.3s ease, box-shadow 0.3s ease;
+                z-index: 1000;
+            }
+            .sidebar.open {
+                right: 0;
+                box-shadow: -8px 0 32px rgba(0,0,0,0.12);
+            }
+            .nav-toggle {
+                display: flex !important;
+                flex-direction: column;
+                gap: 5px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 8px;
+                z-index: 1001;
+            }
+            .nav-toggle-bar {
+                width: 24px;
+                height: 2px;
+                background: var(--forest);
+                border-radius: 2px;
+                transition: all 0.2s ease;
+            }
+            .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+                opacity: 0;
+            }
+            .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+            .home-nav { display: none !important; }
+            .page, .blog-page, .reading-shell, .dashboard-container {
+                flex-direction: column;
+            }
+            .main-content { width: 100%; }
+            .topbar { justify-content: space-between !important; }
+        }
+        @media (max-width: 640px) {
+            .sidebar { width: 100%; right: -100%; }
+            .sidebar.open { right: 0; }
+        }
+
     </style>
     <script type="application/ld+json">
 {
@@ -376,6 +494,22 @@
 
 <body>
     <div class="page">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Main navigation">
+            <nav class="sidebar-nav" id="sidebar-nav-list" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/reading-practice.html">Practice Questions</a>
+                <a href="/practice-test.html">Practice Test</a>
+                <a href="/study-planner.html">Study Planner</a>
+                <a href="/grammar.html">Grammar Guide</a>
+                <a href="/free-mentorship.html">Free Mentorship</a>
+                <a href="/best-sat-resources.html">Study Resources</a>
+                <a href="/sat-reading-writing-strategic-skipping.html" aria-current="page">SAT Strategy</a>
+                <a href="/about.html">About</a>
+                <a href="/rewards.html">Rewards</a>
+            </nav>
+        </aside>
+
         <header class="topbar" aria-label="Site header">
             <a class="wordmark" href="/" aria-label="WoodpeckerSAT home">Woodpecker<span>SAT</span></a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Open menu">
@@ -394,7 +528,8 @@
             </nav>
             <a class="nav-cta" href="reading-practice.html">Start Practicing →</a>
         </header>
-        <main>
+        <main><div class="main-content">
+
             <header class="hero">
                 <p class="eyebrow">SAT Reading &amp; Writing Strategy</p>
                 <h1>How to Skip Questions Strategically</h1>
@@ -572,7 +707,8 @@
                 <div class="exercise-feedback correct" id="fb3-correct">Correct! Use remaining time on flagged questions you feel best about. And never leave questions blank — the SAT doesn't penalize wrong answers, so guess if you must.</div>
                 <div class="exercise-feedback incorrect" id="fb3-incorrect">Not quite. With time running out, focus on flagged questions where you have the best chance of earning points.</div>
             </div>
-        </main>
+        
+</div></main>
         <footer>
             <span class="footer-brand">Woodpecker<span>SAT</span></span>
             <nav class="footer-links" aria-label="Footer navigation">
@@ -631,6 +767,39 @@
         })();
     </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd4a1d1de0cb4bd38383245229f64444"}'></script><!-- End Cloudflare Web Analytics -->
+
+    <script>
+        (function () {
+            var toggle = document.querySelector('.nav-toggle');
+            var sidebar = document.querySelector('.sidebar');
+            if (toggle && sidebar) {
+                toggle.addEventListener('click', function () {
+                    var open = toggle.getAttribute('aria-expanded') === 'true';
+                    toggle.setAttribute('aria-expanded', String(!open));
+                    sidebar.classList.toggle('open', !open);
+                });
+                // Close sidebar when clicking a link on mobile
+                sidebar.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        if (window.innerWidth <= 1024) {
+                            toggle.setAttribute('aria-expanded', 'false');
+                            sidebar.classList.remove('open');
+                        }
+                    });
+                });
+                // Close sidebar when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 1024 && sidebar.classList.contains('open')) {
+                        if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                            toggle.setAttribute('aria-expanded', 'false');
+                            sidebar.classList.remove('open');
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+
 </body>
 
 </html>
