@@ -26,22 +26,6 @@
 
 <body>
     <div class="score-page">
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar" aria-label="Main navigation">
-            <nav class="sidebar-nav" id="sidebar-nav-list" aria-label="Primary navigation">
-                <a href="/">Home</a>
-                <a href="/reading-practice.html">Practice Questions</a>
-                <a href="/practice-test.html">Practice Test</a>
-                <a href="/study-planner.html">Study Planner</a>
-                <a href="/grammar.html">Grammar Guide</a>
-                <a href="/free-mentorship.html">Free Mentorship</a>
-                <a href="/best-sat-resources.html">Study Resources</a>
-                <a href="/sat-reading-writing-strategic-skipping.html">SAT Strategy</a>
-                <a href="/about.html">About</a>
-                <a href="/rewards.html">Rewards</a>
-            </nav>
-        </aside>
-
         <header class="score-topbar" aria-label="Site header">
             <a class="score-wordmark" href="/" aria-label="WoodpeckerSAT home">Woodpecker<span>SAT</span></a>
             <button class="score-nav-toggle" aria-expanded="false" aria-controls="score-primary-nav"
@@ -59,8 +43,7 @@
             <a class="score-nav-cta" href="reading-practice.html">Start Practicing <span aria-hidden="true">→</span></a>
         </header>
 
-        <main><div class="main-content">
-
+        <main>
             <section class="score-hero" aria-labelledby="score-title">
                 <p class="score-eyebrow">FREE SAT SCORE TOOL</p>
                 <h1 id="score-title">SAT English Score Calculator</h1>
@@ -126,8 +109,7 @@
                     practice test</a>, then use <a href="reading-practice.html">targeted practice questions</a> to review
                     the skills you missed.</p>
             </section>
-        
-</div></main>
+        </main>
 
         <footer class="score-footer">
             <span class="score-wordmark">Woodpecker<span>SAT</span></span>
@@ -141,39 +123,6 @@
         </footer>
     </div>
     <script src="./sat-english-score-calculator.js" defer></script>
-
-    <script>
-        (function () {
-            var toggle = document.querySelector('.nav-toggle');
-            var sidebar = document.querySelector('.sidebar');
-            if (toggle && sidebar) {
-                toggle.addEventListener('click', function () {
-                    var open = toggle.getAttribute('aria-expanded') === 'true';
-                    toggle.setAttribute('aria-expanded', String(!open));
-                    sidebar.classList.toggle('open', !open);
-                });
-                // Close sidebar when clicking a link on mobile
-                sidebar.querySelectorAll('a').forEach(function (link) {
-                    link.addEventListener('click', function () {
-                        if (window.innerWidth <= 1024) {
-                            toggle.setAttribute('aria-expanded', 'false');
-                            sidebar.classList.remove('open');
-                        }
-                    });
-                });
-                // Close sidebar when clicking outside
-                document.addEventListener('click', function(e) {
-                    if (window.innerWidth <= 1024 && sidebar.classList.contains('open')) {
-                        if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
-                            toggle.setAttribute('aria-expanded', 'false');
-                            sidebar.classList.remove('open');
-                        }
-                    }
-                });
-            }
-        })();
-    </script>
-
 </body>
 
 </html>

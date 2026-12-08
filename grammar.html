@@ -93,22 +93,6 @@
 
 <body>
     <div class="page">
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar" aria-label="Main navigation">
-            <nav class="sidebar-nav" id="sidebar-nav-list" aria-label="Primary navigation">
-                <a href="/">Home</a>
-                <a href="/reading-practice.html">Practice Questions</a>
-                <a href="/practice-test.html">Practice Test</a>
-                <a href="/study-planner.html">Study Planner</a>
-                <a href="/grammar.html" aria-current="page">Grammar Guide</a>
-                <a href="/free-mentorship.html">Free Mentorship</a>
-                <a href="/best-sat-resources.html">Study Resources</a>
-                <a href="/sat-reading-writing-strategic-skipping.html">SAT Strategy</a>
-                <a href="/about.html">About</a>
-                <a href="/rewards.html">Rewards</a>
-            </nav>
-        </aside>
-
         <header class="topbar" aria-label="Site header">
             <a class="wordmark" href="/" aria-label="WoodpeckerSAT home">Woodpecker<span>SAT</span></a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Open menu">
@@ -128,8 +112,7 @@
             </nav>
             <a class="nav-cta" href="reading-practice.html">Start Practicing →</a>
         </header>
-        <main><div class="main-content">
-
+        <main>
             <header class="hero">
                 <p class="eyebrow">Digital SAT Reading and Writing</p>
                 <h1>The grammar guide</h1>
@@ -447,8 +430,7 @@
                 </ol>
                 <p>Use the <a href="grammar-plan.html">11-day grammar plan</a> to space out practice, or continue with <a href="/sat-grammar-practice-test-1.html">timed grammar practice</a>. For a lesson in a different format, watch the <a href="sat-grammar-videos.html">SAT grammar video</a>.</p>
             </section>
-        
-</div></main>
+        </main>
         <footer>
             <span class="footer-brand">Woodpecker<span>SAT</span></span>
             <nav class="footer-links" aria-label="Footer navigation">
@@ -485,39 +467,6 @@
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd4a1d1de0cb4bd38383245229f64444"}'></script><!-- End Cloudflare Web Analytics -->
 
-
-
-    <script>
-        (function () {
-            var toggle = document.querySelector('.nav-toggle');
-            var sidebar = document.querySelector('.sidebar');
-            if (toggle && sidebar) {
-                toggle.addEventListener('click', function () {
-                    var open = toggle.getAttribute('aria-expanded') === 'true';
-                    toggle.setAttribute('aria-expanded', String(!open));
-                    sidebar.classList.toggle('open', !open);
-                });
-                // Close sidebar when clicking a link on mobile
-                sidebar.querySelectorAll('a').forEach(function (link) {
-                    link.addEventListener('click', function () {
-                        if (window.innerWidth <= 1024) {
-                            toggle.setAttribute('aria-expanded', 'false');
-                            sidebar.classList.remove('open');
-                        }
-                    });
-                });
-                // Close sidebar when clicking outside
-                document.addEventListener('click', function(e) {
-                    if (window.innerWidth <= 1024 && sidebar.classList.contains('open')) {
-                        if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
-                            toggle.setAttribute('aria-expanded', 'false');
-                            sidebar.classList.remove('open');
-                        }
-                    }
-                });
-            }
-        })();
-    </script>
 
 </body>
 
