@@ -2,6 +2,15 @@
 
 Audit date: 2026-11-19
 
+## Search Console diagnosis follow-up (2026-12-08)
+
+- The supplied Search Console screenshots show 45 not-indexed pages and 3 indexed pages. The sample “Crawled - currently not indexed” URLs were last crawled between Oct 28 and Nov 29, 2026; the report also shows 6 “Discovered - currently not indexed” pages and no redirect errors.
+- `robots.txt` allows crawling and points to the sitemap. The navigation changes do not add `noindex` or canonical directives, and original navigation links remain in each page's HTML. They are not a likely cause of the reported indexing status.
+- Found a sitemap inconsistency: `/contact.html`, `/privacy.html`, `/upload.html`, and `/volunteer-hours.html` have intentional `noindex, follow` directives but were still listed in `sitemap.xml`. Removed those four URLs and regenerated `all_urls.txt`. The sitemap now contains 24 canonical URLs.
+- This mismatch could send conflicting signals for those four intentionally non-indexable utility pages. It does not explain why indexable educational pages such as `/reading-practice.html` and `/grammar.html` are “Crawled - currently not indexed.”
+- “Crawled - currently not indexed” means Google fetched a page but chose not to index it; that usually requires improving the page's unique search value and site-wide trust/relevance, not fixing crawl access. “Discovered - currently not indexed” means Google knows the URL but has not crawled it yet. Neither status is a guarantee of later indexing.
+- The screenshots predate the December 7 noindex changes and may not reflect the current deployed directives. After deployment, resubmit the sitemap, allow Google to recrawl, then inspect representative indexable URLs in Search Console. Repository checks cannot reveal Google's specific quality decision for each URL.
+
 ## Search Console export follow-up (2026-12-07)
 
 - Imported `Table.csv` from `woodpeckersat.online-Coverage-Validation-2026-12-05.zip`.
