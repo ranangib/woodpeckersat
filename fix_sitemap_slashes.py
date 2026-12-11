@@ -3,9 +3,9 @@ import re
 with open('sitemap.xml', 'r', encoding='utf-8') as f:
     content = f.read()
 
-# Remove trailing slash from blog URLs (but keep root /)
+# HTML files use canonical URLs without trailing slashes.
 content = re.sub(
-    r'(https://woodpeckersat\.online/blogs[^<]*)/',
+    r'(https://woodpeckersat\.online/[^\s<]*\.html)/',
     r'\1',
     content
 )
@@ -13,4 +13,4 @@ content = re.sub(
 with open('sitemap.xml', 'w', encoding='utf-8') as f:
     f.write(content)
 
-print("Fixed trailing slashes in sitemap.xml")
+print("Normalized .html trailing slashes in sitemap.xml")
