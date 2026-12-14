@@ -8069,6 +8069,25 @@ html.page-cross-text-connections body {
     margin-top: 1rem;
 }
 
+.guide-article table {
+    width: 100%;
+    margin: 1rem 0;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.guide-article th,
+.guide-article td {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+}
+
+.guide-article th {
+    color: var(--forest);
+    background: #f7f5ef;
+}
+
 .guide-back-link {
     display: inline-block;
     margin: 0 0 22px;
