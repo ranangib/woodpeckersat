@@ -2,6 +2,14 @@
 
 Audit date: 2026-11-19
 
+## Internal link follow-up (2026-12-13)
+
+- Audited the source-HTML link graph across all 31 HTML pages, without relying on links injected by JavaScript.
+- Found that the indexable SAT regression lesson had no incoming links in the HTML source. Added a descriptive `<a href>` from the SAT resources hub, which is already linked from the main site navigation.
+- Added a direct resources-hub link to the SAT question type guide directory so visitors and crawlers can discover both focused guide pages through a clear path.
+- Updated the resources page's sitemap `lastmod` date to match the content change.
+- The Question Studio and question-submission pages remain intentionally `noindex`; their lack of incoming HTML links does not affect discovery of indexable content.
+
 ## Search Console diagnosis follow-up (2026-12-08)
 
 - The supplied Search Console screenshots show 45 not-indexed pages and 3 indexed pages. The sample “Crawled - currently not indexed” URLs were last crawled between Oct 28 and Nov 29, 2026; the report also shows 6 “Discovered - currently not indexed” pages and no redirect errors.
