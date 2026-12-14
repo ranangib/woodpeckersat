@@ -7830,7 +7830,8 @@ html.page-text-structure-and-purpose * {
 
 html.page-sat-question-type-guides body,
 html.page-sat-words-in-context body,
-html.page-text-structure-and-purpose body {
+html.page-text-structure-and-purpose body,
+html.page-cross-text-connections body {
     min-height: 100vh;
     margin: 0;
     color: var(--ink);
