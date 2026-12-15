@@ -25,6 +25,10 @@ html.page-about body {
     font-family: "Trebuchet MS", "Segoe UI", sans-serif;
 }
 
+* {
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
 html.page-about .page {
     width: min(100% - 40px, 900px);
     min-height: 100vh;
@@ -1084,11 +1088,11 @@ html.page-home .intro {
     line-height: 1.7;
 }
 
-html.page-home .intro li{
+html.page-home .intro li {
     padding-left: 0.25rem;
 }
 
-html.page-home .intro li::marker{
+html.page-home .intro li::marker {
     color: var(--coral);
 }
 
@@ -1338,14 +1342,14 @@ html.page-home .referral-heading h1 {
     line-height: 1.15;
 }
 
-html.page-home .referral-heading > p:last-child,
-html.page-home .referral-signup > p,
+html.page-home .referral-heading>p:last-child,
+html.page-home .referral-signup>p,
 html.page-home .referral-how p {
     color: var(--muted);
     line-height: 1.65;
 }
 
-html.page-home .referral-heading > p:last-child {
+html.page-home .referral-heading>p:last-child {
     margin: 0;
 }
 
@@ -1375,7 +1379,7 @@ html.page-home .referral-result h3 {
     font-weight: 500;
 }
 
-html.page-home .referral-signup > p {
+html.page-home .referral-signup>p {
     margin: 0 0 18px;
 }
 
@@ -1407,7 +1411,7 @@ html.page-home .referral-field {
 }
 
 html.page-home .referral-field label,
-html.page-home .referral-result-details > label {
+html.page-home .referral-result-details>label {
     color: var(--ink);
     font-size: 0.94rem;
     font-weight: 700;
@@ -1554,7 +1558,7 @@ html.page-home .referral-result {
     margin-top: 18px;
 }
 
-html.page-home .referral-result-details > p:not(.countdown-eyebrow, .referral-status) {
+html.page-home .referral-result-details>p:not(.countdown-eyebrow, .referral-status) {
     color: var(--muted);
 }
 
@@ -1607,6 +1611,7 @@ html.page-home .referral-qr-actions {
 }
 
 @media (max-width: 700px) {
+
     html.page-home .referral-card,
     html.page-home .referral-result {
         grid-template-columns: 1fr;
@@ -3364,7 +3369,7 @@ html.page-home .blog-feature-copy h2 {
     line-height: 1.1;
 }
 
-html.page-home .blog-feature-copy > p:not(.blog-feature-eyebrow) {
+html.page-home .blog-feature-copy>p:not(.blog-feature-eyebrow) {
     margin: 16px 0 22px;
     color: var(--muted);
     font-size: 0.98rem;
@@ -3415,7 +3420,7 @@ html.page-home .blog-feature-topics a:hover {
     border-color: #bcb2ff;
 }
 
-html.page-home .blog-feature-topics a > span:first-child {
+html.page-home .blog-feature-topics a>span:first-child {
     color: var(--home-purple);
     font-size: 0.76rem;
     font-weight: 800;
@@ -3426,7 +3431,7 @@ html.page-home .blog-feature-topics strong {
     font-size: 0.95rem;
 }
 
-html.page-home .blog-feature-topics a > span:last-child {
+html.page-home .blog-feature-topics a>span:last-child {
     color: var(--muted);
     font-size: 0.84rem;
 }
@@ -3441,7 +3446,7 @@ html.page-home .blog-feature-topics a > span:last-child {
         gap: 8px 12px;
     }
 
-    html.page-home .blog-feature-topics a > span:last-child {
+    html.page-home .blog-feature-topics a>span:last-child {
         grid-column: 2;
     }
 }
@@ -3533,9 +3538,9 @@ html.page-blog-post .blog-topbar-links {
 }
 
 html.page-blogs .blog-topbar-links a,
-html.page-blogs .blog-footer > a:last-child,
+html.page-blogs .blog-footer>a:last-child,
 html.page-blog-post .blog-topbar-links a,
-html.page-blog-post .blog-footer > a:last-child {
+html.page-blog-post .blog-footer>a:last-child {
     color: #4c5870;
     font-size: 0.9rem;
     font-weight: 650;
@@ -3543,9 +3548,9 @@ html.page-blog-post .blog-footer > a:last-child {
 }
 
 html.page-blogs .blog-topbar-links a:hover,
-html.page-blogs .blog-footer > a:last-child:hover,
+html.page-blogs .blog-footer>a:last-child:hover,
 html.page-blog-post .blog-topbar-links a:hover,
-html.page-blog-post .blog-footer > a:last-child:hover {
+html.page-blog-post .blog-footer>a:last-child:hover {
     color: var(--blog-purple);
 }
 
@@ -3590,7 +3595,7 @@ html.page-blogs .blog-hero h1 {
     line-height: 1.02;
 }
 
-html.page-blogs .blog-hero > p:not(.blog-eyebrow) {
+html.page-blogs .blog-hero>p:not(.blog-eyebrow) {
     max-width: 650px;
     margin: 20px 0 0;
     color: #cbd2e2;
@@ -3829,7 +3834,7 @@ html.page-blog-post .blog-article-body {
     line-height: 1.85;
 }
 
-html.page-blog-post .blog-article-body > p {
+html.page-blog-post .blog-article-body>p {
     margin: 0 0 22px;
 }
 
@@ -3943,6 +3948,7 @@ html.page-blog-post .blog-footer p {
 }
 
 @media (max-width: 520px) {
+
     html.page-blogs .blog-page,
     html.page-blog-post .blog-page {
         width: min(100% - 32px, 1120px);
@@ -3996,6 +4002,7 @@ html.page-blog-post .blog-footer p {
 }
 
 @media screen {
+
     html,
     html body {
         background-color: #fbfcfb !important;
@@ -4006,6 +4013,7 @@ html.page-blog-post .blog-footer p {
 }
 
 @media screen and (prefers-reduced-motion: reduce) {
+
     html,
     html body {
         background-color: #fbfcfb !important;
@@ -4078,7 +4086,7 @@ html.page-home .home-nav a:hover {
 }
 
 html.page-home .home-nav a:focus-visible,
-html.page-home .home-section-heading > a:focus-visible,
+html.page-home .home-section-heading>a:focus-visible,
 html.page-home .home-domain-card:focus-visible,
 html.page-home .home-cta:focus-visible,
 html.page-home .home-cta-secondary:focus-visible {
@@ -4318,7 +4326,7 @@ html.page-home .home-section-heading h2 {
     line-height: 1.08;
 }
 
-html.page-home .home-section-heading > a {
+html.page-home .home-section-heading>a {
     flex: 0 0 auto;
     color: #5941db;
     font-size: 0.9rem;
@@ -4326,7 +4334,7 @@ html.page-home .home-section-heading > a {
     text-decoration: none;
 }
 
-html.page-home .home-section-heading > a:hover {
+html.page-home .home-section-heading>a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -4475,7 +4483,7 @@ html.page-home .benefits {
     border-top: 0;
 }
 
-html.page-home .benefits > div {
+html.page-home .benefits>div {
     padding: 20px;
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -4632,6 +4640,7 @@ html.page-home footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     html.page-home *,
     html.page-home *::before,
     html.page-home *::after {
@@ -4717,9 +4726,11 @@ html.page-home .nav-toggle-bar {
 html.page-home .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
     transform: rotate(45deg) translate(5px, 5px);
 }
+
 html.page-home .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
     opacity: 0;
 }
+
 html.page-home .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
     transform: rotate(-45deg) translate(5px, -5px);
 }
@@ -5391,6 +5402,7 @@ html.page-home .footer-links a {
 
 /* Mobile Responsive */
 @media (max-width: 900px) {
+
     html.page-home .hero-grid,
     html.page-home .mentorship-grid,
     html.page-home .journey-grid {
@@ -5603,7 +5615,9 @@ html.page-home .referral-spinner[hidden] {
 }
 
 @keyframes referral-spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 html.page-home .referral-status {
@@ -6760,6 +6774,7 @@ html.page-question-studio .footer-links a:hover {
 
 /* Mobile navigation */
 @media (max-width: 640px) {
+
     html.page-home,
     html.page-home body {
         overflow-x: clip;
@@ -7214,11 +7229,11 @@ html.page-reading-practice .reading-intro h1 span {
     color: var(--coral) !important;
 }
 
-html.page-reading-practice .reading-intro > p:last-of-type {
+html.page-reading-practice .reading-intro>p:last-of-type {
     color: var(--muted) !important;
 }
 
-html.page-reading-practice .practice-summary > div {
+html.page-reading-practice .practice-summary>div {
     border: 1px solid var(--line) !important;
     background: rgba(255, 255, 255, 0.7) !important;
 }
@@ -7545,6 +7560,7 @@ html.page-practice-test .dashboard-container {
     border: 1px solid var(--line) !important;
     box-shadow: 0 12px 34px rgba(23, 55, 46, 0.06) !important;
 }
+
 /* Shared responsive site navigation */
 .site-header {
     position: relative;
@@ -7768,7 +7784,7 @@ html.page-practice-test .dashboard-container {
         margin-top: 2px;
     }
 
-    .site-header .site-nav.is-open ~ .site-nav-cta {
+    .site-header .site-nav.is-open~.site-nav-cta {
         display: inline-flex;
     }
 
@@ -7803,6 +7819,7 @@ html.page-practice-test .dashboard-container {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .site-menu summary::after,
     .site-nav-cta {
         transition: none;
@@ -7898,14 +7915,14 @@ html.page-cross-text-connections body {
     line-height: 1.08;
 }
 
-.guide-page-hero > p:last-child {
+.guide-page-hero>p:last-child {
     margin: 0;
     color: var(--muted);
     font-size: 1.08rem;
     line-height: 1.7;
 }
 
-.guide-page-hero > .guide-reading-advice {
+.guide-page-hero>.guide-reading-advice {
     margin: 18px auto 14px;
     padding: 14px 18px;
     border: 1px solid #dacbaf;
@@ -7940,13 +7957,13 @@ html.page-cross-text-connections body {
     letter-spacing: -0.025em;
 }
 
-.guide-card > p:not(.guide-card-label) {
+.guide-card>p:not(.guide-card-label) {
     margin: 0 0 20px;
     color: var(--muted);
     line-height: 1.7;
 }
 
-.guide-card > a {
+.guide-card>a {
     color: var(--forest);
     font-weight: 750;
     text-decoration-thickness: 1px;
