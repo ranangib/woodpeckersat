@@ -2,6 +2,12 @@
 
 Audit date: 2026-11-19
 
+## Sitemap/canonical follow-up (2026-12-17)
+
+- Live checks confirmed the homepage and four blog pages declare slash-terminated canonicals, but the sitemap submitted slashless URLs. GitHub Pages responds to the slashless blog URLs with a permanent redirect (`301`) to the canonical URL.
+- Updated the five sitemap locations to match each page's canonical URL exactly and regenerated `all_urls.txt`.
+- This removes avoidable redirects and conflicting sitemap signals. It does not establish why Google excludes already-crawled pages; “Crawled - currently not indexed” remains Google's indexing decision and must be rechecked in Search Console after deployment and recrawl.
+
 ## Internal link follow-up (2026-12-13)
 
 - Audited the source-HTML link graph across all 31 HTML pages, without relying on links injected by JavaScript.
