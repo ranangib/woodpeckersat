@@ -9,10 +9,10 @@
         ],
         study: [
             { label: "Grammar Guide", href: "/grammar.html" },
-            { label: "SAT Strategy", href: "/sat-reading-writing-strategic-skipping.html" },
+            { label: "SAT Strategy", href: "https://www.blog.woodpeckersat.online/how-to-consistently-score-well-on-the-english-sat-module" },
             { label: "Study Resources", href: "/best-sat-resources.html" },
             { label: "Study Planner", href: "/study-planner.html" },
-            { label: "SAT Question Type Guides", href: "/sat-question-type-guides.html" },
+            { label: "SAT Question Types", href: "https://www.blog.woodpeckersat.online/all-question-types" },
             { label: "Grammar Study Plan", href: "/grammar-plan.html" },
             { label: "Grammar Videos", href: "/sat-grammar-videos.html" },
             { label: "Grammar Practice Test 1", href: "/sat-grammar-practice-test-1.html" },
@@ -27,11 +27,11 @@
             { label: "About", href: "/about.html" },
             { label: "Contact", href: "/contact.html" },
             { label: "Privacy Policy", href: "/privacy.html" },
-            { label: "SAT Question Type Guides", href: "/sat-question-type-guides.html" },
+            { label: "SAT Question Types", href: "https://www.blog.woodpeckersat.online/all-question-types" },
             { label: "SAT Score Regression Tool", href: "/learn-sat-regression.html" },
             { label: "Submit Questions", href: "/upload.html" },
             { label: "Question Studio", href: "/question-studio/" },
-            { label: "WoodpeckerSAT Blog", href: "/blogs/" }
+            { label: "Blog", href: "https://www.blog.woodpeckersat.online/" }
         ]
     };
 
@@ -74,6 +74,7 @@
         nav.setAttribute("aria-label", "Primary navigation");
         nav.appendChild(details("Practice", destinations.practice));
         nav.appendChild(details("Study Tools", destinations.study));
+        nav.appendChild(link({ label: "Blog", href: "https://www.blog.woodpeckersat.online/" }, "site-nav-link"));
         nav.appendChild(link({ label: "Free Mentorship", href: "/free-mentorship.html" }, "site-nav-link"));
         nav.appendChild(details("Rewards", destinations.rewards));
 
@@ -100,20 +101,21 @@
         if (footerNav) {
             var known = Object.create(null);
             Array.prototype.forEach.call(footerNav.querySelectorAll("a[href]"), function (anchor) {
-                known[new URL(anchor.href, window.location.href).pathname + new URL(anchor.href, window.location.href).hash] = true;
+                var url = new URL(anchor.href, window.location.href);
+                known[(url.origin === window.location.origin ? "" : url.origin) + url.pathname + url.hash] = true;
             });
             existingLinks.forEach(function (anchor) {
                 var url = new URL(anchor.href, window.location.href);
-                var key = url.pathname + url.hash;
+                var key = (url.origin === window.location.origin ? "" : url.origin) + url.pathname + url.hash;
                 if (!known[key]) {
-                    var copied = link({ label: anchor.textContent.trim(), href: key });
+                    var copied = link({ label: anchor.textContent.trim(), href: url.origin === window.location.origin ? url.pathname + url.hash : url.href });
                     footerNav.appendChild(copied);
                     known[key] = true;
                 }
             });
             destinations.more.forEach(function (item) {
                 var url = new URL(item.href, window.location.origin);
-                var key = url.pathname + url.hash;
+                var key = (url.origin === window.location.origin ? "" : url.origin) + url.pathname + url.hash;
                 if (!known[key]) {
                     footerNav.appendChild(link(item));
                     known[key] = true;
@@ -124,15 +126,17 @@
                 { label: "Full-Length Practice Tests", href: "/practice-test.html" },
                 { label: "Daily SAT Question", href: "/#daily-question" },
                 { label: "Grammar Guide", href: "/grammar.html" },
-                { label: "SAT Strategy", href: "/sat-reading-writing-strategic-skipping.html" },
+                { label: "SAT Strategy", href: "https://www.blog.woodpeckersat.online/how-to-consistently-score-well-on-the-english-sat-module" },
                 { label: "Study Resources", href: "/best-sat-resources.html" },
                 { label: "Study Planner", href: "/study-planner.html" },
+                { label: "SAT Question Types", href: "https://www.blog.woodpeckersat.online/all-question-types" },
+                { label: "Blog", href: "https://www.blog.woodpeckersat.online/" },
                 { label: "Free Mentorship", href: "/free-mentorship.html" },
                 { label: "Referral Rewards", href: "/rewards.html" },
                 { label: "Volunteer Opportunities", href: "/volunteer-hours.html" }
             ].forEach(function (item) {
                 var url = new URL(item.href, window.location.origin);
-                var key = url.pathname + url.hash;
+                var key = (url.origin === window.location.origin ? "" : url.origin) + url.pathname + url.hash;
                 if (!known[key]) {
                     footerNav.appendChild(link(item));
                     known[key] = true;
