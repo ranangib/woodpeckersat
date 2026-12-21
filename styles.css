@@ -5806,10 +5806,6 @@ html.page-home .woodpecker-mascot {
     max-height: 140px !important;
 }
 
-html.page-home .hero-visual {
-    opacity: 0.6;
-}
-
 /* Ensure buttons remain visible */
 html.page-home .btn-primary,
 html.page-home .btn-secondary,
@@ -5824,9 +5820,7 @@ html.page-home a {
     color: var(--forest) !important;
 }
 
-/* Hide mascot */
-html.page-home .woodpecker-mascot,
-html.page-home .hero-visual {
+html.page-home .woodpecker-mascot {
     display: none !important;
 }
 

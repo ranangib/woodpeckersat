@@ -87,7 +87,7 @@
 }
 	</script>
     <link rel="stylesheet" href="./ads.css?v=20261124-site-theme">
-    <link rel="stylesheet" href="./styles.css?v=20261124-site-theme">
+    <link rel="stylesheet" href="./styles.css?v=20261221-structure">
     <style>
         .practice-tests {
             padding: 70px 20px;
@@ -195,12 +195,12 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="/forest-premium.css?v=20261221">
+    <link rel="stylesheet" href="/forest-premium.css?v=20261221-structure">
 </head>
 
 <body>
     <div class="page">
-        <header class="topbar" aria-label="Site header">
+        <header class="topbar home-header" aria-label="Site header">
             <a class="wordmark" href="/" aria-label="WoodpeckerSAT home">Woodpecker<span>SAT</span></a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Open menu">
                 <span class="nav-toggle-bar"></span>
@@ -224,9 +224,9 @@
             </nav>
             <a class="nav-cta" href="reading-practice.html">Start Practicing →</a>
         </header>
-        <main>
+        <main class="home-main">
             <!-- Hero Section -->
-            <section class="hero" aria-labelledby="hero-title">
+            <section class="hero forest-home-hero" aria-labelledby="hero-title">
                 <div class="hero-grid">
                     <div class="hero-copy">
                         <p class="hero-eyebrow">Free Digital SAT Reading &amp; Writing</p>
@@ -237,32 +237,26 @@
                             <a class="btn-primary" href="reading-practice.html">Start Practicing Free →</a>
                             <a class="btn-secondary" href="free-mentorship.html">Get Free Mentorship →</a>
                         </div>
-                        <ul class="hero-stats">
-                            <li><strong>2,000+</strong><span>Practice Questions</span></li>
-                            <li><strong>FREE</strong><span>Mentorship</span></li>
-                            <li><strong>1500</strong><span>SAT Score</span></li>
-                        </ul>
                     </div>
-                    <div class="hero-visual">
-                        <svg class="woodpecker-mascot" viewBox="0 0 200 200" aria-label="WoodpeckerSAT mascot"
-                            role="img">
-                            <path
-                                d="M100 20c-44 0-80 36-80 80s36 80 80 80 80-36 80-80-36-80-80-80zm0 140c-33 0-60-27-60-60s27-60 60-60 60 27 60 60-27 60-60 60z"
-                                fill="#c4ff72" />
-                            <path
-                                d="M70 80c-2 0-4 1-5 2s-2 3-2 5 1 4 2 5 3 2 5 2 4-1 5-2 2-3 2-5-1-4-2-5-3-2-5-2zM130 80c2 0 4 1 5 2s2 3 2 5-1 4-2 5-3 2-5 2-4-1-5-2-2-3-2-5 1-4 2-5 3-2 5-2z"
-                                fill="#12182b" />
-                            <path d="M90 100c-1 0-2 1-3 2l-10 10c-1 1-1 3 0 4s2 1 4 0l10-10c1-1 1-3 0-4s-2-1-3-2z"
-                                fill="#c4ff72" />
-                            <path d="M110 100c1 0 2 1 3 2l10 10c1 1 1 3 0 4s-2 1-4 0l-10-10c-1-1-1-3 0-4s2-1 3-2z"
-                                fill="#c4ff72" />
-                        </svg>
-                        <p class="hero-caption">WoodpeckerSAT mascot</p>
+                    <div class="hero-visual hero-geometry" aria-hidden="true">
+                        <span class="geometry-orbit geometry-orbit-outer"></span>
+                        <span class="geometry-orbit geometry-orbit-inner"></span>
+                        <span class="geometry-core"></span>
+                        <span class="geometry-block geometry-block-one"></span>
+                        <span class="geometry-block geometry-block-two"></span>
                     </div>
                 </div>
             </section>
+            <section class="home-proof-strip" aria-label="WoodpeckerSAT at a glance">
+                <ul class="hero-stats">
+                    <li><strong>2,000+</strong><span>Practice Questions</span></li>
+                    <li><strong>FREE</strong><span>Mentorship</span></li>
+                    <li><strong>1500</strong><span>SAT Score</span></li>
+                </ul>
+            </section>
+            <div class="home-feature-bento">
             <!-- Practice Questions Section -->
-            <section class="practice-questions" aria-labelledby="practice-title">
+            <section class="practice-questions bento-practice" aria-labelledby="practice-title">
                 <div class="section-header">
                     <p class="section-eyebrow">Main Feature</p>
                     <h2 id="practice-title">2,000+ SAT Practice Questions</h2>
@@ -303,7 +297,7 @@
                 </div>
             </section>
             <!-- Practice Tests Section -->
-            <section class="practice-tests" aria-labelledby="practice-tests-title">
+            <section class="practice-tests bento-tests" aria-labelledby="practice-tests-title">
                 <div class="section-header">
                     <p class="section-eyebrow">Full-Length Practice</p>
                     <h2 id="practice-tests-title">Digital SAT Practice Tests (200–800 Scoring)</h2>
@@ -335,6 +329,8 @@
                     <a class="btn-primary" href="practice-test.html">Start a Practice Test →</a>
                 </div>
             </section>
+            </div>
+            <div class="home-story-grid">
             <!-- Free Mentorship Section -->
             <section class="mentorship" aria-labelledby="mentorship-title">
                 <div class="mentorship-grid">
@@ -384,6 +380,7 @@
                     </div>
                 </div>
             </section>
+            </div>
             <!-- Additional Resources Section -->
             <section class="resources" aria-labelledby="resources-title">
                 <div class="section-header">
@@ -458,15 +455,7 @@
                 </div>
             </section>
 
-            <!-- Final CTA Section -->
-            <section class="final-cta" aria-labelledby="cta-title">
-                <div class="cta-card">
-                    <h2 id="cta-title">Ready to Improve Your SAT Score?</h2>
-                    <p>2,000+ questions. Free mentorship. Start today.</p>
-                    <a class="btn-primary" href="reading-practice.html">Start Practicing Free →</a>
-                </div>
-            </section>
-
+            <div class="home-personal-bento">
             <!-- Daily SAT Challenge Section -->
             <section class="daily-challenge" aria-labelledby="daily-title">
                 <div class="challenge-card">
@@ -533,6 +522,15 @@
                             sheet</button>
                         <p id="printable-status" class="personal-tool-status" role="status"></p>
                     </article>
+                </div>
+            </section>
+            </div>
+            <!-- Final CTA Section -->
+            <section class="final-cta" aria-labelledby="cta-title">
+                <div class="cta-card">
+                    <h2 id="cta-title">Ready to Improve Your SAT Score?</h2>
+                    <p>2,000+ questions. Free mentorship. Start today.</p>
+                    <a class="btn-primary" href="reading-practice.html">Start Practicing Free →</a>
                 </div>
             </section>
         </main>
