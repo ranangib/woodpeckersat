@@ -196,6 +196,7 @@
         }
     </style>
     <link rel="stylesheet" href="/forest-premium.css?v=20261221">
+    <link rel="stylesheet" href="./home-refresh.css?v=20261221">
 </head>
 
 <body>
@@ -211,16 +212,9 @@
                 <a href="reading-practice.html">Practice Questions</a>
                 <a href="practice-test.html">Practice Test</a>
                 <a href="sat-english-score-calculator.html">Score Calculator</a>
-                <a href="speed-rush.html">SAT Speed Rush</a>
                 <a href="study-planner.html">Study Planner</a>
-                <a href="https://www.blog.woodpeckersat.online/grammar-guide">Grammar Guide</a>
-                <a href="free-mentorship.html">Free Mentorship</a>
                 <a href="best-sat-resources.html">Study Resources</a>
-                <a href="https://www.blog.woodpeckersat.online/how-to-consistently-score-well-on-the-english-sat-module">SAT Strategy</a>
-                <a href="https://www.blog.woodpeckersat.online/master-all-sat-english-question-types">SAT Question Types</a>
                 <a href="https://www.blog.woodpeckersat.online/">Blog</a>
-                <a href="about.html">About</a>
-                <a href="rewards.html">Rewards</a>
             </nav>
             <a class="nav-cta" href="reading-practice.html">Start Practicing →</a>
         </header>
@@ -230,7 +224,7 @@
                 <div class="hero-grid">
                     <div class="hero-copy">
                         <p class="hero-eyebrow">Free Digital SAT Reading &amp; Writing</p>
-                        <h1 id="hero-title">Your Path to a Higher SAT Score Starts Here.</h1>
+                        <h1 id="hero-title">Your Path to a <span>Higher SAT Score</span> Starts Here.</h1>
                         <p class="hero-lede">2,000+ SAT Reading &amp; Writing practice questions, detailed explanations,
                             and FREE mentorship from a 1500 scorer.</p>
                         <div class="hero-actions">
@@ -243,9 +237,21 @@
                             <li><strong>1500</strong><span>SAT Score</span></li>
                         </ul>
                     </div>
-                    <div class="hero-visual">
-                        <svg class="woodpecker-mascot" viewBox="0 0 200 200" aria-label="WoodpeckerSAT mascot"
-                            role="img">
+                    <div class="hero-visual" aria-hidden="true">
+                        <div class="study-preview">
+                            <div class="study-preview-top"><span class="study-preview-dot"></span> YOUR STUDY SPACE <span
+                                    class="study-preview-free">FREE</span></div>
+                            <p class="study-preview-title">Small steps.<br>Big progress.</p>
+                            <div class="study-preview-rows">
+                                <div><span class="study-preview-icon">01</span><span>Information &amp; Ideas</span><b>500</b></div>
+                                <div><span class="study-preview-icon">02</span><span>Craft &amp; Structure</span><b>500</b></div>
+                                <div><span class="study-preview-icon">03</span><span>Expression of Ideas</span><b>500</b></div>
+                                <div><span class="study-preview-icon">04</span><span>English Conventions</span><b>500</b></div>
+                            </div>
+                            <p class="study-preview-foot">Your next question is waiting <span>↗</span></p>
+                        </div>
+                        <div class="mascot-sticker">
+                            <svg class="woodpecker-mascot" viewBox="0 0 200 200">
                             <path
                                 d="M100 20c-44 0-80 36-80 80s36 80 80 80 80-36 80-80-36-80-80-80zm0 140c-33 0-60-27-60-60s27-60 60-60 60 27 60 60-27 60-60 60z"
                                 fill="#c4ff72" />
@@ -256,8 +262,9 @@
                                 fill="#c4ff72" />
                             <path d="M110 100c1 0 2 1 3 2l10 10c1 1 1 3 0 4s-2 1-4 0l-10-10c-1-1-1-3 0-4s2-1 3-2z"
                                 fill="#c4ff72" />
-                        </svg>
-                        <p class="hero-caption">WoodpeckerSAT mascot</p>
+                            </svg>
+                        </div>
+                        <div class="hero-float-note"><span>✦</span> A little progress adds up</div>
                     </div>
                 </div>
             </section>
@@ -540,6 +547,7 @@
             <a href="https://www.blog.woodpeckersat.online/grammar-guide">Grammar Guide</a>
             <a href="reading-practice.html">Practice Questions</a>
             <a href="practice-test.html">Practice Test</a>
+            <a href="speed-rush.html">SAT Speed Rush</a>
             <a href="sat-english-score-calculator.html">Score Calculator</a>
             <a href="study-planner.html">Study Planner</a>
             <a href="free-mentorship.html">Free Mentorship</a>
@@ -579,11 +587,13 @@
                 toggle.addEventListener('click', function () {
                     var open = toggle.getAttribute('aria-expanded') === 'true';
                     toggle.setAttribute('aria-expanded', String(!open));
+                    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
                     nav.classList.toggle('open', !open);
                 });
                 nav.querySelectorAll('a').forEach(function (link) {
                     link.addEventListener('click', function () {
                         toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open menu');
                         nav.classList.remove('open');
                     });
                 });
