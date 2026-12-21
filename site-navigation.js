@@ -3,7 +3,6 @@
         practice: [
             { label: "Practice Questions", href: "/reading-practice.html" },
             { label: "Full-Length Practice Tests", href: "/practice-test.html" },
-            { label: "Daily SAT Question", href: "/#daily-question" },
             { label: "SAT Score Calculator", href: "/sat-english-score-calculator.html" },
             { label: "SAT Speed Rush", href: "/speed-rush.html" }
         ],
@@ -124,7 +123,6 @@
             [
                 { label: "Practice Questions", href: "/reading-practice.html" },
                 { label: "Full-Length Practice Tests", href: "/practice-test.html" },
-                { label: "Daily SAT Question", href: "/#daily-question" },
                 { label: "Grammar Guide", href: "https://www.blog.woodpeckersat.online/grammar-guide" },
                 { label: "SAT Strategy", href: "https://www.blog.woodpeckersat.online/how-to-consistently-score-well-on-the-english-sat-module" },
                 { label: "Study Resources", href: "/best-sat-resources.html" },

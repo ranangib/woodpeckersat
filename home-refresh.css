@@ -345,7 +345,7 @@ html.page-home .study-preview-rows {
     gap: 8px;
 }
 
-html.page-home .study-preview-rows > div {
+html.page-home .study-preview-rows>div {
     display: grid;
     grid-template-columns: 30px minmax(0, 1fr) auto;
     align-items: center;
@@ -372,17 +372,17 @@ html.page-home .study-preview-icon {
     font-weight: 800;
 }
 
-html.page-home .study-preview-rows > div:nth-child(2) .study-preview-icon {
+html.page-home .study-preview-rows>div:nth-child(2) .study-preview-icon {
     color: #7455bc;
     background: #f2edff;
 }
 
-html.page-home .study-preview-rows > div:nth-child(3) .study-preview-icon {
+html.page-home .study-preview-rows>div:nth-child(3) .study-preview-icon {
     color: #a45b40;
     background: #fff1e9;
 }
 
-html.page-home .study-preview-rows > div:nth-child(4) .study-preview-icon {
+html.page-home .study-preview-rows>div:nth-child(4) .study-preview-icon {
     color: #36795b;
     background: #e8f5ed;
 }
@@ -463,9 +463,7 @@ html.page-home .journey,
 html.page-home .resources,
 html.page-home .blog-feature-section,
 html.page-home .core-features,
-html.page-home .final-cta,
-html.page-home .daily-challenge,
-html.page-home .personal-tools {
+html.page-home .final-cta {
     margin-top: clamp(56px, 8vw, 96px);
 }
 
@@ -478,9 +476,7 @@ html.page-home .section-header h2,
 html.page-home .mentorship-copy h2,
 html.page-home .journey-copy h2,
 html.page-home .blog-feature-copy h2,
-html.page-home .cta-card h2,
-html.page-home .challenge-header h2,
-html.page-home .personal-tools > h2 {
+html.page-home .cta-card h2 {
     margin: 0;
     color: var(--home-ink) !important;
     font-size: clamp(1.9rem, 3.5vw, 2.8rem);
@@ -491,7 +487,7 @@ html.page-home .personal-tools > h2 {
 
 html.page-home .section-lede,
 html.page-home .journey-lede,
-html.page-home .blog-feature-copy > p:not(.blog-feature-eyebrow) {
+html.page-home .blog-feature-copy>p:not(.blog-feature-eyebrow) {
     max-width: 650px;
     margin: 13px 0 0;
     color: var(--home-muted) !important;
@@ -502,8 +498,7 @@ html.page-home .blog-feature-copy > p:not(.blog-feature-eyebrow) {
 html.page-home .domain-grid,
 html.page-home .test-grid,
 html.page-home .resource-grid,
-html.page-home .feature-grid,
-html.page-home .personal-tools-grid {
+html.page-home .feature-grid {
     display: grid;
     gap: 16px;
 }
@@ -516,8 +511,7 @@ html.page-home .domain-grid {
 html.page-home .domain-card,
 html.page-home .test-card,
 html.page-home .resource-card,
-html.page-home .feature-card,
-html.page-home .personal-tool-card {
+html.page-home .feature-card {
     border: 1px solid var(--home-line) !important;
     border-radius: 19px !important;
     color: var(--home-ink) !important;
@@ -537,8 +531,7 @@ html.page-home .domain-card {
 html.page-home .domain-card:hover,
 html.page-home .test-card:hover,
 html.page-home .resource-card:hover,
-html.page-home .feature-card:hover,
-html.page-home .personal-tool-card:hover {
+html.page-home .feature-card:hover {
     transform: translateY(-5px);
     border-color: #b7d5be !important;
     box-shadow: 0 18px 38px rgba(30, 55, 42, 0.11) !important;
@@ -571,8 +564,7 @@ html.page-home .domain-card:nth-child(4) .domain-icon {
 html.page-home .domain-card h3,
 html.page-home .test-card h3,
 html.page-home .resource-card h3,
-html.page-home .feature-card h3,
-html.page-home .personal-tool-card h3 {
+html.page-home .feature-card h3 {
     color: var(--home-ink) !important;
     font-size: 1rem;
     font-weight: 750;
@@ -582,8 +574,7 @@ html.page-home .personal-tool-card h3 {
 html.page-home .domain-card p,
 html.page-home .test-card p,
 html.page-home .resource-card p,
-html.page-home .feature-card p,
-html.page-home .personal-tool-card > p {
+html.page-home .feature-card p {
     color: var(--home-muted) !important;
     font-size: 0.84rem;
     line-height: 1.6;
@@ -883,7 +874,7 @@ html.page-home .blog-feature-topics a:hover {
     background: rgba(255, 255, 255, 0.8);
 }
 
-html.page-home .blog-feature-topics a > span:first-child {
+html.page-home .blog-feature-topics a>span:first-child {
     grid-row: span 2;
     color: #8d79dd;
     font-size: 0.69rem;
@@ -895,7 +886,7 @@ html.page-home .blog-feature-topics strong {
     font-size: 0.83rem;
 }
 
-html.page-home .blog-feature-topics a > span:last-child {
+html.page-home .blog-feature-topics a>span:last-child {
     color: var(--home-muted);
     font-size: 0.73rem;
 }
@@ -930,7 +921,7 @@ html.page-home .final-cta .cta-card {
     overflow: hidden;
     padding: clamp(32px, 6vw, 58px);
     border-radius: 28px;
-    color: #fff;
+    color: #000000;
     background:
         radial-gradient(circle at 90% 10%, rgba(196, 255, 114, 0.18), transparent 30%),
         linear-gradient(130deg, #153d33, #1d5143);
@@ -938,69 +929,12 @@ html.page-home .final-cta .cta-card {
 }
 
 html.page-home .cta-card h2 {
-    color: #fff !important;
+    color: #000000 !important;
 }
 
 html.page-home .cta-card p {
     margin: 12px 0 22px;
-    color: #d4e4d9 !important;
-}
-
-html.page-home .daily-challenge .challenge-card {
-    padding: clamp(24px, 4vw, 42px);
-    border: 1px solid var(--home-line);
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.83);
-    box-shadow: 0 10px 32px rgba(30, 55, 42, 0.05);
-}
-
-html.page-home .challenge-header {
-    margin-bottom: 20px;
-}
-
-html.page-home .challenge-header h2 {
-    font-size: clamp(1.55rem, 3vw, 2.15rem);
-}
-
-html.page-home #daily-question {
-    color: var(--home-ink) !important;
-}
-
-html.page-home .challenge-actions {
-    margin-top: 20px;
-}
-
-html.page-home .personal-tools > h2 {
-    margin: 0 0 20px;
-}
-
-html.page-home .personal-tools-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-html.page-home .personal-tool-card {
-    padding: 24px;
-}
-
-html.page-home .personal-tool-card.printable-builder {
-    grid-column: 1 / -1;
-}
-
-html.page-home .countdown-eyebrow {
-    color: var(--home-green) !important;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-html.page-home .local-storage-notice {
-    padding: 12px 16px;
-    border: 1px solid #dfe9dc;
-    border-radius: 12px;
-    color: #53645a;
-    background: #edf5ec;
-    font-size: 0.8rem;
+    color: #1ac450 !important;
 }
 
 html.page-home .primary-nav {
@@ -1057,18 +991,39 @@ html.page-home input:focus-visible {
 }
 
 @keyframes preview-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 @keyframes mascot-bob {
-    0%, 100% { transform: translateY(0) rotate(8deg); }
-    50% { transform: translateY(-7px) rotate(3deg); }
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(8deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(3deg);
+    }
 }
 
 @keyframes note-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(6px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
 }
 
 @media (max-width: 1000px) {
@@ -1288,7 +1243,7 @@ html.page-home input:focus-visible {
         font-size: 1.42rem;
     }
 
-    html.page-home .study-preview-rows > div {
+    html.page-home .study-preview-rows>div {
         grid-template-columns: 28px minmax(0, 1fr) auto;
         gap: 7px;
         font-size: 0.66rem;
@@ -1306,8 +1261,7 @@ html.page-home input:focus-visible {
     html.page-home .domain-grid,
     html.page-home .test-grid,
     html.page-home .resource-grid,
-    html.page-home .feature-grid,
-    html.page-home .personal-tools-grid {
+    html.page-home .feature-grid {
         grid-template-columns: 1fr;
     }
 
@@ -1323,16 +1277,13 @@ html.page-home input:focus-visible {
         border-radius: 22px;
     }
 
-    html.page-home .personal-tool-card.printable-builder {
-        grid-column: auto;
-    }
-
     html.page-home footer {
         flex-direction: column;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     html.page-home,
     html.page-home *,
     html.page-home *::before,
