@@ -1,0 +1,318 @@
+:root {
+    color-scheme: light;
+    --midnight-forest: #0B1713;
+    --deep-forest: #12251C;
+    --card-green: #26352E;
+    --emerald: #22A565;
+    --bright-green: #39C982;
+    --warm-cream: #F4F1E9;
+    --white: #FFFFFF;
+    --muted-sage: #A5B3AA;
+    --main-dark-text: #17231D;
+    --secondary-text: #64736A;
+    --light-borders: #E4E8E3;
+    --dark-borders: #30443A;
+    --forest: var(--deep-forest);
+    --forest-dark: var(--midnight-forest);
+    --ink: var(--main-dark-text);
+    --muted: var(--secondary-text);
+    --paper: var(--warm-cream);
+    --coral: var(--emerald);
+    --line: var(--light-borders);
+    --card: var(--white);
+    --shadow: 0 14px 36px rgba(11, 23, 19, .08);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    color: var(--main-dark-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--main-dark-text);
+    background: var(--warm-cream);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+*:not(code):not(pre) {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+html[class],
+html[class] * {
+    box-sizing: border-box;
+}
+
+html[class] {
+    --forest: var(--deep-forest);
+    --forest-dark: var(--midnight-forest);
+    --ink: var(--main-dark-text);
+    --muted: var(--secondary-text);
+    --paper: var(--warm-cream);
+    --coral: var(--emerald);
+    --line: var(--light-borders);
+    --card: var(--white);
+    color: var(--main-dark-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+html[class] body {
+    color: var(--main-dark-text);
+    background: var(--warm-cream);
+    background-image: none;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+html[class] *:not(code):not(pre) {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+html[class] h1,
+html[class] h2,
+html[class] h3,
+html[class] h4 {
+    color: var(--deep-forest);
+    letter-spacing: -.025em;
+}
+
+html[class] h1 {
+    font-weight: 800;
+    line-height: 1.12;
+}
+
+html[class] h2,
+html[class] h3,
+html[class] h4 {
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+html[class] p,
+html[class] li {
+    line-height: 1.7;
+}
+
+html[class] a {
+    color: var(--deep-forest);
+    text-underline-offset: .18em;
+    transition: color 150ms ease;
+}
+
+html[class] a:hover {
+    color: var(--emerald);
+}
+
+html[class] button,
+html[class] input,
+html[class] select,
+html[class] textarea {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+html[class] button:focus-visible,
+html[class] a:focus-visible,
+html[class] input:focus-visible,
+html[class] select:focus-visible,
+html[class] textarea:focus-visible {
+    outline: 3px solid var(--bright-green);
+    outline-offset: 3px;
+}
+
+html[class] input,
+html[class] select,
+html[class] textarea {
+    border-color: var(--light-borders);
+    border-radius: 9px;
+}
+
+html[class] input:focus,
+html[class] select:focus,
+html[class] textarea:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(34, 165, 101, .14);
+}
+
+html[class] .home-nav,
+html[class] .primary-nav,
+html[class] header.topbar nav {
+    border-color: var(--dark-borders);
+    background-color: var(--midnight-forest);
+}
+
+html[class] .home-nav a,
+html[class] .primary-nav a,
+html[class] header.topbar nav a {
+    color: var(--white);
+}
+
+html[class] .home-nav a:hover,
+html[class] .primary-nav a:hover,
+html[class] header.topbar nav a:hover {
+    color: var(--bright-green);
+}
+
+html[class] .site-hero-cta,
+html[class] .pt-btn-primary,
+html[class] .sp-btn-primary,
+html[class] .rush-button-primary,
+html[class] .score-nav-cta,
+.button-primary,
+.pagination button[aria-current="page"] {
+    border-color: var(--emerald);
+    color: var(--white);
+    background-color: var(--emerald);
+}
+
+html[class] .site-hero-cta:hover,
+html[class] .pt-btn-primary:hover,
+html[class] .sp-btn-primary:hover,
+html[class] .rush-button-primary:hover,
+html[class] .score-nav-cta:hover,
+.button-primary:hover,
+.pagination button[aria-current="page"]:hover {
+    border-color: var(--bright-green);
+    color: var(--midnight-forest);
+    background-color: var(--bright-green);
+}
+
+html[class] .domain-card,
+html[class] .test-card,
+html[class] .resource-card,
+html[class] .feature-card,
+html[class] .personal-tool-card,
+html[class] .score-card,
+html[class] .sp-card,
+html[class] .sp-stat-card,
+html[class] .question-browser,
+html[class] .question-card,
+.stat-card {
+    border-color: var(--light-borders);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+html[class] .hero {
+    border-color: var(--dark-borders);
+    background-color: var(--deep-forest);
+}
+
+html[class] .hero h1,
+html[class] .hero h2,
+html[class] .hero h3 {
+    color: var(--white) !important;
+}
+
+html[class] .hero p,
+html[class] .hero li,
+html[class] .hero span {
+    color: var(--muted-sage) !important;
+}
+
+html[class] .hero .hero-eyebrow,
+html[class] .hero .hero-stats strong {
+    color: var(--bright-green) !important;
+}
+
+html[class] .score-topbar,
+html[class] .rush-header,
+.sidebar {
+    border-color: var(--dark-borders);
+    background-color: var(--midnight-forest);
+}
+
+html[class] .score-wordmark,
+html[class] .score-nav a,
+html[class] .rush-brand,
+html[class] .rush-nav a {
+    color: var(--white);
+}
+
+html[class] .score-nav a:hover,
+html[class] .rush-nav a:hover {
+    color: var(--bright-green);
+}
+
+html[class] .calculator-card,
+html[class] .rush-panel,
+html[class] .rush-question-card,
+html[class] .sp-card,
+html[class] .guide-article,
+html[class] .guide-practice-question,
+html[class] .pt-start,
+html[class] .pt-question,
+html[class] .practice-panel {
+    border-color: var(--light-borders);
+    border-radius: 16px;
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+html[class] .score-result,
+html[class] .sp-card.is-highlighted {
+    color: var(--white);
+    background-color: var(--card-green);
+}
+
+html[class] .pt-passage,
+html[class] .rush-passage {
+    padding: 18px 20px;
+    border-radius: 10px;
+    color: var(--main-dark-text);
+    background-color: var(--warm-cream);
+    line-height: 1.8;
+}
+
+html[class] .pt-options label,
+html[class] .rush-choice {
+    border-color: var(--light-borders);
+    border-radius: 10px;
+    color: var(--main-dark-text);
+    background-color: var(--white);
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+html[class] .pt-options label:hover,
+html[class] .rush-choice:hover {
+    border-color: var(--emerald);
+    background-color: #F3FAF5;
+}
+
+html[class] .pt-options label:has(input:checked),
+html[class] .rush-choice.is-selected {
+    border-color: var(--emerald);
+    background-color: #EAF6EF;
+}
+
+html[class] .score-explanation,
+html[class] .rush-passage,
+html[class] .pt-passage {
+    max-width: 75ch;
+}
+
+@media (max-width: 700px) {
+    html[class] .home-nav,
+    html[class] .primary-nav {
+        max-width: 100%;
+    }
+
+    html[class] .pt-passage,
+    html[class] .rush-passage {
+        font-size: .96rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html,
+    html *,
+    html *::before,
+    html *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
