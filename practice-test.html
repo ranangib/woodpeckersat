@@ -858,6 +858,7 @@
             var currentTest = null;
             var currentModule = null;
             var completedModules = {};
+            var moduleAnswers = {};
 
             function fmtTime(s) {
                 var m = Math.floor(s / 60);
@@ -871,6 +872,18 @@
 
             function moduleKey(testNum, modNum) {
                 return testNum + '-' + modNum;
+            }
+
+            function validateQuestions(questionList) {
+                if (!Array.isArray(questionList)) throw new Error('The practice-test module has an invalid question format.');
+                for (var i = 0; i < questionList.length; i++) {
+                    var q = questionList[i];
+                    if (!q || typeof q.id !== 'string' || !Array.isArray(q.options)
+                        || q.options.length !== 4 || !Number.isInteger(q.answerIndex)
+                        || q.answerIndex < 0 || q.answerIndex >= 4) {
+                        throw new Error('The practice-test module contains an incomplete question.');
+                    }
+                }
             }
 
             // Raw score -> estimated scaled score (200-800) for Digital SAT Reading & Writing.
@@ -903,9 +916,14 @@
             }
 
             async function loadManifest() {
-                var res = await fetch('data/sat-tests/manifest.json');
-                manifest = await res.json();
-                renderStart();
+                try {
+                    var res = await fetch('data/sat-tests/manifest.json');
+                    if (!res.ok) throw new Error('Could not load the practice-test manifest.');
+                    manifest = await res.json();
+                    renderStart();
+                } catch (error) {
+                    app.innerHTML = '<div class="pt-start"><h2>Practice tests could not be loaded</h2><p>' + error.message + ' Please refresh and try again.</p></div>';
+                }
             }
 
             function renderStart() {
@@ -939,13 +957,20 @@
                 currentModule = parts[1];
                 var testInfo = manifest.tests.find(function (t) { return t.test == currentTest && t.module == currentModule; });
                 if (!testInfo) return;
-                var res = await fetch(testInfo.file);
-                questions = await res.json();
-                answers = {};
-                currentIndex = 0;
-                timeLeft = currentModule === '1' ? 32 * 60 : 35 * 60;
-                renderQuestion();
-                startTimer();
+                try {
+                    var res = await fetch(testInfo.file);
+                    if (!res.ok) throw new Error('Could not load this practice-test module.');
+                    questions = await res.json();
+                    validateQuestions(questions);
+                    var key = moduleKey(currentTest, currentModule);
+                    answers = moduleAnswers[key] ? Object.assign({}, moduleAnswers[key]) : {};
+                    currentIndex = 0;
+                    timeLeft = currentModule === '1' ? 32 * 60 : 35 * 60;
+                    renderQuestion();
+                    startTimer();
+                } catch (error) {
+                    app.innerHTML = '<div class="pt-start"><h2>Module could not be loaded</h2><p>' + error.message + ' Please try another module or refresh the page.</p></div>';
+                }
             }
 
             function startTimer() {
@@ -1009,6 +1034,7 @@
                 var key = moduleKey(currentTest, currentModule);
                 if (completedModules.hasOwnProperty(key)) return;
                 if (timerInterval) clearInterval(timerInterval);
+                moduleAnswers[key] = Object.assign({}, answers);
                 var correct = 0;
                 var total = questions.length;
                 questions.forEach(function (q) {
@@ -1053,13 +1079,20 @@
                 if (!testInfo) return;
                 currentTest = testNum;
                 currentModule = modNum;
-                fetch(testInfo.file).then(function (res) { return res.json(); }).then(function (qs) {
+                fetch(testInfo.file).then(function (res) {
+                    if (!res.ok) throw new Error('Could not load this practice-test module.');
+                    return res.json();
+                }).then(function (qs) {
+                    validateQuestions(qs);
                     questions = qs;
-                    answers = {};
+                    var key = moduleKey(currentTest, currentModule);
+                    answers = moduleAnswers[key] ? Object.assign({}, moduleAnswers[key]) : {};
                     currentIndex = 0;
                     timeLeft = modNum === '1' ? 32 * 60 : 35 * 60;
                     renderQuestion();
                     startTimer();
+                }).catch(function (error) {
+                    app.innerHTML = '<div class="pt-start"><h2>Module could not be loaded</h2><p>' + error.message + ' Please try again.</p></div>';
                 });
             }
 
@@ -1092,23 +1125,31 @@
                 if (!testInfo) return;
                 currentTest = testNum;
                 currentModule = modNum;
-                fetch(testInfo.file).then(function (res) { return res.json(); }).then(function (qs) {
+                answers = moduleAnswers[moduleKey(testNum, modNum)]
+                    ? Object.assign({}, moduleAnswers[moduleKey(testNum, modNum)])
+                    : {};
+                fetch(testInfo.file).then(function (res) {
+                    if (!res.ok) throw new Error('Could not load this practice-test module.');
+                    return res.json();
+                }).then(function (qs) {
+                    validateQuestions(qs);
                     questions = qs;
                     currentIndex = 0;
                     renderReview();
+                }).catch(function (error) {
+                    app.innerHTML = '<div class="pt-start"><h2>Review could not be loaded</h2><p>' + error.message + ' Please try again.</p></div>';
                 });
             }
 
             function renderReview() {
                 var q = questions[currentIndex];
                 if (!q) {
-                    var otherMod = currentModule === '1' ? '2' : '1';
-                    if (completedModules.hasOwnProperty(moduleKey(currentTest, otherMod)) && currentModule === '1') {
-                        startReview(currentTest, otherMod);
+                    if (currentModule === '1' && completedModules.hasOwnProperty(moduleKey(currentTest, '2'))) {
+                        startReview(currentTest, '2');
                         return;
                     }
                     app.innerHTML = '<div class="pt-result"><h2>Review Complete</h2><p>You reviewed both modules of Test ' + currentTest + '.</p><button class="pt-btn pt-btn-primary" id="pt-back">Back to Results</button></div>';
-                    document.getElementById('pt-back').addEventListener('click', function () { renderStart(); });
+                    document.getElementById('pt-back').addEventListener('click', function () { showFinalResult(currentTest); });
                     return;
                 }
                 var userAns = answers[q.id];
@@ -1148,7 +1189,16 @@
                 var done = document.getElementById('pt-done');
                 if (prev) prev.addEventListener('click', function () { if (currentIndex > 0) { currentIndex--; renderReview(); } });
                 if (next) next.addEventListener('click', function () { if (currentIndex < questions.length - 1) { currentIndex++; renderReview(); } });
-                if (done) done.addEventListener('click', function () { startReview(currentTest, currentModule === '1' ? '2' : '1'); });
+                if (done) done.addEventListener('click', function () {
+                    if (currentModule === '1' && completedModules.hasOwnProperty(moduleKey(currentTest, '2'))) {
+                        startReview(currentTest, '2');
+                    } else if (currentModule === '2') {
+                        showFinalResult(currentTest);
+                    } else {
+                        app.innerHTML = '<div class="pt-result"><h2>Review Complete</h2><p>You finished reviewing Module ' + currentModule + '.</p><button class="pt-btn pt-btn-primary" id="pt-back">Back to Results</button></div>';
+                        document.getElementById('pt-back').addEventListener('click', function () { showFinalResult(currentTest); });
+                    }
+                });
             }
 
             loadManifest();
