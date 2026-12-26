@@ -939,6 +939,13 @@
 
             <!-- Dashboard view -->
             <section class="sp-section" id="sp-view-dashboard">
+                <div class="sp-card" id="sp-continue-card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+                    <div>
+                        <h3 style="margin-bottom:6px;">Continue Where You Left Off</h3>
+                        <p id="sp-continue-description" style="margin:0;color:var(--muted);font-size:14px;">Open your most recent study activity.</p>
+                    </div>
+                    <button class="sp-btn sp-btn-primary" id="sp-continue-button" type="button">Continue</button>
+                </div>
                 <div class="sp-stats-grid">
                     <div class="sp-stat-card">
                         <span class="sp-stat-value" id="sp-stat-total-completed">0</span>
@@ -991,7 +998,16 @@
             <section class="sp-section" id="sp-view-settings">
                 <div class="sp-card">
                     <h3>Settings & Data</h3>
-                    <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px;">Your study plan and progress are saved locally in this browser. They are not synced across devices.</p>
+                    <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px;">Your progress is saved locally after every action. Use a WoodpeckerSAT Student Passport to move it safely to another device.</p>
+                    <div class="sp-form-group">
+                        <label>WoodpeckerSAT Student Passport</label>
+                        <div id="sp-passport-status" style="font-size:13px;color:var(--muted);line-height:1.6;"></div>
+                    </div>
+                    <div class="sp-nav" style="margin-top:8px;">
+                        <button class="sp-btn sp-btn-primary" id="sp-export-passport" type="button">Export Passport</button>
+                        <button class="sp-btn sp-btn-secondary" id="sp-import-passport" type="button">Import Passport</button>
+                        <input id="sp-passport-file" type="file" accept="application/json,.json" hidden>
+                    </div>
                     <div class="sp-form-group">
                         <label>Reset All Data</label>
                         <span style="font-size:13px;color:var(--muted);display:block;margin-top:4px;">This will clear your plan, progress, and history. This cannot be undone.</span>
@@ -1036,12 +1052,14 @@
             <p id="sp-modal-message"></p>
             <div class="sp-modal-actions">
                 <button class="sp-btn sp-btn-outline" id="sp-modal-cancel">Cancel</button>
+                <button class="sp-btn sp-btn-secondary" id="sp-modal-merge" style="display:none;">Merge Passport</button>
                 <button class="sp-btn sp-btn-primary" id="sp-modal-confirm">Confirm</button>
             </div>
         </div>
     </div>
 
-    <script src="study-planner.js?v=20261127-planner1" defer></script>
+    <script src="sat-learning-core.js?v=20261226" defer></script>
+    <script src="study-planner.js?v=20261226-passport" defer></script>
     <script>
         (function () {
             var toggle = document.querySelector('.nav-toggle');

@@ -37,6 +37,9 @@
     let answersById = new Map();
     let currentQuestionId = "";
     let storageWarning = "";
+    let bookmarks = new Set();
+    let currentAssignmentId = "";
+    let questionStartedAt = Date.now();
 
     function element(tag, className, text) {
         const node = document.createElement(tag);
@@ -106,6 +109,8 @@
                 }
             });
             if (typeof saved.currentQuestionId === "string") currentQuestionId = saved.currentQuestionId;
+            if (Array.isArray(saved.bookmarks)) bookmarks = new Set(saved.bookmarks);
+            if (typeof saved.currentAssignmentId === "string") currentAssignmentId = saved.currentAssignmentId;
         } catch (error) {
             console.error("Could not restore reading practice progress:", error);
             setStorageWarning(`Saved progress could not be read: ${error.message} Your new answers will still be saved when possible.`);
@@ -117,8 +122,33 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
                 version: 1,
                 answers: Object.fromEntries(answersById),
-                currentQuestionId
+                currentQuestionId,
+                currentAssignmentId,
+                currentIndex,
+                bookmarks: Array.from(bookmarks),
+                updatedAt: new Date().toISOString()
             }));
+            if (currentAssignmentId) {
+                try {
+                    const plannerKey = "woodpeckerSatStudyPlanner.v1";
+                    const planner = JSON.parse(localStorage.getItem(plannerKey) || "{}");
+                    if (planner && planner.weeklyPlans) {
+                        const plan = planner.weeklyPlans
+                            .flatMap(p => p.activities || [])
+                            .find(a => a.id === currentAssignmentId);
+                        if (plan) {
+                            const completedCount = plan.questionIds.filter(id => answersById.has(id)).length;
+                            if (completedCount === plan.questionIds.length) {
+                                planner.activityCompletions = planner.activityCompletions || {};
+                                planner.activityCompletions[currentAssignmentId] = true;
+                                localStorage.setItem(plannerKey, JSON.stringify(planner));
+                            }
+                        }
+                    }
+                } catch (error) {
+                    console.warn("Could not update assignment completion:", error);
+                }
+            }
             if (storageWarning) setStorageWarning("");
         } catch (error) {
             console.error("Could not save reading practice progress:", error);
@@ -176,7 +206,9 @@
         );
         const preservedIndex = filteredQuestions.findIndex(question => question.id === previousId);
         const savedIndex = filteredQuestions.findIndex(question => question.id === currentQuestionId);
-        currentIndex = preservedIndex >= 0 ? preservedIndex : savedIndex >= 0 ? savedIndex : 0;
+        const requestedId = new URLSearchParams(window.location.search).get("qid");
+        const requestedIndex = requestedId ? filteredQuestions.findIndex(question => question.id === requestedId) : -1;
+        currentIndex = requestedIndex >= 0 ? requestedIndex : preservedIndex >= 0 ? preservedIndex : savedIndex >= 0 ? savedIndex : 0;
         renderQuestion();
     }
 
@@ -272,6 +304,12 @@
             feedback.append(document.createTextNode(question.explanationText));
             stage.append(feedback);
         }
+        const bookmarkButton = $("#bookmark-button");
+        if (bookmarkButton) {
+            const isBookmarked = bookmarks.has(question.id);
+            bookmarkButton.textContent = isBookmarked ? "★ Bookmarked" : "☆ Bookmark";
+            bookmarkButton.setAttribute("aria-pressed", String(isBookmarked));
+        }
         const currentNavigationButton = document.getElementById(`question-nav-${question.id}`);
         if (currentNavigationButton) currentNavigationButton.scrollIntoView({ block: "nearest" });
         persistProgress();
@@ -280,6 +318,55 @@
     function selectAnswer(question, selectedIndex) {
         if (answersById.has(question.id)) return;
         answersById.set(question.id, selectedIndex);
+        const elapsedSeconds = Math.max(1, Math.round((Date.now() - questionStartedAt) / 1000));
+        try {
+            const plannerKey = "woodpeckerSatStudyPlanner.v1";
+            const planner = JSON.parse(localStorage.getItem(plannerKey) || "{}");
+            if (planner && typeof planner === "object") {
+                planner.questionAttempts = planner.questionAttempts || {};
+                const previous = planner.questionAttempts[question.id] || { attempts: 0, correct: false };
+                const correct = selectedIndex === question.answerIndex;
+                planner.questionAttempts[question.id] = {
+                    topic: question.skill,
+                    correct,
+                    date: new Date().toISOString().split("T")[0],
+                    attempts: (previous.attempts || 0) + 1,
+                    elapsedSeconds,
+                    assignmentId: currentAssignmentId || null,
+                    timestamp: new Date().toISOString()
+                };
+                planner.mistakes = Array.from(planner.mistakes || []);
+                if (!correct) {
+                    const existing = planner.mistakes.find(m => m.id === question.id);
+                    const mistake = {
+                        id: question.id,
+                        topic: question.skill,
+                        domain: question.domain,
+                        difficulty: question.difficulty,
+                        selectedIndex,
+                        correctIndex: question.answerIndex,
+                        explanation: question.explanationText,
+                        date: new Date().toISOString().split("T")[0],
+                        mastered: existing ? existing.mastered : false
+                    };
+                    if (existing) Object.assign(existing, mistake);
+                    else planner.mistakes.push(mistake);
+                }
+                if (currentAssignmentId) {
+                    planner.currentAssignment = {
+                        id: currentAssignmentId,
+                        questionId: question.id,
+                        questionIndex: currentIndex,
+                        updatedAt: new Date().toISOString()
+                    };
+                }
+                planner.settings = planner.settings || {};
+                planner.settings.lastSavedAt = new Date().toISOString();
+                localStorage.setItem(plannerKey, JSON.stringify(planner));
+            }
+        } catch (error) {
+            console.warn("Could not update planner progress:", error);
+        }
         renderQuestion();
     }
 
@@ -288,6 +375,7 @@
         if (nextIndex < 0 || nextIndex >= filteredQuestions.length) return;
         currentIndex = nextIndex;
         currentQuestionId = filteredQuestions[currentIndex].id;
+        questionStartedAt = Date.now();
         renderQuestion();
     }
 
@@ -296,6 +384,7 @@
         if (index < 0) return;
         currentIndex = index;
         currentQuestionId = id;
+        questionStartedAt = Date.now();
         renderQuestion();
     }
 
@@ -330,8 +419,14 @@
                 ([id, selectedIndex]) => validIds.has(id)
                     && Number.isInteger(selectedIndex)
                     && selectedIndex >= 0
-                    && selectedIndex < (optionCountById.get(id) ?? 0)
+                    && selectedIndex < (optionCountById.get(id) || 0)
             ));
+            const params = new URLSearchParams(window.location.search);
+            const assignmentIds = (params.get("ids") || "").split(",").map(id => id.trim()).filter(Boolean);
+            if (assignmentIds.length) {
+                approvedQuestions = approvedQuestions.filter(question => assignmentIds.includes(question.id));
+            }
+            currentAssignmentId = params.get("assignment") || currentAssignmentId;
             filterQuestions();
         } catch (error) {
             console.error("Could not load approved reading questions:", error);
@@ -362,6 +457,24 @@
         if (button) goToQuestion(button.dataset.questionId);
     });
     $("#clear-progress").addEventListener("click", resetProgress);
+    $("#bookmark-button").addEventListener("click", () => {
+        if (!filteredQuestions[currentIndex]) return;
+        const id = filteredQuestions[currentIndex].id;
+        if (bookmarks.has(id)) bookmarks.delete(id);
+        else bookmarks.add(id);
+        try {
+            const plannerKey = "woodpeckerSatStudyPlanner.v1";
+            const planner = JSON.parse(localStorage.getItem(plannerKey) || "{}");
+            planner.bookmarkedQuestions = Array.from(bookmarks);
+            planner.settings = planner.settings || {};
+            planner.settings.lastSavedAt = new Date().toISOString();
+            localStorage.setItem(plannerKey, JSON.stringify(planner));
+        } catch (error) {
+            console.warn("Could not save bookmark:", error);
+        }
+        persistProgress();
+        renderQuestion();
+    });
 
     populateDomainFilter();
     loadQuestions();

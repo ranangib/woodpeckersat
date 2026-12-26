@@ -859,6 +859,9 @@
             var currentModule = null;
             var completedModules = {};
             var moduleAnswers = {};
+            var PRACTICE_TEST_STORAGE_KEY = 'woodpeckerSatPracticeTest.v1';
+            var resumeCurrentTest = null;
+            var resumeCurrentModule = null;
 
             function fmtTime(s) {
                 var m = Math.floor(s / 60);
@@ -872,6 +875,43 @@
 
             function moduleKey(testNum, modNum) {
                 return testNum + '-' + modNum;
+            }
+
+            function restorePracticeTestProgress() {
+                try {
+                    var saved = JSON.parse(localStorage.getItem(PRACTICE_TEST_STORAGE_KEY) || '{}');
+                    completedModules = saved.results && typeof saved.results === 'object' ? saved.results : {};
+                    moduleAnswers = saved.progress && saved.progress.moduleAnswers ? saved.progress.moduleAnswers : {};
+                    if (saved.progress && saved.progress.currentTest && saved.progress.currentModule) {
+                        currentTest = saved.progress.currentTest;
+                        currentModule = saved.progress.currentModule;
+                        resumeCurrentTest = saved.progress.currentTest;
+                        resumeCurrentModule = saved.progress.currentModule;
+                        currentIndex = Number.isInteger(saved.progress.currentIndex) ? saved.progress.currentIndex : 0;
+                        timeLeft = Number.isInteger(saved.progress.timeLeft) ? saved.progress.timeLeft : 0;
+                    }
+                } catch (error) {
+                    console.warn('Could not restore practice-test progress:', error);
+                }
+            }
+
+            function persistPracticeTestProgress() {
+                try {
+                    localStorage.setItem(PRACTICE_TEST_STORAGE_KEY, JSON.stringify({
+                        version: 1,
+                        progress: {
+                            currentTest: currentTest,
+                            currentModule: currentModule,
+                            currentIndex: currentIndex,
+                            timeLeft: timeLeft,
+                            moduleAnswers: moduleAnswers
+                        },
+                        results: completedModules,
+                        updatedAt: new Date().toISOString()
+                    }));
+                } catch (error) {
+                    console.warn('Could not save practice-test progress:', error);
+                }
             }
 
             function validateQuestions(questionList) {
@@ -917,6 +957,7 @@
 
             async function loadManifest() {
                 try {
+                    restorePracticeTestProgress();
                     var res = await fetch('data/sat-tests/manifest.json');
                     if (!res.ok) throw new Error('Could not load the practice-test manifest.');
                     manifest = await res.json();
@@ -946,8 +987,16 @@
                     });
                     summary += '</ul></div>';
                 }
-                app.innerHTML = '<div class="pt-start"><h2>SAT Practice Test</h2><p>Select a test and module, then start. You must complete <strong>both Module 1 and Module 2</strong> of the same test to receive a 200\u2013800 score. Module 1: 32 min, Module 2: 35 min.</p>' + summary + '<select class="pt-select" id="pt-test-select">' + opts + '</select><br><br><button class="pt-btn pt-btn-primary" id="pt-start-btn">Start Test</button></div>';
+                var continueButton = resumeCurrentTest && resumeCurrentModule
+                    ? '<button class="pt-btn pt-btn-secondary" id="pt-continue-btn">Continue Test ' + resumeCurrentTest + ' - Module ' + resumeCurrentModule + '</button>'
+                    : '';
+                app.innerHTML = '<div class="pt-start"><h2>SAT Practice Test</h2><p>Select a test and module, then start. You must complete <strong>both Module 1 and Module 2</strong> of the same test to receive a 200\u2013800 score. Module 1: 32 min, Module 2: 35 min.</p>' + summary + '<select class="pt-select" id="pt-test-select">' + opts + '</select><br><br><button class="pt-btn pt-btn-primary" id="pt-start-btn">Start Test</button> ' + continueButton + '</div>';
                 document.getElementById('pt-start-btn').addEventListener('click', startTest);
+                var continueBtn = document.getElementById('pt-continue-btn');
+                if (continueBtn) continueBtn.addEventListener('click', function () {
+                    document.getElementById('pt-test-select').value = resumeCurrentTest + '-' + resumeCurrentModule;
+                    startTest();
+                });
             }
 
             async function startTest() {
@@ -964,8 +1013,12 @@
                     validateQuestions(questions);
                     var key = moduleKey(currentTest, currentModule);
                     answers = moduleAnswers[key] ? Object.assign({}, moduleAnswers[key]) : {};
-                    currentIndex = 0;
-                    timeLeft = currentModule === '1' ? 32 * 60 : 35 * 60;
+                    if (String(resumeCurrentTest) !== String(currentTest) || String(resumeCurrentModule) !== String(currentModule)) {
+                        currentIndex = 0;
+                        timeLeft = currentModule === '1' ? 32 * 60 : 35 * 60;
+                    }
+                    resumeCurrentTest = null;
+                    resumeCurrentModule = null;
                     renderQuestion();
                     startTimer();
                 } catch (error) {
@@ -982,6 +1035,7 @@
                         timerEl.textContent = fmtTime(timeLeft);
                         if (timeLeft <= 300) timerEl.classList.add('warning');
                     }
+                    persistPracticeTestProgress();
                     if (timeLeft <= 0) {
                         clearInterval(timerInterval);
                         submitTest();
@@ -1013,20 +1067,23 @@
                 document.querySelectorAll('.pt-options input').forEach(function (inp) {
                     inp.addEventListener('change', function () {
                         answers[q.id] = parseInt(inp.value);
+                        moduleAnswers[moduleKey(currentTest, currentModule)] = Object.assign({}, answers);
+                        persistPracticeTestProgress();
                         renderQuestion();
                     });
                 });
                 document.querySelectorAll('.pt-qbtn').forEach(function (btn) {
                     btn.addEventListener('click', function () {
                         currentIndex = parseInt(btn.dataset.idx);
+                    persistPracticeTestProgress();
                         renderQuestion();
                     });
                 });
                 var prev = document.getElementById('pt-prev');
                 var next = document.getElementById('pt-next');
                 var submit = document.getElementById('pt-submit');
-                if (prev) prev.addEventListener('click', function () { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
-                if (next) next.addEventListener('click', function () { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); } });
+                if (prev) prev.addEventListener('click', function () { if (currentIndex > 0) { currentIndex--; persistPracticeTestProgress(); renderQuestion(); } });
+                if (next) next.addEventListener('click', function () { if (currentIndex < questions.length - 1) { currentIndex++; persistPracticeTestProgress(); renderQuestion(); } });
                 if (submit) submit.addEventListener('click', function () { if (confirm('Submit your test?')) submitTest(); });
             }
 
@@ -1042,6 +1099,7 @@
                 });
                 var scaled = scaledScore(correct, total);
                 completedModules[key] = { correct: correct, total: total, scaled: scaled };
+                persistPracticeTestProgress();
 
                 var mod1Done = completedModules.hasOwnProperty(moduleKey(currentTest, '1'));
                 var mod2Done = completedModules.hasOwnProperty(moduleKey(currentTest, '2'));
