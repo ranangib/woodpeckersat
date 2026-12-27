@@ -58,19 +58,18 @@
     }
 
     function dashboardSection(path) {
+        if (path === "/" || path === "/index.html") return "home";
         if (path === "/study-planner.html") {
             var view = new URLSearchParams(window.location.search).get("view");
             return view === "mistakes" ? "mistakes" : view === "dashboard" ? "performance" : "plan";
         }
-        if (path === "/practice-test.html") return "tests";
-        if (path === "/reading-practice.html") return "questions";
-        if (path === "/student-passport.html") return "passport";
-        if (path === "/best-sat-resources.html") return "resources";
-        return "";
+        return "page:" + path;
     }
 
     function isDashboardPage(path) {
         return [
+            "/",
+            "/index.html",
             "/study-planner.html",
             "/practice-test.html",
             "/reading-practice.html",
@@ -238,24 +237,66 @@
 
         var nav = document.createElement("nav");
         nav.setAttribute("aria-label", "Learning navigation");
-        [
-            { label: "Study Plan", href: "/study-planner.html?view=calendar", icon: "▦", section: "plan" },
-            { label: "Practice Tests", href: "/practice-test.html", icon: "▣", section: "tests" },
-            { label: "Question Bank", href: "/reading-practice.html", icon: "⌕", section: "questions" },
-            { label: "Mistakes", href: "/study-planner.html?view=mistakes#sp-mistake-list", icon: "↗", section: "mistakes" },
-            { label: "Performance", href: "/study-planner.html?view=dashboard", icon: "⌁", section: "performance" }
-        ].forEach(function (item) {
-            nav.appendChild(dashboardLink(item, item.section, activeSection));
-        });
-        var toolsHeading = document.createElement("p");
-        toolsHeading.className = "ws-sidebar-heading";
-        toolsHeading.textContent = "ADDITIONAL TOOLS";
-        nav.appendChild(toolsHeading);
-        [
-            { label: "Resources", href: "/best-sat-resources.html", icon: "▤", section: "resources" },
-            { label: "Student Passport", href: "/student-passport.html", icon: "◉", section: "passport" }
-        ].forEach(function (item) {
-            nav.appendChild(dashboardLink(item, item.section, activeSection));
+        var navigationGroups = [
+            {
+                heading: "",
+                items: [
+                    { label: "Home", href: "/", icon: "⌂", section: "home" },
+                    { label: "Study Plan", href: "/study-planner.html?view=calendar", icon: "▦", section: "plan" },
+                    { label: "Practice Tests", href: "/practice-test.html", icon: "▣", section: "page:/practice-test.html" },
+                    { label: "Question Bank", href: "/reading-practice.html", icon: "⌕", section: "page:/reading-practice.html" },
+                    { label: "Mistakes", href: "/study-planner.html?view=mistakes#sp-mistake-list", icon: "↗", section: "mistakes" },
+                    { label: "Performance", href: "/study-planner.html?view=dashboard", icon: "⌁", section: "performance" }
+                ]
+            },
+            {
+                heading: "PRACTICE & TOOLS",
+                items: [
+                    { label: "SAT Score Calculator", href: "/sat-english-score-calculator.html", icon: "▤", section: "page:/sat-english-score-calculator.html" },
+                    { label: "SAT Speed Rush", href: "/speed-rush.html", icon: "◷", section: "page:/speed-rush.html" },
+                    { label: "Study Resources", href: "/best-sat-resources.html", icon: "▧", section: "page:/best-sat-resources.html" },
+                    { label: "Student Passport", href: "/student-passport.html", icon: "◉", section: "page:/student-passport.html" },
+                    { label: "Free Mentorship", href: "/free-mentorship.html", icon: "♡", section: "page:/free-mentorship.html" },
+                    { label: "Referral Rewards", href: "/rewards.html", icon: "★", section: "page:/rewards.html" },
+                    { label: "Volunteer Opportunities", href: "/volunteer-hours.html", icon: "✦", section: "page:/volunteer-hours.html" }
+                ]
+            },
+            {
+                heading: "STUDY GUIDES",
+                items: [
+                    { label: "Grammar Guide", href: "https://www.blog.woodpeckersat.online/grammar-guide", icon: "Aa", section: "" },
+                    { label: "SAT Strategy", href: "https://www.blog.woodpeckersat.online/how-to-consistently-score-well-on-the-english-sat-module", icon: "↗", section: "" },
+                    { label: "SAT Question Types", href: "https://www.blog.woodpeckersat.online/master-all-sat-english-question-types", icon: "?", section: "" },
+                    { label: "Grammar Study Plan", href: "/grammar-plan.html", icon: "▦", section: "page:/grammar-plan.html" },
+                    { label: "Grammar Videos", href: "/sat-grammar-videos.html", icon: "▷", section: "page:/sat-grammar-videos.html" },
+                    { label: "Grammar Practice Test 1", href: "/sat-grammar-practice-test-1.html", icon: "1", section: "page:/sat-grammar-practice-test-1.html" },
+                    { label: "Grammar Practice Test 2", href: "/sat-grammar-practice-test-2.html", icon: "2", section: "page:/sat-grammar-practice-test-2.html" },
+                    { label: "Grammar Practice Test 3", href: "/sat-grammar-practice-test-3.html", icon: "3", section: "page:/sat-grammar-practice-test-3.html" }
+                ]
+            },
+            {
+                heading: "MORE",
+                items: [
+                    { label: "SAT Score Regression Tool", href: "/learn-sat-regression.html", icon: "⌁", section: "page:/learn-sat-regression.html" },
+                    { label: "Submit Questions", href: "/upload.html", icon: "+", section: "page:/upload.html" },
+                    { label: "Question Studio", href: "/question-studio/", icon: "▣", section: "page:/question-studio/" },
+                    { label: "Blog", href: "https://www.blog.woodpeckersat.online/", icon: "▤", section: "" },
+                    { label: "About", href: "/about.html", icon: "i", section: "page:/about.html" },
+                    { label: "Contact", href: "/contact.html", icon: "✉", section: "page:/contact.html" },
+                    { label: "Privacy Policy", href: "/privacy.html", icon: "◈", section: "page:/privacy.html" }
+                ]
+            }
+        ];
+        navigationGroups.forEach(function (group) {
+            if (group.heading) {
+                var heading = document.createElement("p");
+                heading.className = "ws-sidebar-heading";
+                heading.textContent = group.heading;
+                nav.appendChild(heading);
+            }
+            group.items.forEach(function (item) {
+                nav.appendChild(dashboardLink(item, item.section, activeSection));
+            });
         });
         sidebar.appendChild(nav);
 
@@ -300,7 +341,7 @@
 
         var style = document.createElement("link");
         style.rel = "stylesheet";
-        style.href = "/student-dashboard.css?v=20261226-1";
+        style.href = "/student-dashboard.css?v=20261227-home";
         document.head.appendChild(style);
 
         var snapshot = window.WoodpeckerLearningCore;

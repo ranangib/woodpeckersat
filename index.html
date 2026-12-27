@@ -218,6 +218,44 @@
             </nav>
             <a class="nav-cta" href="reading-practice.html">Start Practicing →</a>
         </header>
+        <section class="ws-home-dashboard" id="ws-home-dashboard" aria-labelledby="ws-home-title">
+            <div class="ws-home-heading">
+                <div>
+                    <p class="ws-home-eyebrow">YOUR WOODPECKERSAT STUDY SPACE</p>
+                    <h1 id="ws-home-title">Your SAT Study Plan</h1>
+                    <p>Pick up where you left off, practice a skill, or review your progress.</p>
+                </div>
+                <span class="ws-home-date" id="ws-home-date">SAT STUDY DASHBOARD</span>
+            </div>
+            <div class="ws-home-stats" aria-live="polite">
+                <article class="ws-home-stat"><span>Study streak</span><strong id="ws-home-streak">0 days</strong></article>
+                <article class="ws-home-stat"><span>Questions answered</span><strong id="ws-home-questions">0</strong></article>
+                <article class="ws-home-stat"><span>Activities completed</span><strong id="ws-home-completed">0</strong></article>
+                <article class="ws-home-stat"><span>Test modules completed</span><strong id="ws-home-tests">0</strong></article>
+            </div>
+            <div class="ws-home-grid">
+                <section class="ws-home-panel" aria-labelledby="ws-home-plan-title">
+                    <div class="ws-home-panel-heading">
+                        <div>
+                            <p class="ws-home-eyebrow">YOUR WEEK</p>
+                            <h2 id="ws-home-plan-title">Study plan</h2>
+                        </div>
+                        <a href="/study-planner.html?view=calendar">Open study plan</a>
+                    </div>
+                    <div class="ws-home-activities" id="ws-home-activities">
+                        <p class="ws-home-empty">Loading your saved study plan…</p>
+                    </div>
+                </section>
+                <aside class="ws-home-panel ws-home-quick-links" aria-labelledby="ws-home-quick-title">
+                    <p class="ws-home-eyebrow">KEEP MOVING</p>
+                    <h2 id="ws-home-quick-title">What would you like to work on?</h2>
+                    <a class="ws-home-action" href="/reading-practice.html"><span>Question Bank</span><span>Practice by SAT topic →</span></a>
+                    <a class="ws-home-action" href="/practice-test.html"><span>Practice Tests</span><span>Take a timed test →</span></a>
+                    <a class="ws-home-action" href="/study-planner.html?view=dashboard"><span>Performance</span><span>Review your progress →</span></a>
+                    <a class="ws-home-action" href="/student-passport.html"><span>Student Passport</span><span>Back up or restore progress →</span></a>
+                </aside>
+            </div>
+        </section>
         <main>
             <!-- Hero Section -->
             <section class="hero" aria-labelledby="hero-title">
@@ -575,7 +613,9 @@
             }
         })();
     </script>
-    <script src="/site-navigation.js?v=20261226-student-passport" defer></script>
+    <script src="/sat-learning-core.js?v=20261226-passport3"></script>
+    <script src="/home-dashboard.js?v=20261227-home" defer></script>
+    <script src="/site-navigation.js?v=20261227-home-dashboard" defer></script>
 </body>
 
 </html>
