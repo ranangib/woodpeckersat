@@ -106,6 +106,18 @@
         return Number.isFinite(minutes) && minutes > 0 ? minutes : 0;
     }
 
+    function sortQuestionsForPlan(questions, hoursPerWeek) {
+        const difficultyRank = { Easy: 1, Medium: 2, Hard: 3 };
+        const targetRank = hoursPerWeek >= 6 ? 3 : hoursPerWeek >= 3 ? 2 : 1;
+        return questions.slice().sort((a, b) => {
+            const rankA = difficultyRank[a.difficulty] || 2;
+            const rankB = difficultyRank[b.difficulty] || 2;
+            return Math.abs(rankA - targetRank) - Math.abs(rankB - targetRank) ||
+                rankB - rankA ||
+                a.id.localeCompare(b.id);
+        });
+    }
+
     function modal(title, message, onConfirm) {
         $("#sp-modal-title").textContent = title;
         $("#sp-modal-message").textContent = message;
@@ -533,8 +545,8 @@
 
         const onboarding = state.onboarding;
         const hoursPerWeek = onboarding.hoursPerWeek;
+        const activityKey = `${weekKey}-${hoursPerWeek}h`;
         const studyDays = onboarding.studyDays;
-        const durationPerDay = onboarding.durationPerDay;
         const testDate = new Date(onboarding.testDate);
         const daysUntilTest = Math.max(1, Math.ceil((testDate - now) / (86400 * 1000)));
         const weeksUntilTest = Math.max(1, Math.ceil(daysUntilTest / 7));
@@ -561,10 +573,6 @@
 
         // Total available minutes per week
         const totalMinutes = hoursPerWeek * 60;
-        const minutesPerDay = durationPerDay;
-        const dailyMinutesMap = {};
-        studyDays.forEach(day => dailyMinutesMap[day] = minutesPerDay);
-
         // Build activities
         const activities = [];
         let remainingMinutes = totalMinutes;
@@ -575,7 +583,7 @@
 
         if (scheduleTest && remainingMinutes >= 65) {
             activities.push({
-                id: `act-${weekKey}-test`,
+                id: `act-${activityKey}-test`,
                 day: studyDays[0],
                 type: "Full Practice Test",
                 title: "Full SAT Reading & Writing Practice Test",
@@ -584,8 +592,8 @@
                 estimatedTime: 65,
                 questionCount: 54,
                 difficulty: "Mixed",
-                resourceUrl: `practice-test.html?assignment=${encodeURIComponent(`act-${weekKey}-test`)}`,
-                completed: existingCompletions[`act-${weekKey}-test`] || false,
+                resourceUrl: `practice-test.html?assignment=${encodeURIComponent(`act-${activityKey}-test`)}`,
+                completed: existingCompletions[`act-${activityKey}-test`] || false,
                 questionIds: []
             });
             remainingMinutes -= 65;
@@ -597,7 +605,7 @@
             const reviewCount = Math.min(incorrectQuestions.length, Math.ceil(remainingMinutes / 3));
             const reviewMinutes = Math.min(reviewCount * 3, remainingMinutes);
             const reviewIds = incorrectQuestions.slice(0, reviewCount).map(m => m.id);
-            const reviewActivityId = `act-${weekKey}-review`;
+            const reviewActivityId = `act-${activityKey}-review`;
             activities.push({
                 id: reviewActivityId,
                 day: studyDays[studyDays.length - 1] || studyDays[0],
@@ -609,7 +617,7 @@
                 questionCount: reviewCount,
                 difficulty: "Mixed",
                 resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(reviewActivityId)}&ids=${encodeURIComponent(reviewIds.join(","))}&qid=${encodeURIComponent(reviewIds[0] || "")}`,
-                completed: existingCompletions[`act-${weekKey}-review`] || false,
+                completed: existingCompletions[`act-${activityKey}-review`] || false,
                 questionIds: reviewIds
             });
             remainingMinutes -= reviewMinutes;
@@ -617,25 +625,28 @@
 
         // Targeted Practice for weakest topics
         const sortedTopics = [...TOPICS].sort((a, b) => topicPriority[b] - topicPriority[a]);
-        const targetedSlots = Math.min(3, studyDays.length);
+        const targetedSlots = Math.min(sortedTopics.length, Math.ceil(hoursPerWeek / 2));
+        let targetedMinutesRemaining = Math.floor(remainingMinutes * 0.5);
         for (let i = 0; i < targetedSlots && remainingMinutes >= 20; i++) {
             const topic = sortedTopics[i];
             if (!topic || topicPriority[topic] <= 1) continue;
-            const pool = (questionsBySkill[topic] || []).filter(q => {
+            const pool = sortQuestionsForPlan((questionsBySkill[topic] || []).filter(q => {
                 const attempt = state.questionAttempts[q.id];
                 if (!attempt) return true;
                 return !(attempt.attempts >= 3 && attempt.correct);
-            });
+            }), hoursPerWeek);
             if (pool.length === 0) continue;
-            const questionCount = Math.min(Math.floor(remainingMinutes / 2), pool.length, 10);
+            const slotMinutes = Math.ceil(targetedMinutesRemaining / (targetedSlots - i));
+            const questionCount = Math.min(Math.floor(slotMinutes / 2), pool.length);
             if (questionCount < 3) continue;
-            const estTime = Math.min(questionCount * 2, remainingMinutes);
-            const selected = pool.slice().sort((a, b) => a.id.localeCompare(b.id));
-            const start = Math.abs(topic.split("").reduce((sum, char) => sum + char.charCodeAt(0), 0) + weekKey.length) % Math.max(1, selected.length);
-            const selectedIds = [];
-            for (let n = 0; n < questionCount; n++) selectedIds.push(selected[(start + n) % selected.length].id);
+            const estTime = questionCount * 2;
+            const selectedQuestions = pool.slice(0, questionCount);
+            const selectedIds = selectedQuestions.map(q => q.id);
+            const difficulty = selectedQuestions.some(q => q && q.difficulty === "Hard")
+                ? "Hard"
+                : selectedQuestions.some(q => q && q.difficulty === "Medium") ? "Medium" : "Easy";
             activities.push({
-                id: `act-${weekKey}-targeted-${i}`,
+                id: `act-${activityKey}-targeted-${i}`,
                 day: studyDays[i % studyDays.length],
                 type: "Targeted Practice",
                 title: `Targeted Practice: ${topic}`,
@@ -643,69 +654,75 @@
                 topic: topic,
                 estimatedTime: estTime,
                 questionCount: questionCount,
-                difficulty: "Medium",
-                resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${weekKey}-targeted-${i}`)}&ids=${encodeURIComponent(selectedIds.join(","))}&qid=${encodeURIComponent(selectedIds[0] || "")}&domain=${encodeURIComponent(TOPIC_DOMAINS[topic])}`,
-                completed: existingCompletions[`act-${weekKey}-targeted-${i}`] || false,
+                difficulty: difficulty,
+                resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${activityKey}-targeted-${i}`)}&ids=${encodeURIComponent(selectedIds.join(","))}&qid=${encodeURIComponent(selectedIds[0] || "")}&domain=${encodeURIComponent(TOPIC_DOMAINS[topic])}`,
+                completed: existingCompletions[`act-${activityKey}-targeted-${i}`] || false,
                 questionIds: selectedIds
             });
             remainingMinutes -= estTime;
+            targetedMinutesRemaining -= estTime;
         }
 
         // Mixed Practice
         if (remainingMinutes >= 20) {
-            const mixedCount = Math.min(Math.floor(remainingMinutes / 3), 8);
+            const mixedCount = Math.min(
+                Math.floor(remainingMinutes / 9),
+                Math.floor((remainingMinutes - 25) / 3)
+            );
             if (mixedCount >= 4) {
-                const mixedIds = allQuestions
-                    .slice()
-                    .sort((a, b) => a.id.localeCompare(b.id))
+                const mixedIds = sortQuestionsForPlan(allQuestions, hoursPerWeek)
                     .filter(q => !(state.questionAttempts[q.id] && state.questionAttempts[q.id].attempts >= 3 && state.questionAttempts[q.id].correct))
                     .slice(0, mixedCount * 3)
                     .filter((q, i) => i % 2 === 0)
                     .slice(0, mixedCount)
                     .map(q => q.id);
-                activities.push({
-                    id: `act-${weekKey}-mixed`,
-                    day: studyDays[Math.floor(studyDays.length / 2)],
-                    type: "Mixed Practice",
-                    title: "Mixed Practice Session",
-                    description: `Practice ${mixedCount} questions across multiple SAT Reading & Writing topics.`,
-                    topic: "Mixed",
-                    estimatedTime: Math.min(mixedCount * 3, remainingMinutes),
-                    questionCount: mixedCount,
-                    difficulty: "Mixed",
-                    resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${weekKey}-mixed`)}&ids=${encodeURIComponent(mixedIds.join(","))}&qid=${encodeURIComponent(mixedIds[0] || "")}`,
-                    completed: existingCompletions[`act-${weekKey}-mixed`] || false,
-                    questionIds: mixedIds
-                });
-                remainingMinutes -= Math.min(mixedCount * 3, remainingMinutes);
+                const actualMixedCount = mixedIds.length;
+                if (actualMixedCount >= 4) {
+                    activities.push({
+                        id: `act-${activityKey}-mixed`,
+                        day: studyDays[Math.floor(studyDays.length / 2)],
+                        type: "Mixed Practice",
+                        title: "Mixed Practice Session",
+                        description: `Practice ${actualMixedCount} questions across multiple SAT Reading & Writing topics.`,
+                        topic: "Mixed",
+                        estimatedTime: actualMixedCount * 3,
+                        questionCount: actualMixedCount,
+                        difficulty: "Mixed",
+                        resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${activityKey}-mixed`)}&ids=${encodeURIComponent(mixedIds.join(","))}&qid=${encodeURIComponent(mixedIds[0] || "")}`,
+                        completed: existingCompletions[`act-${activityKey}-mixed`] || false,
+                        questionIds: mixedIds
+                    });
+                    remainingMinutes -= actualMixedCount * 3;
+                }
             }
         }
 
         // Timed Practice
         if (remainingMinutes >= 25) {
-            const timedCount = Math.min(Math.floor(remainingMinutes / 2), 10);
-            const timedIds = allQuestions
-                .slice()
-                .sort((a, b) => a.id.localeCompare(b.id))
+            const timedCount = Math.floor(remainingMinutes / 2);
+            const timedIds = sortQuestionsForPlan(allQuestions, hoursPerWeek)
                 .filter(q => !(state.questionAttempts[q.id] && state.questionAttempts[q.id].attempts >= 3 && state.questionAttempts[q.id].correct))
                 .slice(timedCount, timedCount * 3)
                 .slice(0, timedCount)
                 .map(q => q.id);
-            activities.push({
-                id: `act-${weekKey}-timed`,
-                day: studyDays[studyDays.length - 1] || studyDays[0],
-                type: "Timed Practice",
-                title: "Timed Practice Set",
-                description: `Practice ${timedCount} questions under timed conditions to improve pacing.`,
-                topic: "Mixed",
-                estimatedTime: Math.min(timedCount * 2, remainingMinutes),
-                questionCount: timedCount,
-                difficulty: "Mixed",
-                resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${weekKey}-timed`)}&ids=${encodeURIComponent(timedIds.join(","))}&qid=${encodeURIComponent(timedIds[0] || "")}`,
-                completed: existingCompletions[`act-${weekKey}-timed`] || false,
-                questionIds: timedIds
-            });
-            remainingMinutes -= Math.min(timedCount * 2, remainingMinutes);
+            const actualTimedCount = timedIds.length;
+            if (actualTimedCount >= 4) {
+                activities.push({
+                    id: `act-${activityKey}-timed`,
+                    day: studyDays[studyDays.length - 1] || studyDays[0],
+                    type: "Timed Practice",
+                    title: "Timed Practice Set",
+                    description: `Practice ${actualTimedCount} questions under timed conditions to improve pacing.`,
+                    topic: "Mixed",
+                    estimatedTime: actualTimedCount * 2,
+                    questionCount: actualTimedCount,
+                    difficulty: "Mixed",
+                    resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${activityKey}-timed`)}&ids=${encodeURIComponent(timedIds.join(","))}&qid=${encodeURIComponent(timedIds[0] || "")}`,
+                    completed: existingCompletions[`act-${activityKey}-timed`] || false,
+                    questionIds: timedIds
+                });
+                remainingMinutes -= actualTimedCount * 2;
+            }
         }
 
         // Distribute activities across study days evenly
