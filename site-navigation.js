@@ -61,7 +61,7 @@
         if (path === "/" || path === "/index.html") return "home";
         if (path === "/study-planner.html") {
             var view = new URLSearchParams(window.location.search).get("view");
-            return view === "mistakes" ? "mistakes" : view === "dashboard" ? "performance" : "plan";
+            return view === "mistakes" ? "mistakes" : view === "dashboard" ? "performance" : view === "edit" ? "edit" : "plan";
         }
         return "page:" + path;
     }
@@ -243,6 +243,7 @@
                 items: [
                     { label: "Home", href: "/", icon: "⌂", section: "home" },
                     { label: "Study Plan", href: "/study-planner.html?view=calendar", icon: "▦", section: "plan" },
+                    { label: "Change Plan", href: "/study-planner.html?view=edit", icon: "✎", section: "edit" },
                     { label: "Practice Tests", href: "/practice-test.html", icon: "▣", section: "page:/practice-test.html" },
                     { label: "Question Bank", href: "/reading-practice.html", icon: "⌕", section: "page:/reading-practice.html" },
                     { label: "Mistakes", href: "/study-planner.html?view=mistakes#sp-mistake-list", icon: "↗", section: "mistakes" },
@@ -341,7 +342,7 @@
 
         var style = document.createElement("link");
         style.rel = "stylesheet";
-        style.href = "/student-dashboard.css?v=20261227-home";
+        style.href = "/student-dashboard.css?v=20261227-change-plan";
         document.head.appendChild(style);
 
         var snapshot = window.WoodpeckerLearningCore;
