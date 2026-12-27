@@ -143,7 +143,12 @@
                 });
                 loadState();
                 const requestedView = new URLSearchParams(window.location.search).get("view");
-                if (requestedView === "dashboard" || requestedView === "mistakes" ||
+                if (requestedView === "edit" && state.onboarding) {
+                    populateOnboardingForm(state.onboarding);
+                    $("#sp-onboarding-step-title").textContent = "Change Your Study Plan";
+                    $("#sp-onboarding-finish").textContent = "Save Changes";
+                    showView("onboarding");
+                } else if (requestedView === "dashboard" || requestedView === "mistakes" ||
                     requestedView === "calendar" && state.onboarding) {
                     showView(requestedView === "mistakes" ? "dashboard" : requestedView);
                     if (requestedView === "calendar") renderCalendar();
@@ -257,11 +262,36 @@
         finishBtn.addEventListener("click", finishOnboarding);
 
         $("#sp-onboarding-cancel").addEventListener("click", () => {
-            showView("calendar");
+            if (state.onboarding) {
+                showView("calendar");
+                renderCalendar();
+            } else {
+                showView("onboarding");
+            }
         });
 
         renderOnboardingStep();
         validateOnboarding();
+    }
+
+    function populateOnboardingForm(onboarding) {
+        $("#sp-hours-per-week").value = onboarding.hoursPerWeek || 5;
+        $("#sp-duration-per-day").value = onboarding.durationPerDay || 45;
+        $("#sp-test-date").value = onboarding.testDate || "";
+        $("#sp-current-score").value = onboarding.currentScore || "";
+        $("#sp-target-score").value = onboarding.targetScore || 650;
+        $("#sp-take-diagnostic").checked = Boolean(onboarding.takeDiagnostic);
+
+        const studyDays = new Set(onboarding.studyDays || []);
+        $$("#sp-study-days input").forEach(input => {
+            input.checked = studyDays.has(input.value);
+        });
+
+        const weakTopics = new Set(onboarding.weakTopics || []);
+        $$("#sp-weak-topics input").forEach(input => {
+            input.checked = weakTopics.has(input.value);
+            input.parentElement.classList.toggle("selected", input.checked);
+        });
     }
 
     function renderOnboardingStep() {
@@ -344,11 +374,11 @@
             targetScore: targetScore,
             weakTopics: weakTopics,
             takeDiagnostic: takeDiagnostic,
-            createdAt: new Date().toISOString()
+            createdAt: state.onboarding && state.onboarding.createdAt || new Date().toISOString()
         };
         saveState();
 
-        if (takeDiagnostic) {
+        if (takeDiagnostic && !state.diagnostic.completed) {
             showView("diagnostic");
             startDiagnostic();
         } else {

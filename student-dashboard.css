@@ -372,6 +372,14 @@ header.ws-app-header .blog-brand {
     text-decoration: underline;
 }
 
+.ws-home-plan-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
 .ws-home-activities {
     display: grid;
     gap: 9px;
