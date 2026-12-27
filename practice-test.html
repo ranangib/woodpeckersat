@@ -744,6 +744,7 @@
             </header>
             <main>
                 <h1 class="pt-page-heading">Free Digital SAT Reading &amp; Writing Practice Tests</h1>
+                <p id="pt-storage-status" role="status" aria-live="polite"></p>
                 <div class="pt-page" id="pt-app">
                     <section class="static-fallback" style="padding: 32px; background: #f8fafb; border-radius: 12px; border: 1px solid #eef2f1; margin-bottom: 24px;">
                         <h2 style="margin: 0 0 16px; color: #17483e;">9 Full-Length Digital SAT Practice Tests</h2>
@@ -843,6 +844,7 @@
             </footer>
         </div>
     </center>
+    <script src="sat-learning-core.js?v=20261226-passport3"></script>
     <script>
         (function () {
             var app = document.getElementById('pt-app');
@@ -862,6 +864,8 @@
             var PRACTICE_TEST_STORAGE_KEY = 'woodpeckerSatPracticeTest.v1';
             var resumeCurrentTest = null;
             var resumeCurrentModule = null;
+            var resumeQuestionId = null;
+            var plannerAssignmentId = new URLSearchParams(window.location.search).get('assignment') || null;
 
             function fmtTime(s) {
                 var m = Math.floor(s / 60);
@@ -879,38 +883,48 @@
 
             function restorePracticeTestProgress() {
                 try {
-                    var saved = JSON.parse(localStorage.getItem(PRACTICE_TEST_STORAGE_KEY) || '{}');
+                    var snapshot = window.WoodpeckerLearningCore.readSnapshot();
+                    var saved = snapshot.practiceTests || JSON.parse(localStorage.getItem(PRACTICE_TEST_STORAGE_KEY) || '{}');
                     completedModules = saved.results && typeof saved.results === 'object' ? saved.results : {};
                     moduleAnswers = saved.progress && saved.progress.moduleAnswers ? saved.progress.moduleAnswers : {};
-                    if (saved.progress && saved.progress.currentTest && saved.progress.currentModule) {
+                    if (saved.progress && saved.progress.active && saved.progress.currentTest && saved.progress.currentModule) {
                         currentTest = saved.progress.currentTest;
                         currentModule = saved.progress.currentModule;
                         resumeCurrentTest = saved.progress.currentTest;
                         resumeCurrentModule = saved.progress.currentModule;
                         currentIndex = Number.isInteger(saved.progress.currentIndex) ? saved.progress.currentIndex : 0;
+                        resumeQuestionId = saved.progress.currentQuestionId || null;
                         timeLeft = Number.isInteger(saved.progress.timeLeft) ? saved.progress.timeLeft : 0;
                     }
                 } catch (error) {
                     console.warn('Could not restore practice-test progress:', error);
+                    var warning = document.getElementById('pt-storage-status');
+                    if (warning) warning.textContent = 'Saved test progress could not be restored: ' + error.message;
                 }
             }
 
             function persistPracticeTestProgress() {
                 try {
-                    localStorage.setItem(PRACTICE_TEST_STORAGE_KEY, JSON.stringify({
+                    var state = {
                         version: 1,
                         progress: {
+                            active: started && !submitted,
                             currentTest: currentTest,
                             currentModule: currentModule,
                             currentIndex: currentIndex,
                             timeLeft: timeLeft,
+                            currentQuestionId: questions[currentIndex] ? questions[currentIndex].id : '',
+                            assignmentId: plannerAssignmentId,
                             moduleAnswers: moduleAnswers
                         },
                         results: completedModules,
                         updatedAt: new Date().toISOString()
-                    }));
+                    };
+                    window.WoodpeckerLearningCore.savePracticeTests(state);
                 } catch (error) {
-                    console.warn('Could not save practice-test progress:', error);
+                    console.error('Could not save practice-test progress:', error);
+                    var warning = document.getElementById('pt-storage-status');
+                    if (warning) warning.textContent = error.message;
                 }
             }
 
@@ -1013,13 +1027,23 @@
                     validateQuestions(questions);
                     var key = moduleKey(currentTest, currentModule);
                     answers = moduleAnswers[key] ? Object.assign({}, moduleAnswers[key]) : {};
-                    if (String(resumeCurrentTest) !== String(currentTest) || String(resumeCurrentModule) !== String(currentModule)) {
+                    var resuming = String(resumeCurrentTest) === String(currentTest)
+                        && String(resumeCurrentModule) === String(currentModule);
+                    if (resuming) {
+                        var resumeIndex = questions.findIndex(function (question) { return question.id === resumeQuestionId; });
+                        if (resumeIndex >= 0) currentIndex = resumeIndex;
+                    } else {
                         currentIndex = 0;
                         timeLeft = currentModule === '1' ? 32 * 60 : 35 * 60;
                     }
                     resumeCurrentTest = null;
                     resumeCurrentModule = null;
+                    resumeQuestionId = null;
+                    plannerAssignmentId = plannerAssignmentId || 'test-' + currentTest + '-' + currentModule;
+                    started = true;
+                    submitted = false;
                     renderQuestion();
+                    persistPracticeTestProgress();
                     startTimer();
                 } catch (error) {
                     app.innerHTML = '<div class="pt-start"><h2>Module could not be loaded</h2><p>' + error.message + ' Please try another module or refresh the page.</p></div>';
@@ -1094,11 +1118,43 @@
                 moduleAnswers[key] = Object.assign({}, answers);
                 var correct = 0;
                 var total = questions.length;
+                var submittedAt = new Date().toISOString();
+                var progressStoreError = null;
                 questions.forEach(function (q) {
-                    if (answers[q.id] === q.answerIndex) correct++;
+                    if (answers[q.id] !== undefined && !progressStoreError) {
+                        if (answers[q.id] === q.answerIndex) correct++;
+                        try {
+                            window.WoodpeckerLearningCore.recordAnswer({
+                                id: q.id,
+                                selectedIndex: answers[q.id],
+                                correctIndex: q.answerIndex,
+                                topic: q.skill || 'Practice Test',
+                                domain: q.domain || 'Reading and Writing',
+                                difficulty: q.difficulty || 'Mixed',
+                                elapsedSeconds: null,
+                                assignmentId: null,
+                                explanation: q.explanationText || '',
+                                timestamp: submittedAt
+                            });
+                        } catch (error) {
+                            progressStoreError = error;
+                        }
+                    }
                 });
+                if (progressStoreError) {
+                    var warning = document.getElementById('pt-storage-status');
+                    if (warning) warning.textContent = progressStoreError.message;
+                }
                 var scaled = scaledScore(correct, total);
-                completedModules[key] = { correct: correct, total: total, scaled: scaled };
+                completedModules[key] = {
+                    correct: correct,
+                    total: total,
+                    scaled: scaled,
+                    answers: Object.assign({}, answers),
+                    completedAt: submittedAt
+                };
+                started = false;
+                submitted = true;
                 persistPracticeTestProgress();
 
                 var mod1Done = completedModules.hasOwnProperty(moduleKey(currentTest, '1'));
@@ -1147,7 +1203,12 @@
                     answers = moduleAnswers[key] ? Object.assign({}, moduleAnswers[key]) : {};
                     currentIndex = 0;
                     timeLeft = modNum === '1' ? 32 * 60 : 35 * 60;
+                    resumeQuestionId = null;
+                    plannerAssignmentId = plannerAssignmentId || 'test-' + testNum + '-' + modNum;
+                    started = true;
+                    submitted = false;
                     renderQuestion();
+                    persistPracticeTestProgress();
                     startTimer();
                 }).catch(function (error) {
                     app.innerHTML = '<div class="pt-start"><h2>Module could not be loaded</h2><p>' + error.message + ' Please try again.</p></div>';
@@ -1284,7 +1345,7 @@
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
         data-cf-beacon='{"token": "bd4a1d1de0cb4bd38383245229f64444"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/site-navigation.js" defer></script>
+    <script src="/site-navigation.js?v=20261226-dashboard-shell1" defer></script>
 </body>
 
 </html>

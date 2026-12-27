@@ -16,6 +16,7 @@
         "Cross-Text Connections",
         "Central Ideas and Details",
         "Command of Evidence (Textual)",
+        "Command of Evidence (Quantitative)",
         "Inferences",
         "Rhetorical Synthesis",
         "Transitions",
@@ -29,6 +30,7 @@
         "Cross-Text Connections": "Craft and Structure",
         "Central Ideas and Details": "Information and Ideas",
         "Command of Evidence (Textual)": "Information and Ideas",
+        "Command of Evidence (Quantitative)": "Information and Ideas",
         "Inferences": "Information and Ideas",
         "Rhetorical Synthesis": "Expression of Ideas",
         "Transitions": "Expression of Ideas",
@@ -82,7 +84,7 @@
         const config = {
             onboarding: ["Create Your Study Plan", "Tell us your goals, schedule, and weaknesses so we can build a personalized weekly plan."],
             diagnostic: ["Diagnostic Assessment", "Answer a few questions to identify your weakest Reading & Writing topics."],
-            calendar: ["Your Weekly Study Plan", "Check off activities as you complete them. The checkbox is controlled by you."],
+            calendar: ["Your Weekly Study Plan", "Assignment completion updates automatically when you finish the assigned questions or practice test."],
             dashboard: ["Progress Dashboard", "Track your accuracy, study time, and completion streak."],
             settings: ["Settings & Data", "Manage your planner data and reset options."]
         };
@@ -97,6 +99,11 @@
         t.textContent = message;
         t.classList.add("show");
         setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function getEstimatedMinutes(activity) {
+        const minutes = Number(activity.estimatedTime);
+        return Number.isFinite(minutes) && minutes > 0 ? minutes : 0;
     }
 
     function modal(title, message, onConfirm) {
@@ -135,7 +142,18 @@
                     });
                 });
                 loadState();
-                if (state.onboarding) {
+                const requestedView = new URLSearchParams(window.location.search).get("view");
+                if (requestedView === "dashboard" || requestedView === "mistakes" ||
+                    requestedView === "calendar" && state.onboarding) {
+                    showView(requestedView === "mistakes" ? "dashboard" : requestedView);
+                    if (requestedView === "calendar") renderCalendar();
+                    if (requestedView === "mistakes") {
+                        setTimeout(() => {
+                            const mistakes = document.querySelector("#sp-mistake-list");
+                            if (mistakes) mistakes.scrollIntoView({ block: "start" });
+                        }, 0);
+                    }
+                } else if (state.onboarding) {
                     if (!state.diagnostic.completed && state.onboarding.takeDiagnostic) {
                         showView("diagnostic");
                         startDiagnostic();
@@ -152,16 +170,17 @@
 
     function loadState() {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) {
-                if (!state.studentId && window.WoodpeckerLearningCore) {
-                    state.studentId = window.WoodpeckerLearningCore.createStudentId();
-                }
+            const snapshot = window.WoodpeckerLearningCore && window.WoodpeckerLearningCore.readSnapshot();
+            const saved = snapshot && snapshot.plannerState
+                ? snapshot.plannerState
+                : JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            if (!saved || saved.version !== STORAGE_VERSION) {
+                if (snapshot && snapshot.studentId) state.studentId = snapshot.studentId;
+                else if (window.WoodpeckerLearningCore) state.studentId = window.WoodpeckerLearningCore.createStudentId();
                 return;
             }
-            const saved = JSON.parse(raw);
-            if (!saved || saved.version !== STORAGE_VERSION) return;
             state = saved;
+            if (snapshot && snapshot.studentId) state.studentId = snapshot.studentId;
             // Merge new fields for backward compatibility
             if (!state.settings) state.settings = {};
             if (!state.studyStreak) state.studyStreak = { lastDate: null, count: 0 };
@@ -177,6 +196,7 @@
             if (!state.masteredConcepts) state.masteredConcepts = [];
         } catch (e) {
             console.error("Could not load planner state:", e);
+            toast(`Saved planner progress could not be loaded: ${e.message}`);
         }
     }
 
@@ -184,7 +204,11 @@
         try {
             if (!state.settings) state.settings = {};
             state.settings.lastSavedAt = new Date().toISOString();
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            if (window.WoodpeckerLearningCore) {
+                window.WoodpeckerLearningCore.savePlannerState(state);
+            } else {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            }
         } catch (e) {
             console.error("Could not save planner state:", e);
             toast("Progress could not be saved to this browser.");
@@ -339,7 +363,7 @@
         // Pick 2 questions per topic area, 12 total
         const diagSkills = [
             "Words in Context", "Text Structure and Purpose", "Cross-Text Connections",
-            "Central Ideas and Details", "Command of Evidence (Textual)", "Inferences",
+            "Central Ideas and Details", "Command of Evidence (Textual)", "Command of Evidence (Quantitative)", "Inferences",
             "Rhetorical Synthesis", "Transitions", "Boundaries", "Form, Structure, and Sense"
         ];
         diagnosticQuestions = [];
@@ -473,7 +497,9 @@
 
         // Check if plan already exists for this week (preserve completions)
         const existingPlan = state.weeklyPlans.find(p => p.weekStart === weekKey);
-        const existingCompletions = existingPlan ? existingPlan.activities.reduce((acc, a) => { acc[a.id] = a.completed; return acc; }, {}) : {};
+        const existingActivities = existingPlan ? existingPlan.activities : [];
+        const existingCompletions = {};
+        existingActivities.forEach(a => { existingCompletions[a.id] = !!state.activityCompletions[a.id]; });
 
         const onboarding = state.onboarding;
         const hoursPerWeek = onboarding.hoursPerWeek;
@@ -528,7 +554,7 @@
                 estimatedTime: 65,
                 questionCount: 54,
                 difficulty: "Mixed",
-                resourceUrl: "practice-test.html",
+                resourceUrl: `practice-test.html?assignment=${encodeURIComponent(`act-${weekKey}-test`)}`,
                 completed: existingCompletions[`act-${weekKey}-test`] || false,
                 questionIds: []
             });
@@ -540,8 +566,10 @@
         if (incorrectQuestions.length > 0 && remainingMinutes >= 15) {
             const reviewCount = Math.min(incorrectQuestions.length, Math.ceil(remainingMinutes / 3));
             const reviewMinutes = Math.min(reviewCount * 3, remainingMinutes);
+            const reviewIds = incorrectQuestions.slice(0, reviewCount).map(m => m.id);
+            const reviewActivityId = `act-${weekKey}-review`;
             activities.push({
-                id: `act-${weekKey}-review`,
+                id: reviewActivityId,
                 day: studyDays[studyDays.length - 1] || studyDays[0],
                 type: "Mistake Review",
                 title: "Review Incorrect Questions",
@@ -550,9 +578,9 @@
                 estimatedTime: reviewMinutes,
                 questionCount: reviewCount,
                 difficulty: "Mixed",
-                resourceUrl: "reading-practice.html",
+                resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(reviewActivityId)}&ids=${encodeURIComponent(reviewIds.join(","))}&qid=${encodeURIComponent(reviewIds[0] || "")}`,
                 completed: existingCompletions[`act-${weekKey}-review`] || false,
-                questionIds: incorrectQuestions.slice(0, reviewCount).map(m => m.id)
+                questionIds: reviewIds
             });
             remainingMinutes -= reviewMinutes;
         }
@@ -586,7 +614,7 @@
                 estimatedTime: estTime,
                 questionCount: questionCount,
                 difficulty: "Medium",
-                resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${weekKey}-targeted-${i}`)}&ids=${encodeURIComponent(selectedIds.join(","))}&domain=${encodeURIComponent(TOPIC_DOMAINS[topic])}`,
+                resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${weekKey}-targeted-${i}`)}&ids=${encodeURIComponent(selectedIds.join(","))}&qid=${encodeURIComponent(selectedIds[0] || "")}&domain=${encodeURIComponent(TOPIC_DOMAINS[topic])}`,
                 completed: existingCompletions[`act-${weekKey}-targeted-${i}`] || false,
                 questionIds: selectedIds
             });
@@ -615,7 +643,7 @@
                     estimatedTime: Math.min(mixedCount * 3, remainingMinutes),
                     questionCount: mixedCount,
                     difficulty: "Mixed",
-                    resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${weekKey}-mixed`)}&ids=${encodeURIComponent(mixedIds.join(","))}`,
+                    resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${weekKey}-mixed`)}&ids=${encodeURIComponent(mixedIds.join(","))}&qid=${encodeURIComponent(mixedIds[0] || "")}`,
                     completed: existingCompletions[`act-${weekKey}-mixed`] || false,
                     questionIds: mixedIds
                 });
@@ -643,7 +671,7 @@
                 estimatedTime: Math.min(timedCount * 2, remainingMinutes),
                 questionCount: timedCount,
                 difficulty: "Mixed",
-                resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${weekKey}-timed`)}&ids=${encodeURIComponent(timedIds.join(","))}`,
+                resourceUrl: `reading-practice.html?assignment=${encodeURIComponent(`act-${weekKey}-timed`)}&ids=${encodeURIComponent(timedIds.join(","))}&qid=${encodeURIComponent(timedIds[0] || "")}`,
                 completed: existingCompletions[`act-${weekKey}-timed`] || false,
                 questionIds: timedIds
             });
@@ -663,8 +691,20 @@
             weekStart: weekKey,
             generatedAt: new Date().toISOString(),
             activities: activities,
-            totalEstimatedTime: activities.reduce((sum, a) => sum + a.estimatedTime, 0)
+            totalEstimatedTime: activities.reduce((sum, a) => sum + getEstimatedMinutes(a), 0)
         };
+
+        // Keep assignments stable when regenerating so unfinished work remains resumable.
+        const oldActivitiesById = new Map(existingActivities.map(activity => [activity.id, activity]));
+        activities.forEach(activity => {
+            const previous = oldActivitiesById.get(activity.id);
+            if (!previous) return;
+            if (!state.activityCompletions[activity.id] && Array.isArray(previous.questionIds) && previous.questionIds.length) {
+                activity.questionIds = previous.questionIds;
+                activity.questionCount = previous.questionIds.length;
+                activity.resourceUrl = previous.resourceUrl;
+            }
+        });
 
         // Replace or add plan
         const existingIdx = state.weeklyPlans.findIndex(p => p.weekStart === weekKey);
@@ -722,7 +762,7 @@
             const dayActs = byDay[day] || [];
             totalActivities += dayActs.length;
             dayActs.forEach(a => {
-                totalMinutes += a.estimatedTime;
+                totalMinutes += getEstimatedMinutes(a);
                 if (state.activityCompletions[a.id]) totalCompleted++;
             });
 
@@ -743,20 +783,21 @@
             } else {
                 dayActs.forEach(a => {
                     const completed = !!state.activityCompletions[a.id];
+                    const estimatedMinutes = getEstimatedMinutes(a);
                     const typeClass = `sp-type-${a.type.toLowerCase().replace(/\s+/g, '-')}`;
                     const el = document.createElement("div");
                     el.className = `sp-activity-card${completed ? " completed" : ""}`;
                     el.dataset.activityId = a.id;
                     el.innerHTML = `
-                        <input type="checkbox" class="sp-activity-checkbox" ${completed ? "checked" : ""} aria-label="Mark ${a.title} as complete">
                         <div style="flex:1;">
                             <span class="sp-activity-title">${escapeHtml(a.title)}</span>
                             <div class="sp-activity-desc">${escapeHtml(a.description)}</div>
                             <div class="sp-activity-meta">
                                 <span class="${typeClass}">${a.type}</span>
-                                <span>${a.estimatedTime} min</span>
+                                <span>${estimatedMinutes} min</span>
                                 ${a.questionCount ? `<span>${a.questionCount} q</span>` : ""}
                                 ${a.difficulty ? `<span>${a.difficulty}</span>` : ""}
+                                ${completed ? `<span class="sp-completed-label">Completed automatically</span>` : ""}
                             </div>
                         </div>
                         <div class="sp-activity-actions">
@@ -764,17 +805,23 @@
                         </div>
                     `;
 
-                    const cb = el.querySelector(".sp-activity-checkbox");
-                    cb.addEventListener("click", function (e) {
-                        e.stopPropagation();
-                        toggleActivityCompletion(a.id, this.checked);
-                    });
-
                     const startBtn = el.querySelector(".sp-start-btn");
                     startBtn.addEventListener("click", function (e) {
                         e.stopPropagation();
                         const url = this.dataset.url;
-                        if (url) window.open(url, "_blank");
+                        if (url) {
+                            const current = state.currentAssignment;
+                            if (!current || current.id !== a.id) {
+                                state.currentAssignment = {
+                                    id: a.id,
+                                    questionId: a.questionIds && a.questionIds[0] || "",
+                                    questionIndex: 0,
+                                    updatedAt: new Date().toISOString()
+                                };
+                                saveState();
+                            }
+                            window.location.href = url;
+                        }
                     });
 
                     actContainer.appendChild(el);
@@ -804,36 +851,6 @@
         return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
     }
 
-    function toggleActivityCompletion(activityId, checked) {
-        if (!state.activityCompletions) state.activityCompletions = {};
-        state.activityCompletions[activityId] = checked;
-        saveState();
-        renderCalendar();
-        renderDashboard();
-
-        // Update streak
-        updateStreak();
-
-        toast(checked ? "Activity marked complete" : "Activity marked incomplete");
-    }
-
-    function updateStreak() {
-        const today = new Date().toISOString().split("T")[0];
-        if (state.studyStreak.lastDate === today) return;
-        if (state.studyStreak.lastDate) {
-            const yesterday = new Date(Date.now() - 86400 * 1000).toISOString().split("T")[0];
-            if (state.studyStreak.lastDate === yesterday) {
-                state.studyStreak.count++;
-            } else {
-                state.studyStreak.count = 1;
-            }
-        } else {
-            state.studyStreak.count = 1;
-        }
-        state.studyStreak.lastDate = today;
-        saveState();
-    }
-
     // ---------- Week Navigation ----------
     $("#sp-prev-week").addEventListener("click", () => {
         currentWeekStart = new Date(currentWeekStart);
@@ -852,17 +869,7 @@
         // Preserve completions from existing plan
         const existing = state.weeklyPlans.find(p => p.weekStart === weekKey);
         if (existing) {
-            const oldCompletions = {};
-            existing.activities.forEach(a => { oldCompletions[a.id] = state.activityCompletions[a.id] || false; });
-            // Clear activity completions for this week's activities so new ones start fresh
-            existing.activities.forEach(a => { delete state.activityCompletions[a.id]; });
-            // Restore completions where activity IDs match (unlikely after regen)
             generateWeeklyPlan(currentWeekStart);
-            // Re-apply old completions if IDs match
-            Object.keys(oldCompletions).forEach(id => {
-                if (oldCompletions[id]) state.activityCompletions[id] = true;
-            });
-            saveState();
         } else {
             generateWeeklyPlan(currentWeekStart);
         }
@@ -882,13 +889,23 @@
             if (current) {
                 continueDescription.textContent = `Assignment ${current.id} · question ${current.questionIndex + 1}`;
                 continueButton.onclick = function () {
+                    if (current.test && current.module) {
+                        const resumeUrl = new URL("practice-test.html", window.location.href);
+                        resumeUrl.searchParams.set("assignment", current.id);
+                        window.location.href = resumeUrl.href;
+                        return;
+                    }
                     const plan = state.weeklyPlans
                         .flatMap(p => p.activities || [])
                         .find(a => a.id === current.id);
                     if (plan) {
-                        window.location.href = plan.resourceUrl + `&qid=${encodeURIComponent(current.questionId)}`;
+                        const resumeUrl = new URL(plan.resourceUrl, window.location.href);
+                        if (current.questionId) resumeUrl.searchParams.set("qid", current.questionId);
+                        window.location.href = resumeUrl.href;
                     } else {
-                        window.location.href = "reading-practice.html";
+                        const resumeUrl = new URL("reading-practice.html", window.location.href);
+                        if (current.questionId) resumeUrl.searchParams.set("qid", current.questionId);
+                        window.location.href = resumeUrl.href;
                     }
                 };
             } else {
@@ -909,8 +926,9 @@
         state.weeklyPlans.forEach(p => {
             totalActivities += p.activities.length;
             p.activities.forEach(a => {
-                totalMinutes += a.estimatedTime;
-                if (state.activityCompletions[a.id]) totalStudyTime += a.estimatedTime;
+                const estimatedMinutes = getEstimatedMinutes(a);
+                totalMinutes += estimatedMinutes;
+                if (state.activityCompletions[a.id]) totalStudyTime += estimatedMinutes;
             });
         });
 
@@ -1005,89 +1023,17 @@
         `;
     }
 
-    function collectPassportExtras() {
-        let readingPractice = {};
-        let practiceTestProgress = {};
-        let practiceTestResults = {};
-        try {
-            readingPractice = JSON.parse(localStorage.getItem("woodpeckerSatReadingPractice.v1") || "{}");
-        } catch (error) {
-            console.warn("Could not include reading practice progress:", error);
-        }
-        try {
-            const testState = JSON.parse(localStorage.getItem("woodpeckerSatPracticeTest.v1") || "{}");
-            practiceTestProgress = testState.progress || {};
-            practiceTestResults = testState.results || {};
-        } catch (error) {
-            console.warn("Could not include practice-test progress:", error);
-        }
-        return { readingPractice, practiceTestProgress, practiceTestResults };
-    }
-
-    function mergePassportData(localData, importedData) {
-        const merged = JSON.parse(JSON.stringify(localData));
-        ["mistakes", "bookmarkedQuestions", "masteredConcepts", "weeklyPlans"].forEach(key => {
-            const localValue = Array.isArray(merged[key]) ? merged[key] : [];
-            const importedValue = Array.isArray(importedData[key]) ? importedData[key] : [];
-            const seen = new Set();
-            merged[key] = localValue.concat(importedValue).filter(item => {
-                const identity = typeof item === "string" ? item :
-                    item && item.id ? `${item.id}` :
-                    item && item.weekStart ? `week:${item.weekStart}` : JSON.stringify(item);
-                if (seen.has(identity)) return false;
-                seen.add(identity);
-                return true;
-            });
-        });
-        merged.questionAttempts = Object.assign({}, importedData.questionAttempts || {}, merged.questionAttempts || {});
-        merged.activityCompletions = Object.assign({}, importedData.activityCompletions || {}, merged.activityCompletions || {});
-        merged.studyStreak = merged.studyStreak || importedData.studyStreak || { lastDate: null, count: 0 };
-        merged.diagnostic = merged.diagnostic && merged.diagnostic.completed ? merged.diagnostic : importedData.diagnostic;
-        merged.onboarding = merged.onboarding || importedData.onboarding;
-        merged.settings = Object.assign({}, importedData.settings || {}, merged.settings || {});
-        merged.studentId = merged.studentId || importedData.studentId;
-        return merged;
-    }
-
-    function applyPassport(passport, mergeMode) {
-        const imported = passport.data;
-        state = mergeMode ? mergePassportData(state, imported) : JSON.parse(JSON.stringify(imported));
-        if (!state.studentId) state.studentId = passport.studentId;
-        if (!state.settings) state.settings = {};
-        if (!state.weeklyPlans) state.weeklyPlans = [];
-        if (!state.questionAttempts) state.questionAttempts = {};
-        if (!state.activityCompletions) state.activityCompletions = {};
-        if (!state.mistakes) state.mistakes = [];
-        if (!state.bookmarkedQuestions) state.bookmarkedQuestions = [];
-        if (!state.masteredConcepts) state.masteredConcepts = [];
-
-        if (passport.readingPractice) {
-            localStorage.setItem("woodpeckerSatReadingPractice.v1", JSON.stringify(passport.readingPractice));
-        }
-        if (passport.practiceTestProgress || passport.practiceTestResults) {
-            localStorage.setItem("woodpeckerSatPracticeTest.v1", JSON.stringify({
-                progress: passport.practiceTestProgress || {},
-                results: passport.practiceTestResults || {}
-            }));
-        }
-
-        state.settings.lastSavedAt = new Date().toISOString();
-        saveState();
-        passportStatus();
-        renderDashboard();
-        renderCalendar();
-        toast("Student Passport restored successfully");
-    }
-
     $("#sp-export-passport").addEventListener("click", () => {
-        state.settings = state.settings || {};
-        state.settings.lastSavedAt = new Date().toISOString();
-        saveState();
-        const extras = collectPassportExtras();
-        const passport = window.WoodpeckerLearningCore.exportPassport(state, extras);
-        window.WoodpeckerLearningCore.downloadPassport(passport);
-        passportStatus();
-        toast("Student Passport downloaded");
+        try {
+            saveState();
+            const passport = window.WoodpeckerLearningCore.buildPassport(window.WoodpeckerLearningCore.readSnapshot());
+            window.WoodpeckerLearningCore.downloadPassport(passport);
+            passportStatus();
+            toast("Student Passport downloaded");
+        } catch (error) {
+            console.error("Could not export Student Passport:", error);
+            toast(error.message);
+        }
     });
 
     $("#sp-import-passport").addEventListener("click", () => {
@@ -1102,31 +1048,10 @@
             const passport = JSON.parse(await file.text());
             const validationError = window.WoodpeckerLearningCore.validatePassport(passport);
             if (validationError) throw new Error(validationError);
-
-            const localDiffers = JSON.stringify(state) !== JSON.stringify(passport.data);
-            if (localDiffers) {
-                $("#sp-modal-title").textContent = "Restore Student Passport?";
-                $("#sp-modal-message").textContent =
-                    "Local progress differs from this passport. Replace local progress, merge compatible data, or cancel.";
-                $("#sp-modal-overlay").classList.add("open");
-                $("#sp-modal-confirm").textContent = "Replace Local";
-                $("#sp-modal-merge").style.display = "inline-block";
-                $("#sp-modal-confirm").onclick = function () {
-                    $("#sp-modal-overlay").classList.remove("open");
-                    applyPassport(passport, false);
-                };
-                $("#sp-modal-merge").onclick = function () {
-                    $("#sp-modal-overlay").classList.remove("open");
-                    applyPassport(passport, true);
-                };
-                $("#sp-modal-cancel").onclick = function () {
-                    $("#sp-modal-overlay").classList.remove("open");
-                    $("#sp-modal-merge").style.display = "none";
-                    toast("Passport restoration canceled");
-                };
-            } else {
-                applyPassport(passport, false);
-            }
+            if (!window.confirm("Restore this Student Passport? Existing progress can be replaced or merged on the Student Passport page. Continue?")) return;
+            const merge = window.confirm("Choose OK to merge progress. Choose Cancel to replace local progress.");
+            window.WoodpeckerLearningCore.importPassport(passport, merge ? "merge" : "replace");
+            location.reload();
         } catch (error) {
             console.error("Could not import Student Passport:", error);
             toast(`Passport import failed: ${error.message}`);
@@ -1138,7 +1063,10 @@
         modal("Reset All Planner Data",
             "This will clear your study plan, progress, question history, and completion status. This cannot be undone. Progress is stored only in this browser.",
             () => {
+                localStorage.removeItem(window.WoodpeckerLearningCore.STORAGE_KEY);
                 localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem("woodpeckerSatReadingPractice.v1");
+                localStorage.removeItem("woodpeckerSatPracticeTest.v1");
                 location.reload();
             }
         );

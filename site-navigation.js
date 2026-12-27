@@ -11,6 +11,7 @@
             { label: "SAT Strategy", href: "https://www.blog.woodpeckersat.online/how-to-consistently-score-well-on-the-english-sat-module" },
             { label: "Study Resources", href: "/best-sat-resources.html" },
             { label: "Study Planner", href: "/study-planner.html" },
+            { label: "Student Passport", href: "/student-passport.html" },
             { label: "SAT Question Types", href: "https://www.blog.woodpeckersat.online/master-all-sat-english-question-types" },
             { label: "Grammar Study Plan", href: "/grammar-plan.html" },
             { label: "Grammar Videos", href: "/sat-grammar-videos.html" },
@@ -28,6 +29,7 @@
             { label: "Privacy Policy", href: "/privacy.html" },
             { label: "SAT Question Types", href: "https://www.blog.woodpeckersat.online/master-all-sat-english-question-types" },
             { label: "SAT Score Regression Tool", href: "/learn-sat-regression.html" },
+            { label: "Student Passport", href: "/student-passport.html" },
             { label: "Submit Questions", href: "/upload.html" },
             { label: "Question Studio", href: "/question-studio/" },
             { label: "Blog", href: "https://www.blog.woodpeckersat.online/" }
@@ -55,9 +57,278 @@
         return menu;
     }
 
+    function dashboardSection(path) {
+        if (path === "/study-planner.html") {
+            var view = new URLSearchParams(window.location.search).get("view");
+            return view === "mistakes" ? "mistakes" : view === "dashboard" ? "performance" : "plan";
+        }
+        if (path === "/practice-test.html") return "tests";
+        if (path === "/reading-practice.html") return "questions";
+        if (path === "/student-passport.html") return "passport";
+        if (path === "/best-sat-resources.html") return "resources";
+        return "";
+    }
+
+    function isDashboardPage(path) {
+        return [
+            "/study-planner.html",
+            "/practice-test.html",
+            "/reading-practice.html",
+            "/student-passport.html",
+            "/best-sat-resources.html"
+        ].indexOf(path) !== -1;
+    }
+
+    function dashboardLink(item, section, activeSection) {
+        var anchor = link(item, "ws-side-link" + (section === activeSection ? " is-active" : ""));
+        var icon = document.createElement("span");
+        icon.className = "ws-side-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = item.icon;
+        var label = document.createElement("span");
+        label.textContent = item.label;
+        anchor.replaceChildren(icon, label);
+        if (section === activeSection) anchor.setAttribute("aria-current", "page");
+        return anchor;
+    }
+
+    function startDashboardSessionGate() {
+        var core = window.WoodpeckerLearningCore;
+        if (window.location.pathname.toLowerCase() === "/student-passport.html") return;
+
+        var overlay = document.createElement("section");
+        overlay.className = "ws-passport-gate";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-labelledby", "ws-gate-title");
+        overlay.innerHTML =
+            '<div class="ws-gate-card">' +
+                '<p class="ws-gate-eyebrow">WOODPECKERSAT STUDENT ACCESS</p>' +
+                '<h1 id="ws-gate-title">Open your Student Passport</h1>' +
+                '<p class="ws-gate-copy">Import your passport JSON to open this study session. Your passport stays on this device unless you export and move it yourself.</p>' +
+                '<button class="ws-gate-primary" type="button" data-ws-import>Import Student Passport</button>' +
+                '<button class="ws-gate-secondary" type="button" data-ws-new>Start a new local passport</button>' +
+                '<a class="ws-gate-link" href="/student-passport.html">Go to passport manager</a>' +
+                '<p class="ws-gate-note">This is a local profile selector, not password-based identity verification. Anyone with access to this browser profile may use its saved data.</p>' +
+                '<input type="file" accept=".json,application/json" hidden data-ws-file>' +
+                '<p class="ws-gate-status" role="status" aria-live="polite"></p>' +
+            '</div>';
+        document.body.appendChild(overlay);
+
+        var input = overlay.querySelector("[data-ws-file]");
+        var status = overlay.querySelector(".ws-gate-status");
+        if (!core) {
+            status.textContent = "The progress system could not be loaded. Reload this page before continuing.";
+            status.classList.add("is-error");
+            overlay.querySelectorAll("button").forEach(function (button) { button.disabled = true; });
+            return;
+        }
+        overlay.querySelector("[data-ws-import]").addEventListener("click", function () {
+            input.value = "";
+            input.click();
+        });
+        input.addEventListener("change", async function () {
+            var file = input.files && input.files[0];
+            if (!file) return;
+            if (file.size > 10 * 1024 * 1024) {
+                status.textContent = "This passport is larger than 10 MB.";
+                return;
+            }
+            try {
+                var passport = JSON.parse(await file.text());
+                var validationError = core.validatePassport(passport);
+                if (validationError) throw new Error(validationError);
+                core.importPassport(passport, "replace");
+                sessionStorage.setItem("woodpeckerPassportSession", passport.studentId);
+                window.location.reload();
+            } catch (error) {
+                status.textContent = "Passport could not be opened: " + error.message;
+                status.classList.add("is-error");
+            }
+        });
+        overlay.querySelector("[data-ws-new]").addEventListener("click", function () {
+            try {
+                var snapshot = core.readSnapshot();
+                var planner = snapshot.plannerState || {};
+                var hasProgress = Boolean(
+                    planner.onboarding ||
+                    (planner.weeklyPlans || []).length ||
+                    planner.currentAssignment ||
+                    Object.keys(snapshot.readingPractice.answers || {}).length ||
+                    (snapshot.readingPractice.bookmarks || []).length ||
+                    snapshot.readingPractice.currentQuestionId ||
+                    (planner.mistakes || []).length ||
+                    (planner.bookmarkedQuestions || []).length ||
+                    Object.keys(snapshot.practiceTests.results || {}).length ||
+                    Object.keys(snapshot.practiceTests.progress && snapshot.practiceTests.progress.moduleAnswers || {}).length ||
+                    Boolean(snapshot.practiceTests.progress && snapshot.practiceTests.progress.active)
+                );
+                if (hasProgress) {
+                    status.textContent = "This browser already has progress. Export it in the passport manager before starting a separate profile.";
+                    status.classList.add("is-error");
+                    return;
+                }
+                snapshot.studentId = core.createStudentId();
+                snapshot.profile = {};
+                snapshot.plannerState = null;
+                snapshot.readingPractice = {
+                    version: 1,
+                    answers: {},
+                    currentQuestionId: "",
+                    currentIndex: 0,
+                    bookmarks: []
+                };
+                snapshot.practiceTests = { version: 1, progress: {}, results: {} };
+                core.writeSnapshot(snapshot);
+                sessionStorage.setItem("woodpeckerPassportSession", snapshot.studentId);
+                window.location.reload();
+            } catch (error) {
+                status.textContent = "A new passport could not be created: " + error.message;
+                status.classList.add("is-error");
+            }
+        });
+
+        try {
+            var snapshot = core.readSnapshot();
+            if (sessionStorage.getItem("woodpeckerPassportSession") === snapshot.studentId) {
+                overlay.remove();
+            }
+        } catch (error) {
+            status.textContent = "Saved progress could not be opened: " + error.message;
+            status.classList.add("is-error");
+        }
+    }
+
+    function initializeDashboard(header, path) {
+        var activeSection = dashboardSection(path);
+        var brand = header.querySelector(".wordmark, .score-wordmark, .rush-brand, .blog-brand");
+        if (!brand) {
+            brand = link({ label: "WoodpeckerSAT", href: "/" }, "wordmark");
+            brand.setAttribute("aria-label", "WoodpeckerSAT home");
+        }
+
+        header.classList.add("ws-app-header");
+        header.replaceChildren();
+        var toggle = document.createElement("button");
+        toggle.className = "ws-mobile-menu";
+        toggle.type = "button";
+        toggle.setAttribute("aria-label", "Open learning navigation");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.innerHTML = "<span></span><span></span><span></span>";
+
+        var context = document.createElement("div");
+        context.className = "ws-header-context";
+        context.innerHTML = '<span class="ws-header-kicker">SAT LEARNING</span><span class="ws-header-title">Your study space</span>';
+
+        var passportLink = link({ label: "Student Passport", href: "/student-passport.html" }, "ws-header-passport");
+        passportLink.setAttribute("aria-label", "Open Student Passport");
+        header.append(toggle, brand, context, passportLink);
+
+        var sidebar = document.createElement("aside");
+        sidebar.className = "ws-sidebar";
+        sidebar.setAttribute("aria-label", "Student dashboard");
+
+        var sidebarBrand = link({ label: "WoodpeckerSAT", href: "/" }, "ws-sidebar-brand");
+        sidebarBrand.innerHTML = 'Woodpecker<span>SAT</span>';
+        sidebar.appendChild(sidebarBrand);
+        var course = document.createElement("div");
+        course.className = "ws-course-label";
+        course.textContent = "★   SAT";
+        sidebar.appendChild(course);
+
+        var nav = document.createElement("nav");
+        nav.setAttribute("aria-label", "Learning navigation");
+        [
+            { label: "Study Plan", href: "/study-planner.html?view=calendar", icon: "▦", section: "plan" },
+            { label: "Practice Tests", href: "/practice-test.html", icon: "▣", section: "tests" },
+            { label: "Question Bank", href: "/reading-practice.html", icon: "⌕", section: "questions" },
+            { label: "Mistakes", href: "/study-planner.html?view=mistakes#sp-mistake-list", icon: "↗", section: "mistakes" },
+            { label: "Performance", href: "/study-planner.html?view=dashboard", icon: "⌁", section: "performance" }
+        ].forEach(function (item) {
+            nav.appendChild(dashboardLink(item, item.section, activeSection));
+        });
+        var toolsHeading = document.createElement("p");
+        toolsHeading.className = "ws-sidebar-heading";
+        toolsHeading.textContent = "ADDITIONAL TOOLS";
+        nav.appendChild(toolsHeading);
+        [
+            { label: "Resources", href: "/best-sat-resources.html", icon: "▤", section: "resources" },
+            { label: "Student Passport", href: "/student-passport.html", icon: "◉", section: "passport" }
+        ].forEach(function (item) {
+            nav.appendChild(dashboardLink(item, item.section, activeSection));
+        });
+        sidebar.appendChild(nav);
+
+        var profile = link({ label: "Student Passport", href: "/student-passport.html" }, "ws-sidebar-profile");
+        var avatar = document.createElement("span");
+        avatar.className = "ws-profile-avatar";
+        avatar.textContent = "S";
+        var profileText = document.createElement("span");
+        profileText.className = "ws-profile-label";
+        profileText.textContent = "Student Passport";
+        profile.replaceChildren(avatar, profileText);
+        sidebar.appendChild(profile);
+
+        var layout = document.createElement("div");
+        layout.className = "ws-dashboard-layout";
+        var workspace = document.createElement("div");
+        workspace.className = "ws-dashboard-workspace";
+        var backdrop = document.createElement("button");
+        backdrop.className = "ws-sidebar-backdrop";
+        backdrop.type = "button";
+        backdrop.setAttribute("aria-label", "Close learning navigation");
+
+        Array.prototype.slice.call(document.body.children).forEach(function (child) {
+            if (child.tagName !== "SCRIPT") workspace.appendChild(child);
+        });
+        layout.append(sidebar, workspace, backdrop);
+        document.body.appendChild(layout);
+        document.body.classList.add("ws-student-dashboard");
+
+        function closeMenu() {
+            document.body.classList.remove("ws-menu-open");
+            toggle.setAttribute("aria-expanded", "false");
+        }
+        toggle.addEventListener("click", function () {
+            var open = document.body.classList.toggle("ws-menu-open");
+            toggle.setAttribute("aria-expanded", String(open));
+        });
+        backdrop.addEventListener("click", closeMenu);
+        sidebar.addEventListener("click", function (event) {
+            if (event.target.closest("a")) closeMenu();
+        });
+
+        var style = document.createElement("link");
+        style.rel = "stylesheet";
+        style.href = "/student-dashboard.css?v=20261226-1";
+        document.head.appendChild(style);
+
+        var snapshot = window.WoodpeckerLearningCore;
+        if (path !== "/student-passport.html" && path !== "/best-sat-resources.html") {
+            startDashboardSessionGate();
+        }
+        if (snapshot) {
+            try {
+                var local = snapshot.readSnapshot();
+                profileText.textContent = local.profile && local.profile.name
+                    ? local.profile.name
+                    : "Student " + local.studentId.slice(0, 8);
+                avatar.textContent = profileText.textContent.charAt(0).toUpperCase();
+            } catch (error) {
+                profileText.textContent = "Passport unavailable";
+            }
+        }
+    }
+
     function initialize() {
         var header = document.querySelector("header.topbar, header.score-topbar, header.rush-header, header.blog-topbar");
         if (!header) return;
+
+        var path = window.location.pathname.toLowerCase();
+        if (isDashboardPage(path)) {
+            initializeDashboard(header, path);
+            return;
+        }
 
         header.classList.add("site-header");
         var existingLinks = Array.prototype.slice.call(header.querySelectorAll("nav a"));
@@ -127,6 +398,7 @@
                 { label: "SAT Strategy", href: "https://www.blog.woodpeckersat.online/how-to-consistently-score-well-on-the-english-sat-module" },
                 { label: "Study Resources", href: "/best-sat-resources.html" },
                 { label: "Study Planner", href: "/study-planner.html" },
+                { label: "Student Passport", href: "/student-passport.html" },
                 { label: "SAT Question Types", href: "https://www.blog.woodpeckersat.online/master-all-sat-english-question-types" },
                 { label: "Blog", href: "https://www.blog.woodpeckersat.online/" },
                 { label: "Free Mentorship", href: "/free-mentorship.html" },

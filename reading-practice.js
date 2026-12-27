@@ -38,7 +38,9 @@
     let currentQuestionId = "";
     let storageWarning = "";
     let bookmarks = new Set();
+    let orphanedAnswers = {};
     let currentAssignmentId = "";
+    let restoredAssignmentId = "";
     let questionStartedAt = Date.now();
 
     function element(tag, className, text) {
@@ -97,9 +99,11 @@
 
     function restoreProgress() {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return;
-            const saved = JSON.parse(raw);
+            const snapshot = window.WoodpeckerLearningCore && window.WoodpeckerLearningCore.readSnapshot();
+            const saved = snapshot && snapshot.readingPractice
+                ? snapshot.readingPractice
+                : JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            if (!saved) return;
             if (!saved || saved.version !== 1 || !saved.answers || typeof saved.answers !== "object") {
                 throw new Error("Saved progress has an unsupported format.");
             }
@@ -109,8 +113,10 @@
                 }
             });
             if (typeof saved.currentQuestionId === "string") currentQuestionId = saved.currentQuestionId;
+            if (Number.isInteger(saved.currentIndex)) currentIndex = saved.currentIndex;
             if (Array.isArray(saved.bookmarks)) bookmarks = new Set(saved.bookmarks);
             if (typeof saved.currentAssignmentId === "string") currentAssignmentId = saved.currentAssignmentId;
+            restoredAssignmentId = currentAssignmentId;
         } catch (error) {
             console.error("Could not restore reading practice progress:", error);
             setStorageWarning(`Saved progress could not be read: ${error.message} Your new answers will still be saved when possible.`);
@@ -118,37 +124,23 @@
     }
 
     function persistProgress() {
+        const progress = {
+            version: 1,
+            answers: Object.assign({}, orphanedAnswers, Object.fromEntries(answersById)),
+            currentQuestionId,
+            currentAssignmentId,
+            currentIndex,
+            bookmarks: Array.from(bookmarks),
+            updatedAt: new Date().toISOString()
+        };
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                version: 1,
-                answers: Object.fromEntries(answersById),
-                currentQuestionId,
-                currentAssignmentId,
-                currentIndex,
-                bookmarks: Array.from(bookmarks),
-                updatedAt: new Date().toISOString()
-            }));
-            if (currentAssignmentId) {
-                try {
-                    const plannerKey = "woodpeckerSatStudyPlanner.v1";
-                    const planner = JSON.parse(localStorage.getItem(plannerKey) || "{}");
-                    if (planner && planner.weeklyPlans) {
-                        const plan = planner.weeklyPlans
-                            .flatMap(p => p.activities || [])
-                            .find(a => a.id === currentAssignmentId);
-                        if (plan) {
-                            const completedCount = plan.questionIds.filter(id => answersById.has(id)).length;
-                            if (completedCount === plan.questionIds.length) {
-                                planner.activityCompletions = planner.activityCompletions || {};
-                                planner.activityCompletions[currentAssignmentId] = true;
-                                localStorage.setItem(plannerKey, JSON.stringify(planner));
-                            }
-                        }
-                    }
-                } catch (error) {
-                    console.warn("Could not update assignment completion:", error);
-                }
-            }
+            if (window.WoodpeckerLearningCore) {
+                window.WoodpeckerLearningCore.saveReadingPosition(progress, {
+                    assignmentId: currentAssignmentId,
+                    questionId: currentQuestionId,
+                    questionIndex: currentIndex
+                });
+            } else localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
             if (storageWarning) setStorageWarning("");
         } catch (error) {
             console.error("Could not save reading practice progress:", error);
@@ -206,9 +198,19 @@
         );
         const preservedIndex = filteredQuestions.findIndex(question => question.id === previousId);
         const savedIndex = filteredQuestions.findIndex(question => question.id === currentQuestionId);
-        const requestedId = new URLSearchParams(window.location.search).get("qid");
+        const params = new URLSearchParams(window.location.search);
+        const requestedId = params.get("qid");
         const requestedIndex = requestedId ? filteredQuestions.findIndex(question => question.id === requestedId) : -1;
-        currentIndex = requestedIndex >= 0 ? requestedIndex : preservedIndex >= 0 ? preservedIndex : savedIndex >= 0 ? savedIndex : 0;
+        const resumesAssignment = params.get("assignment") && params.get("assignment") === restoredAssignmentId;
+        currentIndex = resumesAssignment && savedIndex >= 0
+            ? savedIndex
+            : requestedIndex >= 0
+                ? requestedIndex
+                : preservedIndex >= 0
+                    ? preservedIndex
+                    : savedIndex >= 0
+                        ? savedIndex
+                        : 0;
         renderQuestion();
     }
 
@@ -320,52 +322,20 @@
         answersById.set(question.id, selectedIndex);
         const elapsedSeconds = Math.max(1, Math.round((Date.now() - questionStartedAt) / 1000));
         try {
-            const plannerKey = "woodpeckerSatStudyPlanner.v1";
-            const planner = JSON.parse(localStorage.getItem(plannerKey) || "{}");
-            if (planner && typeof planner === "object") {
-                planner.questionAttempts = planner.questionAttempts || {};
-                const previous = planner.questionAttempts[question.id] || { attempts: 0, correct: false };
-                const correct = selectedIndex === question.answerIndex;
-                planner.questionAttempts[question.id] = {
-                    topic: question.skill,
-                    correct,
-                    date: new Date().toISOString().split("T")[0],
-                    attempts: (previous.attempts || 0) + 1,
-                    elapsedSeconds,
-                    assignmentId: currentAssignmentId || null,
-                    timestamp: new Date().toISOString()
-                };
-                planner.mistakes = Array.from(planner.mistakes || []);
-                if (!correct) {
-                    const existing = planner.mistakes.find(m => m.id === question.id);
-                    const mistake = {
-                        id: question.id,
-                        topic: question.skill,
-                        domain: question.domain,
-                        difficulty: question.difficulty,
-                        selectedIndex,
-                        correctIndex: question.answerIndex,
-                        explanation: question.explanationText,
-                        date: new Date().toISOString().split("T")[0],
-                        mastered: existing ? existing.mastered : false
-                    };
-                    if (existing) Object.assign(existing, mistake);
-                    else planner.mistakes.push(mistake);
-                }
-                if (currentAssignmentId) {
-                    planner.currentAssignment = {
-                        id: currentAssignmentId,
-                        questionId: question.id,
-                        questionIndex: currentIndex,
-                        updatedAt: new Date().toISOString()
-                    };
-                }
-                planner.settings = planner.settings || {};
-                planner.settings.lastSavedAt = new Date().toISOString();
-                localStorage.setItem(plannerKey, JSON.stringify(planner));
-            }
+            if (window.WoodpeckerLearningCore) window.WoodpeckerLearningCore.recordAnswer({
+                id: question.id,
+                selectedIndex,
+                correctIndex: question.answerIndex,
+                topic: question.skill,
+                domain: question.domain,
+                difficulty: question.difficulty,
+                elapsedSeconds,
+                assignmentId: currentAssignmentId,
+                explanation: question.explanationText,
+                timestamp: new Date().toISOString()
+            });
         } catch (error) {
-            console.warn("Could not update planner progress:", error);
+            setStorageWarning(error.message);
         }
         renderQuestion();
     }
@@ -390,31 +360,23 @@
 
     async function loadQuestions() {
         try {
-            const payloads = await Promise.all(DATA_FILES.map(async file => {
-                const response = await fetch(file);
-                if (!response.ok) throw new Error(`${file} returned HTTP ${response.status}.`);
-                const payload = await response.json();
-                if (!Array.isArray(payload)) throw new Error(`${file} must contain a JSON array.`);
-                return { file, questions: payload };
-            }));
-            const questions = payloads.flatMap(payload => payload.questions);
-            const invalid = questions
-                .map((question, index) => ({ question, index }))
-                .filter(item => item.question && item.question.status === "approved" && !validQuestion(item.question));
-            if (invalid.length) {
-                throw new Error(`Approved question ${invalid[0].question.id || invalid[0].index + 1} has invalid or incomplete fields.`);
-            }
-            approvedQuestions = questions.filter(question => question && question.status === "approved");
-            const ids = new Set();
-            approvedQuestions.forEach(question => {
-                if (ids.has(question.id)) throw new Error(`Duplicate approved question ID: ${question.id}.`);
-                ids.add(question.id);
-            });
+            const bank = window.WoodpeckerLearningCore
+                ? await window.WoodpeckerLearningCore.loadQuestions()
+                : { questions: (await Promise.all(DATA_FILES.map(async file => {
+                    const response = await fetch(file);
+                    if (!response.ok) throw new Error(`${file} returned HTTP ${response.status}.`);
+                    const payload = await response.json();
+                    if (!Array.isArray(payload)) throw new Error(`${file} must contain a JSON array.`);
+                    return payload;
+                }))).flat().filter(question => question && question.status === "approved") };
+            approvedQuestions = bank.questions;
+            if (!approvedQuestions.length) throw new Error("The four question files contain no valid approved questions.");
             if (!approvedQuestions.length) throw new Error("The four question files contain no approved questions.");
             answersById = new Map();
             restoreProgress();
             const validIds = new Set(approvedQuestions.map(question => question.id));
             const optionCountById = new Map(approvedQuestions.map(question => [question.id, question.options.length]));
+            orphanedAnswers = Object.fromEntries([...answersById].filter(([id]) => !validIds.has(id)));
             answersById = new Map([...answersById].filter(
                 ([id, selectedIndex]) => validIds.has(id)
                     && Number.isInteger(selectedIndex)
@@ -426,7 +388,7 @@
             if (assignmentIds.length) {
                 approvedQuestions = approvedQuestions.filter(question => assignmentIds.includes(question.id));
             }
-            currentAssignmentId = params.get("assignment") || currentAssignmentId;
+            currentAssignmentId = params.get("assignment") || "";
             filterQuestions();
         } catch (error) {
             console.error("Could not load approved reading questions:", error);
@@ -438,7 +400,23 @@
         if (!answersById.size) return;
         if (!window.confirm("Clear all saved answers for this practice library on this device?")) return;
         answersById.clear();
+        orphanedAnswers = {};
         currentQuestionId = filteredQuestions[currentIndex] ? filteredQuestions[currentIndex].id : "";
+        if (window.WoodpeckerLearningCore) {
+            try {
+                window.WoodpeckerLearningCore.saveReadingPractice({
+                    version: 1,
+                    answers: {},
+                    currentQuestionId,
+                    currentAssignmentId,
+                    currentIndex,
+                    bookmarks: Array.from(bookmarks),
+                    updatedAt: new Date().toISOString()
+                });
+            } catch (error) {
+                setStorageWarning(error.message);
+            }
+        }
         persistProgress();
         filterQuestions();
     }
@@ -463,14 +441,11 @@
         if (bookmarks.has(id)) bookmarks.delete(id);
         else bookmarks.add(id);
         try {
-            const plannerKey = "woodpeckerSatStudyPlanner.v1";
-            const planner = JSON.parse(localStorage.getItem(plannerKey) || "{}");
-            planner.bookmarkedQuestions = Array.from(bookmarks);
-            planner.settings = planner.settings || {};
-            planner.settings.lastSavedAt = new Date().toISOString();
-            localStorage.setItem(plannerKey, JSON.stringify(planner));
+            if (window.WoodpeckerLearningCore) {
+                window.WoodpeckerLearningCore.saveBookmark(id, bookmarks.has(id));
+            }
         } catch (error) {
-            console.warn("Could not save bookmark:", error);
+            setStorageWarning(error.message);
         }
         persistProgress();
         renderQuestion();
